@@ -44,7 +44,13 @@ docs/<subject>/
 - Use one `#` heading for the page title. An independent course page is a
   **chapter**; when that page is nested beneath another chapter in the course
   navigation, it is a **subchapter**. A **part** is a non-clickable navigation
-  label that groups chapters and never gets its own page.
+  label that groups chapters and never gets its own page. In website
+  terminology, it is also a **navigation group**.
+- Use **English only** for part titles / navigation group labels, including
+  their matching headings on a Chinese course hub. For example:
+  `Enumerative Combinatorics`, `Graph Theory and Ramsey Theory`,
+  and `Set Theory and Infinite Combinatorics`. The surrounding course-hub prose may remain
+  Chinese.
 - Within a chapter or subchapter page, each `##` heading is a genuine book
   **section**. A `###` heading is a **subsection**. The number of sections
   should resemble the section count of a normal academic chapter covering the
@@ -190,7 +196,7 @@ material with different teaching aims. This site's Ramsey section follows
 
 The user's correction about the halting problem is a **confirmed scope
 choice**, not merely a preferred wording. Its target is the
-[final section of Ramsey Theory](combinatorics/ramsey-theory.md#def-computable-function);
+[The Halting Problem in Ramsey Theory](combinatorics/ramsey-theory.md#def-computable-function);
 the basis is the author's clarification on 2026-10-14 that this section
 focuses on the halting problem and the noncomputability observation is extra.
 Retain this decision in later rewrites unless
@@ -286,8 +292,9 @@ records are unnecessary for routine, unambiguous headings. Repeating
   content. Moving material, adding connective prose, or supplying an additional
   proof is fine; deleting source-backed material requires prior user approval.
 
-- Write chapter content in **English**. Use **Chinese** for course home pages,
-  navigation, and overview material.
+- Write chapter content in **English**. Use **Chinese** for course-home prose and overview material; use **English**
+  for chapter titles and part / navigation group labels, including their
+  occurrences on course home pages.
 - Aim for the style of a concise graduate-level mathematics textbook or set of
   course notes, rather than a chronological record of a lecture.
 - At the beginning of a chapter or section, add a short orienting paragraph

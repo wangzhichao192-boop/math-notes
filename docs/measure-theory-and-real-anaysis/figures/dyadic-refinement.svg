@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-labelledby="title desc">
+  <title id="title">Refinement of a dyadic cell</title>
+  <desc id="desc">One dyadic cell at generation k is the disjoint union of eight cells at generation k plus three. Each interval excludes its left endpoint and includes its right endpoint.</desc>
+  <rect width="400" height="225" rx="10" fill="#faf7ef"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#433e36">
+    <text x="24" y="30">Generation k</text>
+    <text x="24" y="107">Generation k + 3</text>
+  </g>
+  <g fill="none" stroke="#c5b9a6" stroke-width="1.3" stroke-dasharray="4 5">
+    <path d="M30 65V124M370 65V124"/>
+  </g>
+  <path d="M30 55H370" fill="none" stroke="#71685b" stroke-width="3"/>
+  <circle cx="30" cy="55" r="4.5" fill="#faf7ef" stroke="#71685b" stroke-width="2"/>
+  <circle cx="370" cy="55" r="4.5" fill="#71685b"/>
+  <path d="M30 135H370" fill="none" stroke="#aa6c36" stroke-width="3"/>
+  <path d="M72.5 128V142M115 128V142M157.5 128V142M200 128V142M242.5 128V142M285 128V142M327.5 128V142" fill="none" stroke="#aa6c36" stroke-width="2"/>
+  <circle cx="30" cy="135" r="4.5" fill="#faf7ef" stroke="#aa6c36" stroke-width="2"/>
+  <circle cx="370" cy="135" r="4.5" fill="#aa6c36"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#71685b" text-anchor="middle">
+    <text x="200" y="180">Eight disjoint descendants</text>
+    <text x="200" y="207">Each interval has the form (a, b].</text>
+  </g>
+</svg>

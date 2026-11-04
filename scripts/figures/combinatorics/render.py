@@ -23,6 +23,12 @@ OUT.mkdir(parents=True,exist_ok=True)
 NS='http://www.w3.org/2000/svg'
 def tag(s):return '{'+NS+'}'+s
 LABELS={
+ 'f(0)':r'$f(0)$', 'f(1)':r'$f(1)$', 'f(2)':r'$f(2)$', 'f(3)':r'$f(3)$',
+ 'κ':r'$\kappa$',
+ '(0)':r'$\langle0\rangle$', '(1)':r'$\langle1\rangle$', '(2)':r'$\langle2\rangle$',
+ '(1, 0)':r'$\langle1,0\rangle$', '(2, 0)':r'$\langle2,0\rangle$',
+ '(2, 1)':r'$\langle2,1\rangle$', '(2, 1, 0)':r'$\langle2,1,0\rangle$',
+ 'height ω; every branch is finite':r'height $\omega$; every branch is finite',
  'ω':r'$\omega$', 'ω + ω':r'$\omega+\omega$', 'ω · ω':r'$\omega\cdot\omega$',
  'ωω':r'$\omega^\omega$',
  '0 < 1 < 2 < 3 < ···':r'$0<1<2<3<\cdots$',

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">The tree of finite decreasing sequences</title>
+  <desc id="desc">A finite part of the tree of strictly decreasing sequences of natural numbers, ordered by extension. The empty sequence is the root. Branches beginning with 0, 1, and 2 have bounded lengths, while arbitrary first entries yield arbitrarily high levels.</desc>
+  <style>.label{font:20px sans-serif;fill:#334155}.small{font:18px sans-serif;fill:#475569}</style>
+  <rect width="900" height="330" rx="12" fill="#f8fafc"/>
+  <g fill="none" stroke="#14847e" stroke-width="2.2"><path d="M450 48L145 113M450 48L355 113M450 48L620 113M355 126V195M620 126L555 195M620 126L720 195M720 209V276"/></g>
+  <g fill="#f8fafc"><rect x="423" y="28" width="54" height="32"/><rect x="118" y="101" width="54" height="32"/><rect x="328" y="101" width="54" height="32"/><rect x="593" y="101" width="54" height="32"/><rect x="315" y="183" width="80" height="32"/><rect x="515" y="183" width="80" height="32"/><rect x="680" y="183" width="80" height="32"/><rect x="665" y="263" width="110" height="32"/></g>
+  <g class="label" text-anchor="middle"><text x="450" y="51" class="label" text-anchor="middle">∅</text><text x="145" y="124" class="label" text-anchor="middle">(0)</text><text x="355" y="124" class="label" text-anchor="middle">(1)</text><text x="620" y="124" class="label" text-anchor="middle">(2)</text><text x="810" y="124" class="label" text-anchor="middle">…</text><text x="355" y="206" class="label" text-anchor="middle">(1, 0)</text><text x="555" y="206" class="label" text-anchor="middle">(2, 0)</text><text x="720" y="206" class="label" text-anchor="middle">(2, 1)</text><text x="720" y="286" class="label" text-anchor="middle">(2, 1, 0)</text></g>
+  <text class="small" x="35" y="300">height ω; every branch is finite</text>
+</svg>

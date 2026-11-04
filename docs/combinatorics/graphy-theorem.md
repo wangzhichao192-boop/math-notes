@@ -1,6 +1,6 @@
 # Graph Theory
 
-Graph theory replaces geometric detail by incidence: vertices record objects and edges record which pairs are related. The chapter develops simple graphs, trees, spanning trees, and the cycle space; then studies plane embeddings, Euler characteristic, planar duality, and the combinatorial route from Sperner's lemma to Brouwer's fixed-point theorem. Its final sections treat Eulerian and Hamiltonian cycles, graph matrices, and matching theory. Definitions that were used orally in class are stated explicitly, while descriptive classroom arguments are separated into `Idea` blocks.
+Graph theory replaces geometric detail by incidence: vertices record objects and edges record which pairs are related. The chapter develops simple graphs, trees, spanning trees, and the cycle space; then studies plane embeddings, Euler characteristic, planar duality, and the combinatorial route from Sperner's lemma to Brouwer's fixed-point theorem. Its final sections treat Eulerian and Hamiltonian cycles, graph matrices, and matching theory.
 
 ## Graphs and Connectivity
 
@@ -1077,4 +1077,4 @@ Matrices translate graph structure into linear algebra, while matchings turn loc
 <a id="tree-clique-ramsey-formula"></a>
 <a id="a-probabilistic-lower-bound"></a>
 
-The Ramsey material continues in [Ramsey Theory](ramsey-theory.md): Ramsey numbers, tree–clique Ramsey numbers, probabilistic bounds, and the relation between finite and infinite Ramsey theorems.
+The colouring problems continue in [Ramsey Theory](ramsey-theory.md), including countably infinite homogeneous sets. General compactness principles for colouring and matching are developed in [Infinite Combinatorics](infinite-combinatorics.md).

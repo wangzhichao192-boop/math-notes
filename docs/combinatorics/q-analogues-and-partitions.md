@@ -1,6 +1,6 @@
 # $q$-Analogues and Partitions
 
-This chapter studies statistics on permutations and the generating polynomials that record them. Inversion tables produce the $q$-factorial, Foata's transformation relates inversions to the major index, and a first-return decomposition leads to the Catalan recurrence and generating function.
+Permutation statistics refine enumeration by recording more than cardinality. We develop their generating polynomials, then Catalan recurrences and bijections. Gaussian coefficients connect these weighted counts with integer partitions, whose conjugation and generating functions yield partition identities.
 
 ## Permutation Statistics
 
@@ -244,109 +244,6 @@ This chapter studies statistics on permutations and the generating polynomials t
     \operatorname{inv}(364891725).
     $$
 
-## Catalan Numbers
-
-!!! definition "Definition (Dyck path and Catalan number)"
-    <a id="def-3-5-1"></a>
-    A Dyck path of semilength $n$ is a path from $(0,0)$ to $(n,n)$ using north and east steps that never goes below $y=x$. Let $C_n$ be the number of such paths, with $C_0=1$.
-
-!!! proposition "Proposition (Catalan recurrence)"
-    <a id="prop-3-5-2"></a>
-    For $n\ge0$,
-
-    $$
-    C_{n+1}=\sum_{i=0}^{n}C_iC_{n-i}.
-    $$
-
-??? proof "Proof"
-    Encode north and east steps as opening and closing parentheses. Every nonempty Dyck path has a unique first-return decomposition $(P_1)P_2$. If $P_1$ has semilength $i$, then $P_2$ has semilength $n-i$.
-
-!!! theorem "Theorem (Catalan generating function and closed form)"
-    <a id="thm-3-5-3"></a>
-    For $C(X)=\sum_{n\ge0}C_nX^n$,
-
-    $$
-    C(X)=1+XC(X)^2
-    $$
-
-    and hence
-
-    $$
-    C(X)=\frac{1-\sqrt{1-4X}}{2X}.
-    $$
-
-    Consequently,
-
-    $$
-    C_n=\frac1{n+1}\binom{2n}{n}.
-    $$
-
-    The first values are
-
-    $$
-    C_0,C_1,C_2,C_3,C_4,C_5
-    =
-    1,1,2,5,14,42.
-    $$
-
-??? proof "Proof"
-    The recurrence gives $(C(X)-1)/X=C(X)^2$. Of the two quadratic roots, only the displayed one has constant term $1$. Expanding $(1-4X)^{1/2}$ by [generalized powers](counting-basics.md#def-1-4-6) yields the coefficient formula.
-
-    In detail,
-
-    $$
-    \begin{aligned}
-    C_n
-    &=[X^n]C(X)\\
-    &=-\frac12[X^{n+1}](1-4X)^{1/2}\\
-    &=-\frac12\binom{1/2}{n+1}(-4)^{n+1}\\
-    &=\frac1{n+1}\binom{2n}{n}.
-    \end{aligned}
-    $$
-
-**Pattern Avoidance.**
-
-!!! definition "Definition (Permutation matrix)"
-    <a id="def-3-6-1"></a>
-    For $w\in\mathfrak S_n$, define $P_w$ by
-
-    $$
-    (P_w)_{ij}
-    =
-    \begin{cases}
-    1,&w_i=j,\\
-    0,&\text{otherwise}.
-    \end{cases}
-    $$
-
-    A zero-one matrix is a permutation matrix exactly when each row and each column contains one entry equal to $1$.
-
-    Equivalently, the $n$ points
-
-    $$
-    (1,w_1),(2,w_2),\ldots,(n,w_n)
-    $$
-
-    form the permutation plot. Reflecting this plot in the main diagonal gives the plot of $w^{-1}$.
-
-!!! definition "Definition (321-avoidance)"
-    <a id="def-3-6-2"></a>
-    A permutation $w$ is 321-avoiding if there are no indices $i<j<k$ with $w_i>w_j>w_k$.
-
-!!! theorem "Theorem (321-avoiding permutations)"
-    <a id="thm-3-6-3"></a>
-    The number of 321-avoiding permutations in $\mathfrak S_n$ is
-
-    $$
-    C_n=\frac1{n+1}\binom{2n}{n}.
-    $$
-
-    The section on Catalan bijections below develops a diagrammatic Catalan correspondence for the closely related class of 132-avoiding permutations.
-
-<!-- Source audit: all mathematical content visible in the supplied lecture photographs is retained above. -->
-
-We now extend inversion enumeration from ordinary permutations to multiset permutations, introduce Euler numbers through alternating permutations, and connect permutation diagrams with Catalan objects. Gaussian coefficients then appear both as subspace counts and as generating polynomials for partitions in a rectangle.
-
 ## Permutation Enumerators
 
 !!! definition "Definition (Permutation of a multiset)"
@@ -469,6 +366,109 @@ We now extend inversion enumeration from ordinary permutations to multiset permu
     \qquad
     \sum_{n\ge0}E_{2n+1}\frac{x^{2n+1}}{(2n+1)!}=\tan x.
     $$
+
+## Catalan Numbers
+
+!!! definition "Definition (Dyck path and Catalan number)"
+    <a id="def-3-5-1"></a>
+    A Dyck path of semilength $n$ is a path from $(0,0)$ to $(n,n)$ using north and east steps that never goes below $y=x$. Let $C_n$ be the number of such paths, with $C_0=1$.
+
+!!! proposition "Proposition (Catalan recurrence)"
+    <a id="prop-3-5-2"></a>
+    For $n\ge0$,
+
+    $$
+    C_{n+1}=\sum_{i=0}^{n}C_iC_{n-i}.
+    $$
+
+??? proof "Proof"
+    Encode north and east steps as opening and closing parentheses. Every nonempty Dyck path has a unique first-return decomposition $(P_1)P_2$. If $P_1$ has semilength $i$, then $P_2$ has semilength $n-i$.
+
+!!! theorem "Theorem (Catalan generating function and closed form)"
+    <a id="thm-3-5-3"></a>
+    For $C(X)=\sum_{n\ge0}C_nX^n$,
+
+    $$
+    C(X)=1+XC(X)^2
+    $$
+
+    and hence
+
+    $$
+    C(X)=\frac{1-\sqrt{1-4X}}{2X}.
+    $$
+
+    Consequently,
+
+    $$
+    C_n=\frac1{n+1}\binom{2n}{n}.
+    $$
+
+    The first values are
+
+    $$
+    C_0,C_1,C_2,C_3,C_4,C_5
+    =
+    1,1,2,5,14,42.
+    $$
+
+??? proof "Proof"
+    The recurrence gives $(C(X)-1)/X=C(X)^2$. Of the two quadratic roots, only the displayed one has constant term $1$. Expanding $(1-4X)^{1/2}$ by [generalized powers](counting-basics.md#def-1-4-6) yields the coefficient formula.
+
+    In detail,
+
+    $$
+    \begin{aligned}
+    C_n
+    &=[X^n]C(X)\\
+    &=-\frac12[X^{n+1}](1-4X)^{1/2}\\
+    &=-\frac12\binom{1/2}{n+1}(-4)^{n+1}\\
+    &=\frac1{n+1}\binom{2n}{n}.
+    \end{aligned}
+    $$
+
+**Pattern Avoidance.**
+
+!!! definition "Definition (Permutation matrix)"
+    <a id="def-3-6-1"></a>
+    For $w\in\mathfrak S_n$, define $P_w$ by
+
+    $$
+    (P_w)_{ij}
+    =
+    \begin{cases}
+    1,&w_i=j,\\
+    0,&\text{otherwise}.
+    \end{cases}
+    $$
+
+    A zero-one matrix is a permutation matrix exactly when each row and each column contains one entry equal to $1$.
+
+    Equivalently, the $n$ points
+
+    $$
+    (1,w_1),(2,w_2),\ldots,(n,w_n)
+    $$
+
+    form the permutation plot. Reflecting this plot in the main diagonal gives the plot of $w^{-1}$.
+
+!!! definition "Definition (321-avoidance)"
+    <a id="def-3-6-2"></a>
+    A permutation $w$ is 321-avoiding if there are no indices $i<j<k$ with $w_i>w_j>w_k$.
+
+!!! theorem "Theorem (321-avoiding permutations)"
+    <a id="thm-3-6-3"></a>
+    The number of 321-avoiding permutations in $\mathfrak S_n$ is
+
+    $$
+    C_n=\frac1{n+1}\binom{2n}{n}.
+    $$
+
+    The section on Catalan bijections below develops a diagrammatic Catalan correspondence for the closely related class of 132-avoiding permutations.
+
+<!-- Source audit: all mathematical content visible in the supplied lecture photographs is retained above. -->
+
+We now extend inversion enumeration from ordinary permutations to multiset permutations, introduce Euler numbers through alternating permutations, and connect permutation diagrams with Catalan objects. Gaussian coefficients then appear both as subspace counts and as generating polynomials for partitions in a rectangle.
 
 ## Catalan Bijections
 
@@ -1164,20 +1164,20 @@ $$
 ??? proof "Proof"
     Again the left-hand side is $\sum_\lambda x^{\ell(\lambda)}q^{|\lambda|}$. If $\lambda$ has Durfee rank $k$, split its diagram into:
 
-    1. the $k\times k$ Durfee square, contributing $x^kq^{k^2}$;
-    2. the partition $\mu$ to the right of the square, which has at most $k$ parts and contributes
+    **Square.** The $k\times k$ Durfee square, contributing $x^kq^{k^2}$;
+    **Right-hand part.** The partition $\mu$ to the right of the square, which has at most $k$ parts and contributes
 
-       $$
-       \sum_{\ell(\mu)\le k}q^{|\mu|}=\frac1{(q;q)_k};
-       $$
+    $$
+    \sum_{\ell(\mu)\le k}q^{|\mu|}=\frac1{(q;q)_k};
+    $$
 
-    3. the partition $\nu$ below the square, whose parts are at most $k$. Each row of $\nu$ adds one part to $\lambda$, so it contributes
+    **Lower part.** The partition $\nu$ below the square, whose parts are at most $k$. Each row of $\nu$ adds one part to $\lambda$, so it contributes
 
-       $$
-       \sum_{\nu_1\le k}x^{\ell(\nu)}q^{|\nu|}
-       =
-       \frac1{(1-xq)(1-xq^2)\cdots(1-xq^k)}.
-       $$
+    $$
+    \sum_{\nu_1\le k}x^{\ell(\nu)}q^{|\nu|}
+    =
+    \frac1{(1-xq)(1-xq^2)\cdots(1-xq^k)}.
+    $$
 
     The three pieces determine $\lambda$ uniquely. Multiplying their weights and summing over $k$ proves (b).
 

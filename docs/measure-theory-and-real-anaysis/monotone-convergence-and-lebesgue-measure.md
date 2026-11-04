@@ -7,7 +7,9 @@ limits when the integrals are bounded, and use indicator functions to define
 Lebesgue measure. The passage from integrable sets to locally integrable
 indicators permits infinite measure while retaining countable additivity.
 Translation invariance then leads to the construction of nonmeasurable
-Vitali sets.
+Vitali sets. Dyadic coverings connect the integral definition of measure
+with approximation by open and closed sets, and identify the sets on which
+changes to a function do not affect its integral.
 
 Throughout, $I$ denotes a compact cell unless another interval is specified,
 and $\lambda(J)$ denotes the length of a compact cell $J$.
@@ -1672,3 +1674,747 @@ selected set has measure zero.
     $$
 
     contradicting $\mathcal L^1(\mathbb R)=+\infty$.
+
+## Approximation by Open and Closed Sets
+
+We first construct coverings whose intervals are small at their tags.
+Dyadic cells make it possible to select these intervals without overlap.
+For an integrable set, the Saks–Henstock estimate then bounds their total
+length by the measure of the set, up to an arbitrarily small error.
+
+!!! definition "Definition (Refinement of a partition)"
+    <a id="def-partition-refinement"></a>
+    Let $\mathcal P$ and $\mathcal Q$ be partitions of a set $X$.
+    The partition $\mathcal Q$ **refines** $\mathcal P$ if every member of
+    $\mathcal Q$ is contained in a member of $\mathcal P$.
+
+    For each $P\in\mathcal P$, the family
+
+    $$
+    \mathcal Q_P:=\{Q\in\mathcal Q:Q\subseteq P\}
+    $$
+
+    is then a partition of $P$. Refinement is transitive: if
+    $\mathcal R$ refines $\mathcal Q$ and $\mathcal Q$ refines $\mathcal P$,
+    then $\mathcal R$ refines $\mathcal P$.
+
+!!! definition "Definition (Dyadic cell)"
+    <a id="def-dyadic-cell"></a>
+    A **dyadic cell** is an interval of the form
+
+    $$
+    I_{k,j}:=\left(\frac{j}{2^k},\frac{j+1}{2^k}\right],
+    \qquad k,j\in\mathbb Z.
+    $$
+
+    The integers $k,j$ are uniquely determined by the cell: its length
+    is $2^{-k}$, which determines $k$, and its left endpoint then determines
+    $j$. We call $k$ its **generation** and write
+
+    $$
+    \operatorname{gen}(I_{k,j})=k,
+    \qquad
+    \operatorname{diam}(I_{k,j})=2^{-k},
+    \qquad
+    \mathcal D_k^1:=\{I_{k,j}:j\in\mathbb Z\}.
+    $$
+
+!!! proposition "Proposition (Dyadic partitions)"
+    <a id="prop-dyadic-partitions"></a>
+    For each $k\in\mathbb Z$, the family $\mathcal D_k^1$ partitions
+    $\mathbb R$. If $k_1\leq k_2$, then $\mathcal D_{k_2}^1$ refines
+    $\mathcal D_{k_1}^1$.
+
+    Two dyadic cells are either disjoint or one contains the other.
+    If $I_1,I_2$ have generations $k_1,k_2$ and intersect, then
+
+    $$
+    I_1\subseteq I_2
+    \quad\Longleftrightarrow\quad
+    k_1\geq k_2.
+    $$
+
+    Moreover, any two distinct real numbers belong to disjoint dyadic
+    cells of a sufficiently large common generation.
+
+??? proof "Proof"
+    The half-open intervals of length $2^{-k}$ cover $\mathbb R$ without
+    sharing endpoints. More explicitly, the unique cell containing $x$
+    has index $j=\lceil 2^kx\rceil-1$.
+    Each generation-$k$ cell is the disjoint union of its two children:
+
+    $$
+    I_{k,j}=I_{k+1,2j}\cup I_{k+1,2j+1}.
+    $$
+
+    Iteration gives the refinement assertion. In particular, a cell is
+    divided into eight cells after three generations.
+
+    ![A dyadic cell and its eight descendants three generations later](figures/dyadic-refinement.svg)
+
+    Suppose $k_1\leq k_2$. There is a unique generation-$k_1$ cell
+    containing $I_2$. If $I_1$ meets $I_2$, the partition property forces
+    that cell to be $I_1$, so $I_2\subseteq I_1$.
+    This proves the nesting assertion. The converse relation between
+    containment and generations follows from comparison of lengths.
+    The hypothesis that the cells intersect is essential: generation
+    alone does not determine containment.
+
+    Finally, if $x_1\neq x_2$, choose $k$ with
+    $2^{-k}<|x_1-x_2|$. The generation-$k$ cells containing these points
+    cannot coincide, since their diameter is too small. They are therefore
+    disjoint.
+
+!!! definition "Definition (Gauges and tagged families)"
+    <a id="def-tagged-family"></a>
+    Let $E\subseteq\mathbb R$. A **gauge on $E$** is a function
+    $\delta:E\to(0,+\infty)$.
+
+    A **P-family**, or **tagged family**, is a possibly infinite family
+    $\Pi$ of pairs $(J,x)$, where $J$ is a bounded nondegenerate interval
+    and $x\in J$, such that distinct members have non-overlapping
+    intervals. Here non-overlapping means that their interiors are disjoint;
+    endpoints may be shared. The intervals need not be closed.
+    Its **body** is
+
+    $$
+    \operatorname{body}(\Pi):=
+    \bigcup_{(J,x)\in\Pi}J.
+    $$
+
+    The family is **anchored in $E$** if all its tags belong to $E$.
+    If $\delta$ is a gauge on $E$, such a family is **$\delta$-fine** if
+
+    $$
+    J\subseteq[x-\delta(x),x+\delta(x)]
+    \qquad\text{for every }(J,x)\in\Pi.
+    $$
+
+    Anchoring constrains the tags; it does not require the intervals
+    themselves to be contained in $E$.
+
+!!! lemma "Lemma (Countability of tagged families)"
+    <a id="lem-tagged-family-countability"></a>
+    Every P-family is countable, and its body is measurable.
+
+    Let $I$ be a compact cell and $\delta$ a gauge on $I$. If $\Pi$ is a
+    $\delta$-fine P-family anchored in $I$ with
+    $\operatorname{body}(\Pi)\subseteq I$, then for every finite
+    $\Pi'\subseteq\Pi$ the family
+
+    $$
+    \widehat\Pi':=\{(\overline J,x):(J,x)\in\Pi'\}
+    $$
+
+    is a $\delta$-fine partial tagged division of $I$.
+
+??? proof "Proof"
+    Fix an enumeration of $\mathbb Q$. For each $(J,x)\in\Pi$, choose
+    the first rational in $\operatorname{int}J$. Distinct members have
+    disjoint interiors, so this gives an injection $\Pi\to\mathbb Q$.
+    The body is consequently a countable union of measurable intervals.
+
+    For the second assertion, $I$ and
+    $[x-\delta(x),x+\delta(x)]$ are closed. Thus taking the closure of
+    $J$ preserves containment in both sets. The tag still belongs to
+    $\overline J$, and the interiors of these closed intervals remain
+    disjoint. These are precisely the conditions for a partial tagged
+    division.
+
+!!! theorem "Theorem (First covering theorem)"
+    <a id="thm-first-covering"></a>
+    Let $E\subseteq\mathbb R$, and let $\delta$ be a gauge on $E$.
+    There is a $\delta$-fine P-family $\Pi$ anchored in $E$ such that
+
+    $$
+    E\subseteq\operatorname{body}(\Pi).
+    $$
+
+    The intervals may be chosen to be pairwise disjoint dyadic cells
+    of nonnegative generations.
+
+??? proof "Proof"
+    The empty family suffices if $E=\varnothing$. Assume otherwise.
+    Call a dyadic cell $J$ **$\delta$-admissible** if there exists
+    $x\in J\cap E$ such that
+
+    $$
+    J\subseteq[x-\delta(x),x+\delta(x)].
+    $$
+
+    Such a point is a **witness** to its admissibility.
+    We select admissible cells generation by generation, keeping a cell
+    only when it is disjoint from every previously selected cell.
+    Define
+
+    $$
+    \begin{aligned}
+    \Delta_0
+      &:=\{J\in\mathcal D_0^1:J\text{ is }\delta\text{-admissible}\},\\
+    B_k&:=\bigcup_{j=0}^{k}\ \bigcup_{J\in\Delta_j}J,\\
+    \Delta_{k+1}
+      &:=\{J\in\mathcal D_{k+1}^1:
+          J\text{ is }\delta\text{-admissible and }J\cap B_k=\varnothing\},\\
+    \Delta&:=\bigcup_{k=0}^{\infty}\Delta_k.
+    \end{aligned}
+    $$
+
+    **Disjointness.** Two distinct cells in the same $\Delta_k$ are
+    disjoint because $\mathcal D_k^1$ is a partition. If
+    $J_1\in\Delta_{k_1}$ and $J_2\in\Delta_{k_2}$ with $k_1<k_2$,
+    then $J_1\subseteq B_{k_2-1}$ and the selection rule gives
+    $J_2\cap B_{k_2-1}=\varnothing$. Hence all cells in $\Delta$
+    are pairwise disjoint.
+
+    **Coverage.** Fix $x\in E$. For $k\geq0$, denote by $I(k,x)$ the
+    unique generation-$k$ cell containing $x$, and set
+
+    $$
+    k(x):=\min\{k\in\mathbb Z_{\geq0}:2^{-k}<\delta(x)\}.
+    $$
+
+    This minimum exists because $\delta(x)>0$. Every point of
+    $I(k(x),x)$ is within $2^{-k(x)}$ of $x$. Thus this cell is
+    $\delta$-admissible, with witness $x$.
+
+    If $k(x)=0$, the cell belongs to $\Delta_0$. If $k(x)>0$ and
+    $x\in B_{k(x)-1}$, the point is already covered.
+    In the remaining case, suppose that $I(k(x),x)$ meets a previously
+    selected cell $J\in\Delta_j$, where $j<k(x)$.
+    By [dyadic nesting](#prop-dyadic-partitions),
+
+    $$
+    x\in I(k(x),x)\subseteq J\subseteq B_{k(x)-1},
+    $$
+
+    a contradiction. Hence $I(k(x),x)$ is disjoint from
+    $B_{k(x)-1}$ and belongs to $\Delta_{k(x)}$. We have proved
+
+    $$
+    E\subseteq\bigcup_{J\in\Delta}J.
+    $$
+
+    **Choice of tags.** For each $J\in\Delta$, let
+
+    $$
+    W(J):=\{x\in J\cap E:
+             J\subseteq[x-\delta(x),x+\delta(x)]\}.
+    $$
+
+    These sets are nonempty. Choose a witness $w(J)\in W(J)$ for every
+    $J\in\Delta$, and put
+
+    $$
+    \Pi:=\{(J,w(J)):J\in\Delta\}.
+    $$
+
+    Distinct cells are disjoint, so $\Pi$ is a P-family. The definition
+    of a witness ensures that it is anchored in $E$ and $\delta$-fine.
+    Its body contains $E$, as required.
+
+!!! theorem "Theorem (Open interval coverings)"
+    <a id="thm-open-interval-covering"></a>
+    Let $A\subseteq\mathbb R$ be integrable, and let $\varepsilon>0$.
+    There is a countable family $(I_k)_{k\in K}$ of bounded open
+    intervals such that
+
+    $$
+    A\subseteq\bigcup_{k\in K}I_k,
+    \qquad
+    \sum_{k\in K}\mathcal L^1(I_k)
+       <\mathcal L^1(A)+\varepsilon.
+    $$
+
+??? proof "Proof"
+    We first prove a non-strict estimate with an arbitrary error
+    $\eta>0$ for bounded $A$, and then treat unbounded integrable sets.
+    The empty set needs only the empty cover.
+
+    **A fine covering of a bounded set.** Choose a compact cell $I$
+    with $A\subseteq\operatorname{int}I$. On $A$, define
+
+    $$
+    \delta_1(x):=\operatorname{dist}(x,\partial I)>0,
+    $$
+
+    and extend $\delta_1$ positively to $I$.
+    Since $\mathbf1_A|_I\in\operatorname{KH}(I)$, choose a gauge $\delta_2$ on $I$
+    that is $\eta/2$-adapted to this function. Set
+    $\delta=\min\{\delta_1,\delta_2\}$.
+    The [first covering theorem](#thm-first-covering), applied to $A$
+    and $\delta|_A$, supplies a countable $\delta$-fine family
+
+    $$
+    \Pi=\{(J_k,x_k):k\in K\},
+    \qquad x_k\in A,
+    \qquad A\subseteq\bigcup_{k\in K}J_k,
+    $$
+
+    whose intervals are pairwise disjoint dyadic cells.
+    Put $K_k=\overline{J_k}$. The choice of $\delta_1$ ensures
+    $K_k\subseteq I$.
+    For every finite $F\subseteq K$, the family
+    $\{(K_k,x_k):k\in F\}$ is a $\delta_2$-fine partial tagged
+    division of $I$. By the
+    [Saks–Henstock lemma](kurzweil-henstock-integration.md#thm-saks-henstock),
+
+    $$
+    \left|
+      \sum_{k\in F}
+      \left(\mathbf1_A(x_k)\lambda(K_k)
+               -\int_{K_k}\mathbf1_A\right)
+    \right|\leq\frac{\eta}{2}.
+    $$
+
+    All tags lie in $A$, so $\mathbf1_A(x_k)=1$.
+    Endpoints have measure zero, and the interiors of the $K_k$ are
+    disjoint. Consequently,
+
+    $$
+    \begin{aligned}
+    \sum_{k\in F}\mathcal L^1(J_k)
+    &=\sum_{k\in F}\lambda(K_k)\\
+    &\leq\frac{\eta}{2}
+        +\sum_{k\in F}\int_{K_k}\mathbf1_A\\
+    &=\frac{\eta}{2}
+        +\sum_{k\in F}\mathcal L^1(A\cap\operatorname{int}K_k)\\
+    &=\frac{\eta}{2}
+        +\mathcal L^1\!\left(
+            \bigcup_{k\in F}(A\cap\operatorname{int}K_k)\right)\\
+    &\leq\frac{\eta}{2}+\mathcal L^1(A).
+    \end{aligned}
+    $$
+
+    Taking the supremum over all finite $F\subseteq K$ gives
+
+    $$
+    \sum_{k\in K}\mathcal L^1(J_k)
+       \leq\frac{\eta}{2}+\mathcal L^1(A).
+    $$
+
+    **Opening the intervals.** Enumerate the family by positive integers,
+    either $1,\ldots,N$ or all $k\geq1$, and write $J_k=(a_k,b_k]$.
+    The open interval
+
+    $$
+    I_k:=\left(a_k,b_k+\frac{\eta}{2\cdot2^k}\right)
+    $$
+
+    contains $J_k$. Therefore these intervals still cover $A$, and
+
+    $$
+    \begin{aligned}
+    \sum_{k\in K}\mathcal L^1(I_k)
+    &=\sum_{k\in K}
+        \left(\mathcal L^1(J_k)+\frac{\eta}{2\cdot2^k}\right)\\
+    &\leq\mathcal L^1(A)+\eta.
+    \end{aligned}
+    $$
+
+    Only the right endpoint needs enlarging because the left endpoint
+    of each dyadic cell is already excluded.
+
+    **An arbitrary integrable set.** For $j\in\mathbb Z$, set
+
+    $$
+    A_j:=A\cap(j,j+1],
+    \qquad
+    \eta_j:=\frac{\eta}{2\cdot2^{|j|}}.
+    $$
+
+    The sets $A_j$ are bounded and integrable, are pairwise disjoint,
+    and have union $A$. Apply the bounded case to $A_j$ with error
+    $\eta_j$. This gives a countable family $(I_{j,k})_{k\in K_j}$
+    of bounded open intervals satisfying
+
+    $$
+    A_j\subseteq\bigcup_{k\in K_j}I_{j,k},
+    \qquad
+    \sum_{k\in K_j}\mathcal L^1(I_{j,k})
+       \leq\mathcal L^1(A_j)+\eta_j.
+    $$
+
+    The index set $K'=\bigcup_{j\in\mathbb Z}(\{j\}\times K_j)$ is
+    countable. Its intervals cover $A$, and countable additivity gives
+
+    $$
+    \begin{aligned}
+    \sum_{(j,k)\in K'}\mathcal L^1(I_{j,k})
+    &=\sum_{j\in\mathbb Z}\sum_{k\in K_j}\mathcal L^1(I_{j,k})\\
+    &\leq\mathcal L^1(A)
+           +\frac{\eta}{2}\sum_{j\in\mathbb Z}2^{-|j|}\\
+    &=\mathcal L^1(A)+\frac{3\eta}{2}.
+    \end{aligned}
+    $$
+
+    Finally choose $\eta=\varepsilon/2$.
+    Then $3\eta/2=3\varepsilon/4<\varepsilon$, which proves the
+    stated strict estimate.
+
+!!! corollary "Corollary (Measure through interval coverings)"
+    <a id="cor-measure-interval-coverings"></a>
+    If $A$ is measurable, then
+
+    $$
+    \mathcal L^1(A)=
+    \inf\left\{
+      \sum_{k\in K}\mathcal L^1(I_k):
+      \begin{array}{l}
+      (I_k)_{k\in K}\text{ is a countable family}\\
+      \text{of bounded open intervals},\\
+      A\subseteq\displaystyle\bigcup_{k\in K}I_k
+      \end{array}
+    \right\}.
+    $$
+
+    The same infimum results if the intervals are allowed arbitrary
+    endpoint types, or are required to be bounded closed intervals.
+
+??? proof "Proof"
+    For every countable interval cover of $A$, monotonicity and
+    countable subadditivity give
+
+    $$
+    \mathcal L^1(A)
+       \leq\mathcal L^1\!\left(\bigcup_{k\in K}I_k\right)
+       \leq\sum_{k\in K}\mathcal L^1(I_k).
+    $$
+
+    If $\mathcal L^1(A)<+\infty$, then $A$ is integrable by
+    [compact exhaustion](#prop-measure-exhaustion).
+    The [covering theorem](#thm-open-interval-covering) produces open
+    covers with sums arbitrarily close to $\mathcal L^1(A)$ from above.
+    Taking closures of these intervals preserves their lengths and
+    supplies closed covers with the same sums. This proves all three
+    formulas in the finite case.
+
+    If $\mathcal L^1(A)=+\infty$, the displayed lower bound forces every
+    covering sum to be infinite, so all three infima equal $+\infty$.
+
+!!! corollary "Corollary (Approximation by open and closed sets)"
+    <a id="cor-open-closed-approximation"></a>
+    A set $A\subseteq\mathbb R$ is measurable if and only if, for every
+    $\varepsilon>0$, there are a closed set $C$ and an open set $U$ such that
+
+    $$
+    C\subseteq A\subseteq U,
+    \qquad
+    \mathcal L^1(U\setminus C)<\varepsilon.
+    $$
+
+    When $A$ is bounded, $C$ may be chosen compact.
+
+??? proof "Proof"
+    **Outer approximation of an integrable set.** Suppose first that
+    $A$ is integrable. Choose an open interval cover from
+    [Theorem](#thm-open-interval-covering) with total length less than
+    $\mathcal L^1(A)+\eta$, and let $U$ be its union. Then
+
+    $$
+    A\subseteq U,
+    \qquad
+    \mathcal L^1(U)<\mathcal L^1(A)+\eta<+\infty.
+    $$
+
+    Thus $U$ is integrable, and subtraction of finite measures yields
+    $\mathcal L^1(U\setminus A)<\eta$.
+
+    **Inner approximation of a bounded measurable set.** Let $A$ be
+    bounded and choose a compact cell $I$ with
+    $A\subseteq\operatorname{int}I$.
+    The set $I\setminus A$ is integrable. By the preceding construction,
+    there is an open set $V\supseteq I\setminus A$ with
+
+    $$
+    \mathcal L^1\bigl(V\setminus(I\setminus A)\bigr)<\eta.
+    $$
+
+    Put $C=I\setminus V$. Then $C$ is a closed subset of the compact
+    interval $I$, hence is compact, and $C\subseteq A$.
+    Since $A\setminus C=A\cap V$, the last estimate gives
+    $\mathcal L^1(A\setminus C)<\eta$.
+    Finiteness of the measure of $I$ justifies the subtraction used in
+    the outer approximation of $I\setminus A$.
+
+    **Outer approximation of any measurable set.** Decompose
+    $A=\bigcup_{j\in\mathbb Z}A_j$, where $A_j=A\cap(j,j+1]$.
+    Each $A_j$ is integrable. Choose an open $U_j\supseteq A_j$ with
+
+    $$
+    \mathcal L^1(U_j\setminus A_j)
+       <\frac{\eta}{4\cdot2^{|j|}},
+    $$
+
+    and let $U=\bigcup_jU_j$. Because
+    $U\setminus A\subseteq\bigcup_j(U_j\setminus A_j)$,
+    countable subadditivity gives
+
+    $$
+    \mathcal L^1(U\setminus A)
+       \leq\sum_{j\in\mathbb Z}\mathcal L^1(U_j\setminus A_j)
+       \leq\frac{3\eta}{4}<\eta.
+    $$
+
+    This argument works even when $\mathcal L^1(A)=+\infty$; it never
+    subtracts two infinite measures.
+
+    Apply this general outer approximation both to $A$ and to
+    $\mathbb R\setminus A$, with error $\varepsilon/2$.
+    Obtain open sets $U\supseteq A$ and $V\supseteq\mathbb R\setminus A$,
+    and set $C=\mathbb R\setminus V$. Then $C$ is closed,
+    $C\subseteq A$, and
+
+    $$
+    A\setminus C=V\setminus(\mathbb R\setminus A).
+    $$
+
+    The disjoint decomposition
+    $U\setminus C=(U\setminus A)\cup(A\setminus C)$ now yields
+    $\mathcal L^1(U\setminus C)<\varepsilon$.
+    For bounded $A$, use the compact inner approximation above instead.
+
+    **The converse.** Assume the open and closed approximations exist.
+    Fix a compact cell $I$. For each $m\geq1$, choose
+    $C_m\subseteq A\subseteq U_m$ with
+    $\mathcal L^1(U_m\setminus C_m)<2^{-m}$, and define
+
+    $$
+    a_m:=\int_I\mathbf1_{C_m},
+    \qquad
+    b_m:=\int_I\mathbf1_{U_m}.
+    $$
+
+    These integrals exist because open and closed sets are measurable.
+    For every $m,n$, we have $C_m\subseteq U_n$, so $a_m\leq b_n$.
+    Moreover,
+
+    $$
+    0\leq b_m-a_m
+      =\mathcal L^1\bigl((U_m\setminus C_m)\cap I\bigr)<2^{-m}.
+    $$
+
+    The number $r:=\sup_{m\geq1}a_m$ is finite, since $a_m\leq\lambda(I)$,
+    and satisfies $a_m\leq r\leq b_m$ for every $m$.
+    Given $\varepsilon>0$, choose $m$ with $2^{-m}<\varepsilon/2$.
+    Take the minimum of gauges that are $\varepsilon/2$-adapted to
+    $\mathbf1_{C_m}|_I$ and $\mathbf1_{U_m}|_I$.
+    For every tagged division $\Pi$ fine for this minimum gauge,
+    the pointwise inequalities between the three indicators give
+
+    $$
+    a_m-\frac{\varepsilon}{2}
+       <S(\Pi,\mathbf1_{C_m})
+       \leq S(\Pi,\mathbf1_A)
+       \leq S(\Pi,\mathbf1_{U_m})
+       <b_m+\frac{\varepsilon}{2}.
+    $$
+
+    Since $b_m-a_m<\varepsilon/2$ and $r\in[a_m,b_m]$, it follows that
+    $|S(\Pi,\mathbf1_A)-r|<\varepsilon$.
+    Hence $\mathbf1_A|_I\in\operatorname{KH}(I)$. Its zero extension is
+    $\mathbf1_{A\cap I}$, so $A\cap I$ is integrable.
+    As $I$ was arbitrary, $A$ is measurable.
+
+## Negligible Sets
+
+The covering description of measure singles out sets that can be covered
+with arbitrarily small total length. Their definition does not presuppose
+measurability.
+
+!!! definition "Definition (Negligible set)"
+    <a id="def-negligible-set"></a>
+    A set $E\subseteq\mathbb R$ is **negligible** if for every
+    $\varepsilon>0$ there is a countable family $(I_k)_{k\in K}$
+    of bounded intervals such that
+
+    $$
+    E\subseteq\bigcup_{k\in K}I_k,
+    \qquad
+    \sum_{k\in K}\mathcal L^1(I_k)<\varepsilon.
+    $$
+
+    Write $\mathcal N(\mathbb R)$ for the collection of negligible sets.
+
+!!! lemma "Lemma (Open covers of negligible sets)"
+    <a id="lem-negligible-open-covers"></a>
+    In the definition of negligibility, the covering intervals may be
+    required to be open. Equivalently, $E$ is negligible if and only if
+    for every $\varepsilon>0$ there is an open set $U\supseteq E$ with
+    $\mathcal L^1(U)<\varepsilon$.
+
+    In particular, every integrable set of measure zero is negligible.
+
+??? proof "Proof"
+    Suppose $E$ is negligible. Choose a cover of total length less than
+    $\varepsilon/2$ and enumerate its nonempty intervals as $J_k$,
+    with $k\geq1$ (or $1\leq k\leq N$).
+    Put $a_k=\inf J_k$, $b_k=\sup J_k$, and enlarge each interval to
+
+    $$
+    I_k:=
+    \left(a_k-\frac{\varepsilon}{2^{k+3}},
+          b_k+\frac{\varepsilon}{2^{k+3}}\right).
+    $$
+
+    These intervals are open, contain the original intervals regardless
+    of their endpoint types, and satisfy
+
+    $$
+    \sum_k\mathcal L^1(I_k)
+       <\frac{\varepsilon}{2}
+           +\sum_{k=1}^{\infty}\frac{\varepsilon}{2^{k+2}}
+       =\frac{3\varepsilon}{4}<\varepsilon.
+    $$
+
+    Their union $U$ is open and has measure less than $\varepsilon$ by
+    countable subadditivity. For $E=\varnothing$, take $U=\varnothing$.
+
+    Conversely, suppose such open supersets exist. Choose one with
+    $\mathcal L^1(U)<\varepsilon/2$. It is integrable, so
+    [Theorem](#thm-open-interval-covering) covers $U$ by bounded open
+    intervals of total length less than
+    $\mathcal L^1(U)+\varepsilon/2<\varepsilon$. These also cover $E$.
+    The final assertion follows directly from the same covering theorem.
+
+!!! proposition "Proposition (Closure properties of negligible sets)"
+    <a id="prop-negligible-closure"></a>
+    Every countable subset of $\mathbb R$ is negligible.
+    Every subset of a negligible set is negligible, and every countable
+    union of negligible sets is negligible.
+
+??? proof "Proof"
+    **Countable sets.** The empty set has an empty cover. For a nonempty
+    countable set, write $E=\{x_j:j\geq0\}$, allowing repetitions if
+    $E$ is finite. Given $\varepsilon>0$, put $\eta=\varepsilon/8$
+    and take
+
+    $$
+    I_j:=\left(x_j-\frac{\eta}{2^j},
+               x_j+\frac{\eta}{2^j}\right).
+    $$
+
+    Then $E\subseteq\bigcup_{j\geq0}I_j$, and
+
+    $$
+    \sum_{j=0}^{\infty}\mathcal L^1(I_j)
+      =\sum_{j=0}^{\infty}\frac{2\eta}{2^j}
+      =4\eta=\frac{\varepsilon}{2}<\varepsilon.
+    $$
+
+    **Subsets.** Every cover of a set also covers each of its subsets.
+
+    **Countable unions.** Let $E_n$ be negligible for $n\geq1$.
+    Choose a countable interval cover $(I_{n,k})_{k\in K_n}$ of
+    $E_n$ with total length less than $\varepsilon/2^{n+1}$.
+    The family indexed by
+    $\bigcup_{n\geq1}(\{n\}\times K_n)$ is countable and covers
+    $\bigcup_nE_n$. Its total length is at most
+
+    $$
+    \sum_{n=1}^{\infty}\frac{\varepsilon}{2^{n+1}}
+      =\frac{\varepsilon}{2}<\varepsilon.
+    $$
+
+!!! theorem "Theorem (Integration over a negligible set)"
+    <a id="thm-negligible-support"></a>
+    Let $I$ be a compact cell and $f:I\to\mathbb R$.
+    If $\{x\in I:f(x)\neq0\}$ is negligible, then
+
+    $$
+    f\in\operatorname{KH}(I),
+    \qquad
+    \int_I f=0.
+    $$
+
+??? proof "Proof"
+    Put $E=\{x\in I:f(x)\neq0\}$. For $n\geq0$, define
+
+    $$
+    E_n:=\{x\in I:n<|f(x)|\leq n+1\}.
+    $$
+
+    These sets are pairwise disjoint and cover $E$.
+    Each is negligible because it is a subset of $E$.
+    Fix $\varepsilon>0$ and put $\eta=\varepsilon/3$.
+    By [Lemma](#lem-negligible-open-covers), choose open sets
+    $U_n\supseteq E_n$ with
+
+    $$
+    \mathcal L^1(U_n)<\frac{\eta}{(n+1)2^n}.
+    $$
+
+    For $x\in E_n$, choose
+
+    $$
+    0<\delta(x)<\operatorname{dist}(x,\mathbb R\setminus U_n).
+    $$
+
+    This is possible because $U_n$ is open; its finite measure also
+    ensures that its complement is nonempty.
+    The disjointness of the $E_n$ makes the definition unambiguous.
+    Extend $\delta$ positively to $I\setminus E$, for example by setting
+    it equal to $1$ there.
+
+    Let $\Pi$ be any $\delta$-fine tagged division of $I$, and set
+    $\Pi_n=\{(J,x)\in\Pi:x\in E_n\}$.
+    For each $(J,x)\in\Pi_n$, fineness and the choice of $\delta(x)$
+    imply $J\subseteq U_n$. Tags outside $E$ contribute zero.
+    Hence
+
+    $$
+    \begin{aligned}
+    |S(\Pi,f)|
+    &\leq\sum_{n=0}^{\infty}
+           \sum_{(J,x)\in\Pi_n}|f(x)|\lambda(J)\\
+    &\leq\sum_{n=0}^{\infty}(n+1)
+           \sum_{(J,x)\in\Pi_n}\mathcal L^1(\operatorname{int}J)\\
+    &=\sum_{n=0}^{\infty}(n+1)
+       \mathcal L^1\!\left(
+           \bigcup_{(J,x)\in\Pi_n}\operatorname{int}J\right)\\
+    &\leq\sum_{n=0}^{\infty}(n+1)\mathcal L^1(U_n)\\
+    &\leq\sum_{n=0}^{\infty}\frac{\eta}{2^n}
+      =2\eta<\varepsilon.
+    \end{aligned}
+    $$
+
+    The equality uses the disjointness of the interiors in a tagged
+    division. Although the notation is an infinite sum, only finitely
+    many $\Pi_n$ are nonempty.
+    This proves KH-integrability with integral zero, without assuming
+    that $f$ is bounded.
+
+!!! corollary "Corollary (Negligible sets and measure zero)"
+    <a id="cor-negligible-measure-zero"></a>
+    A set $E\subseteq\mathbb R$ is negligible if and only if it is
+    measurable and $\mathcal L^1(E)=0$.
+    Consequently, every subset of a measurable set of measure zero
+    is measurable and has measure zero.
+
+??? proof "Proof"
+    If $E$ is negligible, apply
+    [Theorem](#thm-negligible-support) to $\mathbf1_E|_I$ for each
+    compact cell $I$. Its integral is zero, so $E\cap I$ is integrable
+    with measure zero. Thus $E$ is measurable, and
+    [compact exhaustion](#prop-measure-exhaustion) gives
+    $\mathcal L^1(E)=0$.
+
+    Conversely, a measurable set of measure zero is integrable and is
+    negligible by [Lemma](#lem-negligible-open-covers).
+    The last assertion follows from closure of negligible sets under
+    taking subsets.
+
+!!! corollary "Corollary (Changes on a negligible set)"
+    <a id="cor-negligible-modification"></a>
+    Let $f,g:I\to\mathbb R$, where $I$ is a compact cell.
+    If $f\in\operatorname{KH}(I)$ and $\{x\in I:f(x)\neq g(x)\}$ is negligible, then
+
+    $$
+    g\in\operatorname{KH}(I),
+    \qquad
+    \int_I g=\int_I f.
+    $$
+
+??? proof "Proof"
+    The function $g-f$ vanishes outside a negligible set.
+    By [Theorem](#thm-negligible-support), it is KH-integrable with
+    integral zero. Apply linearity to $g=f+(g-f)$.

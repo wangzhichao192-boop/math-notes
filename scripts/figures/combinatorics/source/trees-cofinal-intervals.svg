@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-labelledby="title desc">
+  <title id="title">Colouring pairs by cofinal cuts</title>
+  <desc id="desc">A cofinal increasing sequence cuts kappa into bounded intervals. A red pair crosses a cut; a blue pair has no cut between its endpoints.</desc>
+  <style>.label{font:20px sans-serif;fill:#334155}.small{font:18px sans-serif;fill:#475569}.red{font:20px sans-serif;fill:#b84b50}.blue{font:20px sans-serif;fill:#2773a5}</style>
+  <rect width="900" height="250" rx="12" fill="#f8fafc"/>
+  <path d="M56 166H830" stroke="#64748b" stroke-width="2"/>
+  <path d="M822 161L832 166L822 171" stroke="#64748b" stroke-width="2" fill="none"/>
+  <g stroke="#64748b" stroke-width="2"><path d="M69 159V173M210 156V176M350 156V176M490 156V176M630 156V176M770 156V176"/></g>
+  <g class="label" text-anchor="middle"><text x="69" y="204" class="label" text-anchor="middle">0</text><text x="210" y="204" class="label" text-anchor="middle">f(0)</text><text x="350" y="204" class="label" text-anchor="middle">f(1)</text><text x="490" y="204" class="label" text-anchor="middle">f(2)</text><text x="630" y="204" class="label" text-anchor="middle">f(3)</text><text x="770" y="204" class="label" text-anchor="middle">…</text></g>
+  <text class="label" x="848" y="172">κ</text>
+  <path d="M132 164C153 34 439 34 462 164" stroke="#c65b60" stroke-width="3" fill="none"/>
+  <circle cx="132" cy="166" r="4" fill="#c65b60"/><circle cx="462" cy="166" r="4" fill="#c65b60"/>
+  <text class="red" text-anchor="middle" x="297" y="50">red: a cut lies between the endpoints</text>
+  <path d="M537 164C544 103 589 103 598 164" stroke="#3181b5" stroke-width="3" fill="none"/>
+  <circle cx="537" cy="166" r="4" fill="#3181b5"/><circle cx="598" cy="166" r="4" fill="#3181b5"/>
+  <text class="blue" text-anchor="middle" x="645" y="91">blue: no cut between the endpoints</text>
+</svg>

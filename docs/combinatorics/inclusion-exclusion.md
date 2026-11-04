@@ -1,103 +1,6 @@
 # Inclusion–Exclusion and Restricted Counting
 
-This chapter begins with set partitions and Stirling numbers of the second kind, interprets the two kinds of Stirling numbers as inverse changes of polynomial basis, and develops finite-difference calculus. Möbius inversion on the Boolean lattice then yields inclusion–exclusion, derangements, rook polynomials, and the restricted-position formulation of the ménage problem.
-
-## Set Partitions
-
-!!! definition "Definition (Set partition)"
-    <a id="def-6-1-1"></a>
-    A **partition** of an $n$-element set $N$ into $k$ blocks is a collection
-
-    $$
-    \{B_1,\ldots,B_k\}
-    $$
-
-    satisfying
-
-    $$
-    B_i\ne\varnothing,
-    \qquad
-    B_i\cap B_j=\varnothing\quad(i\ne j),
-    \qquad
-    B_1\cup\cdots\cup B_k=N.
-    $$
-
-    The order of the blocks is irrelevant.
-
-!!! definition "Definition (Stirling number of the second kind)"
-    <a id="def-6-1-2"></a>
-    The **Stirling number of the second kind** is
-
-    $$
-    S(n,k)
-    =
-    \#\{\text{partitions of }[n]\text{ into }k\text{ blocks}\}.
-    $$
-
-!!! proposition "Proposition (Surjections and set partitions)"
-    <a id="prop-6-1-3"></a>
-    Let $|N|=n$ and $|X|=x$. Then
-
-    $$
-    \#\{f:N\to X:f\text{ is surjective}\}
-    =x!S(n,x).
-    $$
-
-??? proof "Proof"
-    If $f:N\to X$ is surjective, its nonempty fibers
-
-    $$
-    \{f^{-1}(a):a\in X\}
-    $$
-
-    partition $N$ into $x$ blocks. Conversely, begin with a partition of $N$ into $x$ blocks and bijectively assign the $x$ elements of $X$ to those blocks. There are $x!$ assignments, and each one produces a unique surjection.
-
-!!! theorem "Theorem (Monomials in the falling-factorial basis)"
-    <a id="thm-6-1-4"></a>
-    Define
-
-    $$
-    (x)_k=x(x-1)\cdots(x-k+1),
-    \qquad
-    (x)_0=1.
-    $$
-
-    Then, as a polynomial identity in $x$,
-
-    $$
-    x^n
-    =
-    \sum_{k=0}^n S(n,k)(x)_k.
-    \tag{1}
-    $$
-
-??? proof "Proof by counting functions according to their image"
-    It is enough to prove equality for every $x\in\mathbb N$, since two polynomials that agree at infinitely many values are equal.
-
-    Let $|N|=n$ and $|X|=x$. The left-hand side counts all functions $f:N\to X$. If the image $Y=f(N)$ has cardinality $k$, then:
-
-    1. choose $Y\subseteq X$ in $\binom{x}{k}$ ways;
-    2. choose a surjection $N\to Y$ in $k!S(n,k)$ ways.
-
-    Hence
-
-    $$
-    \#X^N
-    =
-    \sum_{k=0}^n\binom{x}{k}k!S(n,k)
-    =
-    \sum_{k=0}^nS(n,k)(x)_k.
-    $$
-
-!!! remark "Remark (Two polynomial bases)"
-    <a id="rem-6-1-5"></a>
-    The monomials $\{x^k:k\ge0\}$ form a basis of $\mathbb C[x]$. Equation (1) shows that the falling factorials
-
-    $$
-    \{(x)_k:k\ge0\}
-    $$
-
-    form another basis, with the Stirling numbers of the second kind as change-of-basis coefficients.
+Building on [Stirling numbers and set partitions](counting-basics.md#set-partitions), this chapter develops finite differences and polynomial-basis inversion. Möbius inversion on the Boolean lattice then yields inclusion–exclusion, derangements, rook polynomials, and the restricted-position formulation of the ménage problem.
 
 ## Finite Differences
 
@@ -811,3 +714,7 @@ $$
     $$
 
 <!-- Source audit: all mathematical content visible in IMG_0101–IMG_0105 is retained above. -->
+
+<script>
+if (new Set(["def-6-1-1", "def-6-1-2", "prop-6-1-3", "rem-6-1-5", "set-partitions", "thm-6-1-4"]).has(decodeURIComponent(location.hash.slice(1)))) location.replace(new URL("../counting-basics/" + location.hash, location.href));
+</script>

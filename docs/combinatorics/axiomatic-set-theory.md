@@ -1,39 +1,37 @@
-# Axiomatic Set Theory
+# Set Theory
 
-Familiar notation such as $\varnothing$, $\{a,b\}$, and $a\times b$ hides existence claims. An axiomatic treatment makes these claims explicit: it specifies a membership relation, states the properties it must satisfy, and proves that the objects needed for further mathematics exist. This chapter develops these foundations using directed graphs, first-order formulas, and the replacement schema, then studies well-orders, ordinals, transfinite recursion, and Choice. Infinity supplies the natural-number ordinal; cardinal arithmetic and cofinality describe the sizes of infinite sets and the unions that preserve them.
+This chapter develops set constructions from membership axioms, followed by ordinals, transfinite recursion, Choice, cardinals, and cofinality. These provide the language and construction principles for [Infinite Combinatorics](infinite-combinatorics.md): ordinals index levels and transfinite stages, cardinals and cofinality control sizes and unions, and Choice supplies well-orderings and maximality arguments.
 
-The main distinction is between an external description of some vertices and a vertex representing exactly those vertices as its elements. The early examples keep these two levels separate; the later existence proofs explain when they coincide. Only the axioms stated below are assumed, and Choice enters only in its own section. Infinity is introduced in the section on finite ordinals; the axiom of Foundation is not assumed. The later discussion of standard and nonstandard finite ordinals returns to the distinction between internal sets and external descriptions.
+External collections are distinguished from sets represented inside a membership structure. Only the stated axioms are assumed: Infinity and Choice enter in their respective sections, and Foundation is not assumed. The axiomatic development explains the foundations of these tools; it is not needed for the preceding countable Ramsey and computability arguments.
+
+<a id="axiomatic-set-theory"></a>
 
 ## Set-Theoretic Axioms
 
 <a id="membership-structures"></a>
 
-The axioms constrain a membership structure. First-order formulas then make definability precise, allowing Replacement to be stated and used to derive Separation, the empty set, and Pairing.
-
-A directed graph provides a concrete interpretation of membership. The axioms restrict which graphs are admissible; drawing or describing a collection of vertices does not automatically supply a new vertex for it.
+We interpret membership as a directed graph and use first-order formulas to state Replacement, from which Separation, the empty set, and Pairing follow.
 
 !!! definition "Definition (Membership structure)"
     <a id="def-membership-structure"></a>
-    A **membership structure** consists of a nonempty external set $M$ of vertices and a binary relation $\in_M$ on $M$. Its vertices are called **sets** within the structure. Following the direction used on the board,
+    A **membership structure** is a nonempty external set $M$ with a binary relation $\in_M$. Its vertices are the internal **sets**, with arrows directed by
 
     $$
     b\longrightarrow a
     \quad\Longleftrightarrow\quad a\in_M b.
     $$
 
-    Thus the elements of $b$ are its **outgoing neighbours**. Loops are allowed at this stage: a loop at $a$ means $a\in_M a$.
-
-    When the structure is fixed, write $\in$ for $\in_M$. All quantifiers in the set-theoretic formulas range over vertices of $M$: $\forall x$ means “for every vertex $x$”, and $\exists x$ means “there is a vertex $x$”. Equality means equality of vertices.
+    Elements are **outgoing neighbours**; a loop at $a$ means $a\in_M a$. Write $\in$ for $\in_M$ when the structure is fixed. All set-theoretic quantifiers range over $M$, and equality is equality of vertices.
 
 !!! notation "Notation (Sets and meta-sets)"
     <a id="notation-set-meta-set"></a>
-    The ordinary collections used externally to describe the graph are called **meta-sets** in this lecture. For a vertex $a$, its external collection of elements is
+    External collections are called **meta-sets**. For a vertex $a$, put
 
     $$
     \operatorname{El}(a)=\{x\in M:x\in_M a\}.
     $$
 
-    A meta-set $A\subseteq M$ is **represented** by an internal set $a$ if $\operatorname{El}(a)=A$. The meta-set $A$ and the vertex $a$ are different kinds of objects. In particular, an external subset of $M$ need not be represented by any vertex.
+    A meta-set $A\subseteq M$ is **represented** by $a$ if $\operatorname{El}(a)=A$. Not every external subset of $M$ need have a representative.
 
 !!! example "Example (Reading the arrows)"
     <a id="ex-membership-arrows"></a>
@@ -44,20 +42,20 @@ A directed graph provides a concrete interpretation of membership. The axioms re
     \operatorname{El}(b)=\operatorname{El}(c)=\{a\}_{\mathrm{meta}}.
     $$
 
-    This is a graph to interpret, not yet a model of all the axioms. The two distinct vertices $b,c$ have the same elements, which the next axiom will prohibit.
+    The distinct vertices $b,c$ have the same elements, so this graph fails extensionality.
 
     <figure markdown="span">
       ![Two arrows from b and c to a, showing that a is an element of both vertices](../assets/combinatorics/sets-membership.svg)
-      <figcaption>Arrows run from a set to an element, as on the board. The external list of outgoing neighbours is not itself an additional vertex.</figcaption>
+      <figcaption>Arrows run from a set to an element.</figcaption>
     </figure>
 
 !!! example "Example (A vertex and its element collection)"
     <a id="ex-vertex-element-collection"></a>
-    In the schematic picture below, the arrows $a\to b$ and $a\to c$ mean $b,c\in a$. The boundary around $b,c$ groups the displayed elements externally; it is not an additional vertex. If these are exactly the outgoing neighbours of $a$, then $\operatorname{El}(a)=\{b,c\}_{\mathrm{meta}}$. Other membership edges at $b,c$ are not specified by the sketch.
+    The arrows $a\to b,c$ mean $b,c\in a$. If these are all of $a$'s outgoing edges, then $\operatorname{El}(a)=\{b,c\}_{\mathrm{meta}}$. The boundary is an external grouping, not a vertex; edges from $b,c$ are unspecified.
 
     <figure markdown="span">
       ![The vertex a points to b and c, which are grouped by an external boundary](../assets/combinatorics/sets-vertex-collection.svg)
-      <figcaption>A redraw of the later board reminder: a representing vertex and the externally grouped elements play different roles.</figcaption>
+      <figcaption>The vertex $a$ represents the externally grouped elements.</figcaption>
     </figure>
 
 !!! definition "Definition (Inclusion and extensionality)"
@@ -76,7 +74,7 @@ A directed graph provides a concrete interpretation of membership. The axioms re
     \longrightarrow a=b\bigr).
     $$
 
-    It says that sets with the same elements are equal. Consequently, a representable meta-set has a unique representative, and $a\subseteq b$ and $b\subseteq a$ together imply $a=b$. Extensionality supplies uniqueness, not the existence of a representative.
+    Thus representatives are unique, and mutual inclusion implies equality. Extensionality does not assert existence.
 
 !!! definition "Definition (Union and power-set axioms)"
     <a id="def-union-power-axioms"></a>
@@ -88,7 +86,7 @@ A directed graph provides a concrete interpretation of membership. The axioms re
     \exists y\,(y\in a\land x\in y)\bigr).
     $$
 
-    By extensionality, this $b$ is unique; denote it by $\bigcup a$. Its elements are the vertices reachable from $a$ by a directed path of length two.
+    Its unique witness $\bigcup a$ contains exactly the vertices reachable from $a$ in two steps.
 
     The **power-set axiom** states
 
@@ -97,7 +95,7 @@ A directed graph provides a concrete interpretation of membership. The axioms re
     (x\in b\longleftrightarrow x\subseteq a).
     $$
 
-    Its unique witness is denoted by $\mathcal P(a)$. The quantified variable $x$ ranges over existing internal sets. The axiom collects all such $x$ whose elements belong to $a$.
+    Its unique witness $\mathcal P(a)$ collects all existing internal subsets of $a$.
 
 !!! remark "Remark (Pairing is still to be proved)"
     <a id="rem-pairing-deferred"></a>
@@ -108,7 +106,7 @@ A directed graph provides a concrete interpretation of membership. The axioms re
     \bigl(x\in c\longleftrightarrow(x=a\lor x=b)\bigr).
     $$
 
-    Its witness would be written $\{a,b\}$. In this lecture it will be derived from the other axioms, so it is not available yet. Before this derivation, even $\bigcup\{a,b\}$ is not a justified construction: Union applies to an existing set, and the existence of $\{a,b\}$ is precisely what remains to be proved. Binary intersections also require an existence argument.
+    The witness $\{a,b\}$ will be derived below. Until then $\bigcup\{a,b\}$ is unavailable: Union requires an existing input. Binary intersections also need an existence proof.
 
 !!! example "Example (Testing the axioms on small graphs)"
     <a id="ex-membership-counterexamples"></a>
@@ -125,9 +123,7 @@ A directed graph provides a concrete interpretation of membership. The axioms re
 
 !!! example "Example (The one-loop structure)"
     <a id="ex-one-loop-structure"></a>
-    Let $M$ have just one vertex $q$, with the loop $q\to q$. Extensionality holds. The union axiom is satisfied by $\bigcup q=q$, since the only possible element occurs on a length-two path. Also $q\subseteq q$, so the power-set axiom is satisfied by $\mathcal P(q)=q$.
-
-    Nevertheless, there is no internal empty set: the only vertex has an element. The external empty meta-set exists in the description of the graph, but has no representative. This shows why an internal empty set cannot simply be assumed from these three axioms.
+    Let $M=\{q\}_{\mathrm{meta}}$ with the loop $q\to q$. Extensionality holds, as do Union and Power Set with $\bigcup q=\mathcal P(q)=q$. There is no internal empty set, since $q$ has an element. Thus these three axioms alone do not give a representative of the empty meta-set.
 
     <figure markdown="span">
       ![A single vertex q with a loop and its internal union and power set both equal to q](../assets/combinatorics/sets-one-loop.svg)
@@ -145,16 +141,16 @@ A directed graph provides a concrete interpretation of membership. The axioms re
     \{a,b\}_{\mathrm{meta}}.
     $$
 
-    It is not yet justified to write $\mathcal P(c)=\{\varnothing,\{a\},\{b\},c\}$ internally: the first three meta-sets may have no internal representatives. If $c$ is the only existing internal subset of $c$, Power Set gives a vertex $p$ whose only element is $c$. Thus $\mathcal P(c)=p=\{c\}$, rather than a set with four elements. This is a conditional illustration of the axiom before the later existence proofs, not a claim that these missing representatives persist after Replacement is assumed.
+    The first three meta-sets need not yet have representatives. If $c$ is its only internal subset, then $\mathcal P(c)=\{c\}$. This conditional example concerns the axioms so far; Empty Set and Pairing will later supply all four subsets.
 
     <figure markdown="span">
       ![An internal power set collects represented subsets; an external list alone supplies no missing vertices](../assets/combinatorics/sets-internal-power.svg)
-      <figcaption>The graph on the left is schematic: other elements of $a,b$ are omitted. The three external descriptions on the right are not being added as vertices. After Empty Set and Pairing are proved, all four representatives will exist.</figcaption>
+      <figcaption>Edges from $a,b$ are omitted. The external descriptions on the right are not additional vertices.</figcaption>
     </figure>
 
 ### Definability
 
-Replacement applies to relations specified by formulas. The syntax must therefore be fixed before the schema can be stated. Formulas describe properties of existing vertices; a further axiom is needed to turn their solutions into an internal set.
+Replacement applies to relations defined by first-order formulas.
 
 !!! definition "Definition (Formulas of set theory)"
     <a id="def-set-theory-formulas"></a>
@@ -171,7 +167,7 @@ Replacement applies to relations specified by formulas. The syntax must therefor
     + If $E,F$ are formulas, then $E\lor F$ is a formula.
     + If $E$ is a formula, then $\exists x_i\,E$ is a formula.
 
-    Every formula is a finite expression obtained by these rules. The external indexing of the variable symbols does not assert the existence of an internal set of natural numbers.
+    Formulas are externally finite expressions; indexing their variables does not require an internal infinite set.
 
 !!! notation "Notation (Derived logical operations)"
     The other connectives and the universal quantifier are abbreviations:
@@ -187,9 +183,9 @@ Replacement applies to relations specified by formulas. The syntax must therefor
 
 !!! definition "Definition (Free variables, parameters, and sentences)"
     <a id="def-free-variables-parameters"></a>
-    In $\exists x_i\,E$, the formula $E$ is the **scope** of the quantifier. An occurrence of $x_i$ is **bound** if it lies in the scope of a quantifier binding $x_i$; otherwise that occurrence is **free**. The same variable symbol may have free and bound occurrences in one formula.
+    In $\exists x_i\,E$, $E$ is the quantifier's **scope**. An occurrence of $x_i$ within that scope is **bound**; an occurrence not bound by a quantifier is **free**. A symbol may have both kinds of occurrences.
 
-    The notation $F(y_1,\ldots,y_n)$ says that all free variables of $F$ are among these distinct variable symbols; some of them may not actually occur. A **sentence** is a formula with no free variables.
+    Write $F(y_1,\ldots,y_n)$ when all free variables lie among the listed symbols, which need not all occur. A **sentence** has no free variables.
 
     Given a parameter-free formula $F(y_1,\ldots,y_n,z_1,\ldots,z_k)$ and fixed internal sets $p_1,\ldots,p_k$, interpreting the free occurrences of $z_i$ as $p_i$ gives the formula with parameters
 
@@ -197,7 +193,7 @@ Replacement applies to relations specified by formulas. The syntax must therefor
     F(y_1,\ldots,y_n,p_1,\ldots,p_k).
     $$
 
-    Bound variables can be renamed before substitution to avoid capture. Parameters are fixed vertices, not additional variables over which the remaining quantifiers range.
+    Rename bound variables to avoid capture; parameters remain fixed during evaluation.
 
 !!! example "Example (Keeping track of a parameter)"
     <a id="ex-parameter-scope"></a>
@@ -207,7 +203,7 @@ Replacement applies to relations specified by formulas. The syntax must therefor
     F(x,p):=x\in p\land\exists y\,(y\in x),
     $$
 
-    $x,p$ are free and $y$ is bound. After fixing $p$, this formula describes the nonempty elements of that particular set. The sentence $\forall x\,\forall p\,F(x,p)$ makes an assertion about every pair of vertices and has a different meaning. Renaming the bound variable $y$ to an unused symbol does not change the property.
+    $x,p$ are free and $y$ is bound. Fixing $p$ defines its nonempty elements, whereas $\forall x\,\forall p\,F(x,p)$ is a sentence about all pairs. Renaming bound $y$ does not change the property.
 
 !!! definition "Definition (Definable relations and collections)"
     <a id="def-definable-collection"></a>
@@ -219,9 +215,7 @@ Replacement applies to relations specified by formulas. The syntax must therefor
     F(a_1,\ldots,a_n,p_1,\ldots,p_k)\text{ holds in }M.
     $$
 
-    A **collection** in the lecture's terminology is a unary definable relation, also commonly called a **definable class**. It is represented by a set $b$ if its defining property is equivalent to $x\in b$ for every vertex $x$.
-
-    The formula $x=x$ defines the collection of all internal sets. The formula $x\notin x$ defines the collection of sets not belonging to themselves. Both are meaningful formulas; neither description by itself proves representability.
+    A **collection**, or **definable class**, is a unary definable relation. A set $b$ represents it if its defining property is equivalent to $x\in b$. For example, $x=x$ and $x\notin x$ define collections, without asserting their representability.
 
 !!! remark "Remark (Three levels of description)"
     <a id="rem-three-levels"></a>
@@ -232,11 +226,11 @@ Replacement applies to relations specified by formulas. The syntax must therefor
     | Meta-set | An external collection used to discuss the structure | Not automatic |
     | Collection | The solutions of a formula with fixed parameters | Requires an existence argument |
 
-    Every internal set determines a collection, using the formula $x\in a$ with parameter $a$. An arbitrary external meta-set need not be definable. A definable collection need not be represented by an internal set. Keeping these statements separate is essential for the power-set example and Russell's argument.
+    Every set defines a collection by $x\in a$. A meta-set need not be definable, and a definable collection need not be a set.
 
 ### Replacement
 
-Replacement asserts that the image of an existing set under a definable functional relation is again a set. Here **functional** means that each input has at most one output. This partial-functional version is the one written on the board.
+Replacement makes definable images of sets into sets. We use the partial-functional version: each input has at most one output.
 
 !!! definition "Definition (Replacement schema)"
     <a id="def-replacement-schema"></a>
@@ -255,9 +249,7 @@ Replacement asserts that the image of an existing set under a definable function
     \end{aligned}
     $$
 
-    The resulting $b$ is unique by extensionality. After fixing the parameters, its elements are exactly the outputs obtained from inputs in $a$. Inputs with no output contribute nothing. Injectivity is not required: several inputs may produce the same output.
-
-    This is a **schema**: there is one first-order axiom for each formula $F$. The phrase “for every formula” belongs to the external description of the theory; it is not a quantifier over formulas inside the displayed sentence.
+    Extensionality makes $b$ unique. Inputs without outputs contribute nothing; injectivity is not required. This is a **schema**, with one axiom for each formula $F$, rather than an internal quantifier over formulas.
 
 !!! example "Example (Filtering by a partial identity)"
     <a id="ex-replacement-filter"></a>
@@ -267,7 +259,7 @@ Replacement asserts that the image of an existing set under a definable function
     F(x,y,\bar p):=(y=x\land G(x,\bar p)).
     $$
 
-    An input satisfying $G$ maps to itself; any other input has no output. This relation is functional regardless of which inputs satisfy $G$. Replacement therefore forms the subcollection of an existing set consisting of the inputs that pass the test. There is no need to assign a default output to rejected inputs.
+    This partial identity is functional: precisely the inputs satisfying $G$ map to themselves. Replacement therefore collects those inputs from any existing set, without default outputs for rejected inputs.
 
 !!! theorem "Theorem (Separation schema)"
     <a id="thm-separation-schema"></a>
@@ -278,7 +270,7 @@ Replacement asserts that the image of an existing set under a definable function
     \bigl(y\in b\longleftrightarrow(y\in a\land G(y,\bar p))\bigr).
     $$
 
-    It is denoted by $\{y\in a:G(y,\bar p)\}$. The board calls this the **axiom schema of comprehension**; here it is a theorem derived from Replacement, and “comprehension” is restricted to an already existing set $a$.
+    Write $\{y\in a:G(y,\bar p)\}$. This is the board's **comprehension schema**, restricted to an existing set and derived here from Replacement.
 
 ??? proof "Proof"
     Apply Replacement to the functional relation $F(x,y,\bar p):=(x=y\land G(x,\bar p))$. Its image of $a$ satisfies
@@ -298,36 +290,36 @@ Replacement asserts that the image of an existing set under a definable function
     There is a unique set with no elements. It is denoted by $\varnothing$.
 
 ??? proof "Proof"
-    Choose any set $a$, which is possible because the domain of the structure is nonempty. By [Theorem](#thm-separation-schema), the set
+    Choose any set $a$. By [Theorem](#thm-separation-schema),
 
     $$
     \{x\in a:x\ne x\}
     $$
 
-    exists. No vertex satisfies $x\ne x$, so this set has no elements. Any two sets with no elements are equal by extensionality.
+    exists and has no elements. Uniqueness follows from extensionality.
 
 !!! theorem "Theorem (Pairing)"
     <a id="thm-pairing-existence"></a>
     For any sets $a,b$, there is a unique set whose elements are precisely $a,b$. Denote it by $\{a,b\}$; when $a=b$, write $\{a\}$.
 
 ??? idea "Idea"
-    Replacement needs an existing source set. Construct a two-element source using two successive power sets of the empty set, and send its two elements to $a$ and $b$. This proves Pairing without using Pairing to create the source.
+    Two successive power sets of the empty set provide a two-element source. Replacement sends its elements to $a,b$.
 
     <figure markdown="span">
       ![Dependencies from replacement to separation, the empty set, two power sets, and pairing](../assets/combinatorics/sets-pairing-dependencies.svg)
-      <figcaption>The two inputs are already available before the replacement step. Their distinctness follows from the fact that one has no elements and the other has an element.</figcaption>
+      <figcaption>The source has two distinct elements before Pairing is available.</figcaption>
     </figure>
 
 ??? proof "Proof"
-    The only subset of $\varnothing$ is $\varnothing$: any subset has no elements and is equal to $\varnothing$ by extensionality. Hence
+    Extensionality makes $\varnothing$ its only subset, so
 
     $$
     \mathcal P(\varnothing)=\{\varnothing\}.
     $$
 
-    This equation establishes the existence of the singleton using Power Set, not Pairing. The sets $\varnothing$ and $\{\varnothing\}$ are distinct, since the latter has an element.
+    Power Set thus supplies $\{\varnothing\}\ne\varnothing$ without Pairing.
 
-    An internal subset of $\{\varnothing\}$ either has no elements or contains $\varnothing$, its only possible element. In the first case it equals $\varnothing$; in the second it equals $\{\varnothing\}$. Both exist, so
+    A subset of $\{\varnothing\}$ is either empty or contains its sole possible element. Hence
 
     $$
     D:=\mathcal P(\{\varnothing\})
@@ -341,24 +333,22 @@ Replacement asserts that the image of an existing set under a definable function
        \lor(x=\{\varnothing\}\land y=b).
     $$
 
-    This is functional because $\varnothing\ne\{\varnothing\}$, and it is undefined outside $D$. Its image has exactly the elements $a,b$, even when $a=b$. Extensionality gives the unique set $\{a,b\}$.
+    Since $\varnothing\ne\{\varnothing\}$, this relation is functional, with domain $D$ and image $\{a,b\}$, including when $a=b$. Extensionality gives uniqueness.
 
 !!! example "Example (Revisiting the two-element power set)"
     <a id="ex-two-element-power-set"></a>
-    Now let $a\ne b$. Empty Set and Pairing supply $\varnothing$, $\{a\}$, $\{b\}$, and $\{a,b\}$. Every subset of $\{a,b\}$ is one of these four sets, according to whether it contains $a$ and whether it contains $b$. Thus the earlier classroom question now has the justified answer
+    For $a\ne b$, Empty Set and Pairing supply all four subsets, so
 
     $$
     \mathcal P(\{a,b\})
     =\{\varnothing,\{a\},\{b\},\{a,b\}\}.
     $$
 
-    The four-element set on the right is supplied by the power-set axiom. No separate assumption about four-element sets is being made.
+    Power Set supplies the four-element set on the right.
 
 ## Set Constructions
 
-The derived existence principles supply familiar set operations, ordered pairs, Cartesian products, functions, and indexed families. Each construction needs a bounding set or a uniquely defined image; the earlier axioms justify those steps.
-
-Separation and Pairing now justify the usual elementary constructions. Each definition below is accompanied by an existing ambient set or an axiom that supplies its elements.
+Separation, Pairing, and Replacement now supply the usual set operations, Cartesian products, functions, and indexed families.
 
 !!! theorem "Theorem (No universal set)"
     <a id="thm-no-universal-set"></a>
@@ -381,7 +371,7 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
 
 !!! remark "Remark (Russell's paradox and restricted comprehension)"
     <a id="rem-russell-separation"></a>
-    Unrestricted comprehension would assert a set $B=\{x:x\notin x\}$, producing $B\in B\longleftrightarrow B\notin B$ immediately. Separation instead gives $R_a=\{x\in a:x\notin x\}$ for an existing set $a$. This is consistent with the construction: necessarily $R_a\notin a$, since assuming $R_a\in a$ would produce the same contradiction. The restriction to $a$ is what prevents a universal set from being constructed.
+    Unrestricted comprehension gives $B=\{x:x\notin x\}$ and the contradiction $B\in B\longleftrightarrow B\notin B$. Separation gives only $R_a=\{x\in a:x\notin x\}$, for which necessarily $R_a\notin a$.
 
 !!! definition "Definition (Binary intersection and union)"
     <a id="def-binary-set-operations"></a>
@@ -393,7 +383,7 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
     a\cup b:=\bigcup\{a,b\}.
     $$
 
-    The intersection exists by Separation. The union exists by Pairing followed by Union. Their defining membership conditions are
+    Existence follows from Separation and from Pairing followed by Union, respectively. Thus
 
     $$
     \begin{aligned}
@@ -402,7 +392,7 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
     \end{aligned}
     $$
 
-    These conditions also show that the definitions are symmetric in $a,b$.
+    Both operations are symmetric in $a,b$.
 
 !!! definition "Definition (Ordered pairs and tuples)"
     <a id="def-set-ordered-pair"></a>
@@ -412,13 +402,13 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
     (a,b):=\{\{a\},\{a,b\}\}.
     $$
 
-    Each inner set and then the outer set exists by Pairing. Tuples are built recursively; in particular,
+    Pairing supplies all three sets. Define tuples recursively, for example
 
     $$
     (a,b,c):=(a,(b,c)).
     $$
 
-    Parentheses specify order; the braces inside the encoding are ordinary unordered sets.
+    The encoding uses unordered sets to record ordered coordinates.
 
 !!! proposition "Proposition (Recovering the coordinates)"
     <a id="prop-ordered-pair-injective"></a>
@@ -429,9 +419,9 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
     $$
 
 ??? proof "Proof"
-    If the coordinates agree, so do the defining sets. Conversely, let $p=(a,b)=(c,d)$. Using $p=\{\{a\},\{a,b\}\}$, a vertex $x$ belongs to every member of $p$ exactly when $x=a$: membership in $\{a\}$ forces this, and $a$ belongs to both members. The same property is equivalent to $x=c$ using the other representation. Hence $a=c$. This compares membership conditions and does not assume a general intersection operation.
+    The reverse implication is immediate. If $p=(a,b)=(c,d)$, then $a$ is the unique element belonging to every member of $p$, as is $c$. Hence $a=c$, without using a general intersection operation.
 
-    Also $\bigcup p=\{a,b\}=\{a,d\}$. If this set has no element other than $a$, then $b=d=a$. Otherwise its unique element other than $a$ must be both $b$ and $d$. Hence $b=d$. This includes the diagonal case $a=b$, where the outer set has only one element.
+    Now $\bigcup p=\{a,b\}=\{a,d\}$. If it contains only $a$, then $b=d=a$; otherwise its unique other element is both $b$ and $d$. This also covers the diagonal case.
 
 !!! definition "Definition (Cartesian product)"
     <a id="def-set-cartesian-product"></a>
@@ -443,7 +433,7 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
     \exists x\,\exists y\,(x\in a\land y\in b\land z=(x,y))\bigr\}.
     $$
 
-    It exists by Separation from $\mathcal P(\mathcal P(a\cup b))$. The notation $z=(x,y)$ abbreviates the formula saying that $z$ is the Kuratowski pair of $x,y$; all the set notation can be expanded into formulas using membership and equality.
+    Separation supplies this set. Here $z=(x,y)$ abbreviates the Kuratowski-pair formula in membership and equality.
 
 !!! remark "Remark (Why two power sets appear)"
     <a id="rem-cartesian-product-bound"></a>
@@ -455,7 +445,7 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
     (x,y)\subseteq\mathcal P(a\cup b),
     $$
 
-    and therefore $(x,y)\in\mathcal P(\mathcal P(a\cup b))$. The first power set contains the two inner sets; the second contains the set whose elements are those inner sets. Confusing $\subseteq$ with $\in$ at this step would place the ordered pair in the wrong ambient set.
+    so $(x,y)\in\mathcal P(\mathcal P(a\cup b))$. The two power sets distinguish containment of the inner sets from membership of their pair.
 
 !!! proposition "Proposition (Finite meta-sets are representable)"
     <a id="prop-finite-meta-sets"></a>
@@ -469,14 +459,14 @@ Separation and Pairing now justify the usual elementary constructions. Each defi
     \qquad(0\le j<n).
     $$
 
-    Pairing supplies each singleton, and binary union supplies each next set. The elements of $s_j$ are exactly $a_1,\ldots,a_j$, so $s_n$ represents the given meta-set. Repetitions do not affect the result. This is an external finite induction; it does not assume an internal infinite set or assert representability of every infinite meta-set.
+    Pairing and binary union supply each step. Then $s_j$ has exactly the elements $a_1,\ldots,a_j$, so $s_n$ represents the meta-set, regardless of repetitions. This external finite induction requires no internal infinite set.
 
-### Functions
+<a id="functions"></a>
 
-A formula can describe a functional relation before its graph has been shown to be a set. Replacement provides the range of a relation with set-sized domain; the Cartesian product and Separation then provide its graph.
+Replacement supplies the range of a definable functional relation on a set; Separation then supplies its graph.
 
 !!! notation "Notation (Evaluating a functional relation)"
-    If a definable functional relation $E(x,y)$ has an output at $a$, write $E(a)$ for the unique $b$ satisfying $E(a,b)$. This notation can be used before the relation has a set-sized graph; it is a convenient abbreviation for a formula with a unique output.
+    Write $E(a)$ for the unique output of a definable functional relation $E(x,y)$ at $a$, even before its graph is known to be a set.
 
 !!! theorem "Theorem (Representing a functional relation)"
     <a id="thm-functional-relation-set"></a>
@@ -489,14 +479,14 @@ A formula can describe a functional relation before its graph has been shown to 
     c=\{y:\exists x\,(x\in a\land E(x,y,\bar p))\}.
     $$
 
-    Here the notation is justified by that axiom. Form $a\times c$ and use Separation to obtain
+    Separation in $a\times c$ gives
 
     $$
     f=\{z\in a\times c:
     \exists x\,\exists y\,(z=(x,y)\land E(x,y,\bar p))\}.
     $$
 
-    This set contains exactly the ordered pairs specified by the relation. The uniqueness of outputs and the injectivity of the ordered-pair encoding make $f$ a function graph with domain $a$ and range $c$.
+    Functionality and uniqueness of pair coordinates make $f$ a graph with domain $a$ and range $c$.
 
 !!! definition "Definition (Set functions)"
     <a id="def-set-function"></a>
@@ -509,23 +499,21 @@ A formula can describe a functional relation before its graph has been shown to 
     \end{aligned}
     $$
 
-    These are sets by Replacement applied to the uniquely recoverable first and second coordinates of each member of $f$. For $x\in\operatorname{dom}(f)$, write $f(x)$ for its unique output.
-
-    The notation $f:a\to b$ means $\operatorname{dom}(f)=a$ and $\operatorname{ran}(f)\subseteq b$. It does not require the range to equal $b$.
+    Replacement applied to the coordinate maps gives both sets. Write $f(x)$ for the output at $x$, and $f:a\to b$ when $\operatorname{dom}(f)=a$ and $\operatorname{ran}(f)\subseteq b$.
 
 !!! theorem "Theorem (Function sets)"
     <a id="thm-function-set"></a>
     For sets $a,b$, the collection of all functions $a\to b$ is a set, denoted by $b^a$.
 
 ??? proof "Proof"
-    Every such function graph is a subset of $a\times b$, so it belongs to $\mathcal P(a\times b)$. Separate out exactly the subsets with one output in $b$ for each input in $a$:
+    Apply Separation in $\mathcal P(a\times b)$:
 
     $$
     b^a=\bigl\{f\in\mathcal P(a\times b):
     \forall x\in a\;\exists!y\in b\;((x,y)\in f)\bigr\}.
     $$
 
-    In this formula, $\forall x\in a$ abbreviates $\forall x\,(x\in a\to\cdots)$, and $\exists!$ means “there exists exactly one”. Both abbreviations expand into first-order formulas. No extraneous inputs or outputs can occur because $f\subseteq a\times b$.
+    Here $\forall x\in a$ abbreviates $\forall x\,(x\in a\to\cdots)$, and $\exists!$ means unique existence. The bound $f\subseteq a\times b$ excludes other inputs and outputs.
 
 !!! example "Example (Empty domains and empty codomains)"
     <a id="ex-empty-function-sets"></a>
@@ -537,7 +525,7 @@ A formula can describe a functional relation before its graph has been shown to 
     <a id="def-indexed-set-family"></a>
     A **family of sets indexed by a set $I$** is a function $\alpha$ with domain $I$. Write $a_i=\alpha(i)$ and denote the family by $(a_i)_{i\in I}$.
 
-    The index set $I$, the graph $\alpha$, and the range $\operatorname{ran}(\alpha)$ are distinct sets. Equal values at different indices occur only once in the range.
+    Distinguish the index set, the graph, and the range; repeated values occur only once in the range.
 
 !!! proposition "Proposition (Unions and intersections of families)"
     <a id="prop-indexed-union-intersection"></a>
@@ -557,21 +545,17 @@ A formula can describe a functional relation before its graph has been shown to 
     This definition is independent of the chosen $i_0$.
 
 ??? proof "Proof"
-    The range is a set, so Union gives the union of the family. Its membership condition is $x\in\bigcup_{i\in I}a_i$ if and only if $x\in a_i$ for some $i\in I$.
-
-    For a nonempty index set, Separation inside $a_{i_0}$ gives the displayed intersection. A vertex belongs to it exactly when it belongs to every $a_i$: this condition already includes membership in $a_{i_0}$. It therefore does not depend on which index was selected. Selecting one element of this particular nonempty set does not require the axiom of choice.
+    Union applies to the range, giving $x\in\bigcup_{i\in I}a_i$ exactly when some $a_i$ contains $x$. For $I\ne\varnothing$, Separation in $a_{i_0}$ gives precisely the elements common to all factors, independently of $i_0$. Selecting this one index requires no Choice.
 
 !!! remark "Remark (Why the empty intersection is different)"
     <a id="rem-empty-indexed-intersection"></a>
-    If $I=\varnothing$, the condition $\forall i\,(i\in I\to x\in a_i)$ holds for every set $x$. An unrestricted intersection defined by this condition would be a universal set, which does not exist by [Theorem](#thm-no-universal-set). Also, there is no $i_0\in I$ from which to obtain a bounding set.
-
-    In contrast, $\bigcup_{i\in\varnothing}a_i=\varnothing$: no vertex belongs to a member of the empty family. If a fixed ambient set $U$ has been specified, one may define the **intersection relative to $U$** by
+    For $I=\varnothing$, the intersection condition is vacuous and would define a universal set, contrary to [Theorem](#thm-no-universal-set); no factor supplies a bound. The empty union is $\varnothing$. Given an ambient set $U$, the **relative intersection** is
 
     $$
     \{x\in U:\forall i\in I\;(x\in a_i)\}.
     $$
 
-    For an empty index set this relative intersection is $U$. It is a convention with an explicit bound, not an unrestricted set of all objects.
+    For $I=\varnothing$, it equals $U$.
 
 !!! definition "Definition (Product of a family)"
     <a id="def-indexed-product"></a>
@@ -582,7 +566,7 @@ A formula can describe a functional relation before its graph has been shown to 
     :=\{f\in U^I:\forall i\in I\;(f(i)\in a_i)\}.
     $$
 
-    The function set $U^I$ exists by [Theorem](#thm-function-set), and Separation gives the product. An element of the product is one function choosing a value in each factor. This construction proves that the product is a set; it does not yet prove that it has an element.
+    This set exists by [Theorem](#thm-function-set) and Separation. Its members choose a value in each factor; existence of the product set does not imply its nonemptiness.
 
     If the indexing function is the identity $I\to I$, the family consists of the sets $i\in I$ themselves. In this case write $\bigcup I$, $\bigcap I$ (when $I\ne\varnothing$), and $\prod I$ for the corresponding operations.
 
@@ -595,18 +579,15 @@ A formula can describe a functional relation before its graph has been shown to 
     \{(\bar0,v),(\bar1,w)\}.
     $$
 
-    Here $\bar0=\varnothing$ and $\bar1=\{\varnothing\}$ are two distinct indices. A function graph records which value belongs to which index, even when different factors overlap. A member of a two-factor product can be identified with an ordered pair of values, although the function graph and the Kuratowski pair are different encodings.
+    Here $\bar0=\varnothing$ and $\bar1=\{\varnothing\}$. The graphs retain the indices even when factors overlap. They may be identified with ordered pairs of values, though these are different encodings.
 
-    If some $a_i=\varnothing$, the product is empty. If $I=\varnothing$, the empty function is its unique member, so $\prod_{i\in\varnothing}a_i=\{\varnothing\}$. For an arbitrary family of nonempty factors, nonemptiness is the additional assertion supplied later by Choice.
-
+    An empty factor makes the product empty. An empty index set gives $\prod_{i\in\varnothing}a_i=\{\varnothing\}$. Choice will assert nonemptiness for arbitrary families of nonempty factors.
 
 ## Ordinals
 
 <a id="well-orders"></a>
 
-Well-orders and initial segments provide the language for ordinal representation. The section constructs ordinals and compares their order types; the following section examines finiteness inside a membership structure.
-
-An order tells how elements are arranged. A well-order strengthens this by giving every nonempty subset a first element. Initial segments describe everything preceding a position; they are the link between an ordered set and its ordinal representation.
+Initial segments identify the positions of a well-order and lead to its representation by an ordinal. We then study finite ordinals and use the axiom of Infinity to obtain the first infinite ordinal.
 
 !!! definition "Definition (Orders)"
     <a id="def-order-relation"></a>
@@ -620,21 +601,21 @@ An order tells how elements are arranged. A well-order strengthens this by givin
     \end{aligned}
     $$
 
-    Its associated **strict order** is $x<y$ if $x\le y$ and $x\ne y$. An order is **total** if $x\le y$ or $y\le x$ for every $x,y\in D$. Equivalently, its strict order satisfies exactly one of $x<y$, $x=y$, and $y<x$.
+    Define $x<y$ by $x\le y$ and $x\ne y$. The order is **total** if any two elements are comparable, equivalently if exactly one of $x<y$, $x=y$, and $y<x$ holds.
 
-    Relations on collections are understood to be definable, with set parameters allowed. When $D$ is a set, the relation is represented by a subset of $D\times D$.
+    Relations on collections are definable, with parameters allowed; on a set $D$, they are subsets of $D\times D$.
 
 !!! definition "Definition (Well-ordered set)"
     <a id="def-well-ordered-set"></a>
     A set $a$ contained in the domain of a total order is **well-ordered** if every nonempty subset $b\subseteq a$ has a **least element**: an element $m\in b$ such that $m\le x$ for every $x\in b$.
 
-    In a membership structure, “every subset” means every internal subset, as in the power-set axiom. It does not quantify over all external meta-subsets of the structure.
+    Subsets here are internal, as in the power-set axiom.
 
 !!! example "Example (Totality and well-ordering)"
     <a id="ex-total-versus-well-order"></a>
     The three-element chain $p<q<r$ is well-ordered. The inclusion order on $\mathcal P(\{p,q\})$, for $p\ne q$, is a partial order but not a total order: $\{p\}$ and $\{q\}$ are incomparable.
 
-    As an external familiar example, the usual order on the integers is total but is not a well-order: the integers have no least element. This comparison uses familiar meta-mathematics; it does not assert that an internal infinite set has already been constructed from the axioms so far.
+    Externally, the usual integer order is total but has no least element, hence is not a well-order. No internal infinite set is needed for this comparison.
 
 !!! definition "Definition (Well-order relation on a collection)"
     <a id="def-class-well-order"></a>
@@ -644,7 +625,7 @@ An order tells how elements are arranged. A well-order strengthens this by givin
     S_x(D,<):=\{y\in D:y<x\}.
     $$
 
-    Following the lecture, $<$ is a **well-order relation on $D$** if every $S_x(D,<)$ is a set and is well-ordered by $<$. The requirement that each predecessor collection be a set is essential when $D$ itself need not be a set.
+    The relation is a **well-order relation on $D$** if every $S_x(D,<)$ is a well-ordered set, even when $D$ is a proper class.
 
 !!! proposition "Proposition (Least element of a subcollection)"
     <a id="prop-class-least-element"></a>
@@ -657,7 +638,7 @@ An order tells how elements are arranged. A well-order strengthens this by givin
     b=\{x\in S_t(D,<):T(x)\}.
     $$
 
-    Since $S_t(D,<)$ is well-ordered, $b$ has a least element $m$. For $y\in T$, either $y<t$, in which case $y\in b$ and $m\le y$, or $t\le y$, in which case $m<t\le y$. Thus $m$ is least in all of $T$. This proof never collects all of $T$ into a set.
+    Let $m$ be the least element of $b$. For $y\in T$, either $y\in b$ and $m\le y$, or $t\le y$ and $m<t\le y$. Thus $m$ is least in $T$, without collecting $T$ into a set.
 
 !!! definition "Definition (Initial segment)"
     <a id="def-initial-segment"></a>
@@ -667,16 +648,14 @@ An order tells how elements are arranged. A well-order strengthens this by givin
     S_x(a)=\{y\in a:y<x\}.
     $$
 
-    More generally, a subset $s\subseteq a$ is an **initial segment** if it is downward closed: whenever $x\in s$, $y\in a$, and $y<x$, one has $y\in s$. This convention allows both $\varnothing$ and $a$ itself.
+    An **initial segment** is a downward-closed subset $s\subseteq a$: if $x\in s$, $y\in a$, and $y<x$, then $y\in s$. This includes $\varnothing$ and $a$.
 
 !!! proposition "Proposition (All initial segments)"
     <a id="prop-all-initial-segments"></a>
     Every initial segment $s$ of a well-ordered set $a$ is either $a$ itself or $S_x(a)$ for a unique $x\in a$.
 
 ??? proof "Proof"
-    If $s\ne a$, let $x$ be the least element of $a\setminus s$. Every $y<x$ belongs to $s$, by minimality. Conversely, if $y\in s$, then $y\ne x$; the possibility $x<y$ would force $x\in s$ by downward closure. Hence $y<x$, proving $s=S_x(a)$.
-
-    If $x<z$, then $x\in S_z(a)$ but $x\notin S_x(a)$, so the two initial segments differ. This also proves uniqueness.
+    If $s\ne a$, let $x=\min(a\setminus s)$. Minimality gives $S_x(a)\subseteq s$, while downward closure excludes any $y\in s$ with $x\le y$. Hence $s=S_x(a)$. If $x<z$, then $x\in S_z(a)\setminus S_x(a)$, proving uniqueness.
 
 !!! definition "Definition (Order isomorphism)"
     <a id="def-order-isomorphism"></a>
@@ -687,18 +666,18 @@ An order tells how elements are arranged. A well-order strengthens this by givin
     \qquad(x,y\in a).
     $$
 
-    Write $(a,<_{a})\cong(b,<_{b})$ if such a function exists. Isomorphisms identify order structure, not the names of the elements. In particular, $f$ restricts to an isomorphism $S_x(a)\cong S_{f(x)}(b)$.
+    Write $(a,<_{a})\cong(b,<_{b})$. Such an $f$ restricts to $S_x(a)\cong S_{f(x)}(b)$.
 
 !!! example "Example (Positions and their predecessors)"
     <a id="ex-initial-segment-positions"></a>
-    In the chain $p<q<r$, the predecessor sets are $\varnothing$, $\{p\}$, and $\{p,q\}$. The map sending $p,q,r$ to $\bar0,\bar1,\bar2$ preserves their positions. The next section constructs these ordinal labels so that each label is itself the set of all earlier labels.
+    In $p<q<r$, the predecessor sets are $\varnothing$, $\{p\}$, and $\{p,q\}$. The order-preserving labels $\bar0,\bar1,\bar2$ will each be the set of earlier labels.
 
     <figure markdown="span">
       ![A three-element chain mapped to ordinal positions, with each predecessor set displayed](../assets/combinatorics/sets-initial-segments.svg)
-      <figcaption>The arrows here show the order-preserving correspondence, not membership edges. Each position is determined by the ordered structure before it.</figcaption>
+      <figcaption>Arrows show the order-preserving correspondence, not membership.</figcaption>
     </figure>
 
-An ordinal is a canonical well-ordered set whose elements are its preceding positions. This turns comparison of order types into membership and inclusion. The construction uses the axioms already introduced; it does not require Choice or an axiom asserting an infinite set.
+An ordinal's elements are its preceding positions; its construction requires neither Choice nor Infinity.
 
 !!! definition "Definition (Ordinal)"
     <a id="def-ordinal"></a>
@@ -708,7 +687,7 @@ An ordinal is a canonical well-ordered set whose elements are its preceding posi
     x\in\alpha\land y\in x\quad\Longrightarrow\quad y\in\alpha.
     $$
 
-    Equivalently, every element of $\alpha$ is a subset of $\alpha$. The definable collection of all ordinals is denoted by $\mathrm{Ord}$; this notation does not assert that it is a set.
+    Thus every element of $\alpha$ is a subset of $\alpha$. Write $\mathrm{Ord}$ for the definable collection of ordinals.
 
 !!! example "Example (Standard finite ordinals)"
     <a id="ex-standard-finite-ordinals"></a>
@@ -727,23 +706,21 @@ An ordinal is a canonical well-ordered set whose elements are its preceding posi
     \bar3=\{\bar0,\bar1,\bar2\}.
     $$
 
-    Each is a transitive set strictly well-ordered by membership. Each individual construction takes only finitely many applications of the previously established operations. No set containing all the $\bar n$ has yet been obtained.
+    Each is transitive and strictly well-ordered by membership. These individual finite constructions do not yet supply a set of all $\bar n$.
 
 !!! proposition "Proposition (Elements are initial segments)"
     <a id="prop-ordinal-elements"></a>
     If $\alpha$ is an ordinal and $\xi\in\alpha$, then $S_\xi(\alpha)=\xi$. Moreover, every element of an ordinal is an ordinal.
 
 ??? proof "Proof"
-    The predecessor set is $S_\xi(\alpha)=\{\beta\in\alpha:\beta\in\xi\}$, so it is contained in $\xi$. Conversely, $\beta\in\xi\in\alpha$ implies $\beta\in\alpha$ by transitivity of $\alpha$. Thus $\xi\subseteq S_\xi(\alpha)$.
-
-    The well-order on $\alpha$ restricts to a well-order on $\xi=S_\xi(\alpha)$. To check that $\xi$ is transitive, suppose $\eta\in\beta\in\xi$. Transitivity of $\alpha$ places $\eta,\beta,\xi$ in $\alpha$. Transitivity of its strict order $\in$ gives $\eta\in\xi$. Hence $\xi$ is an ordinal.
+    Transitivity of $\alpha$ gives $S_\xi(\alpha)=\xi\cap\alpha=\xi$, with its inherited well-order. If $\eta\in\beta\in\xi$, all three lie in $\alpha$; transitivity of its order gives $\eta\in\xi$. Thus $\xi$ is transitive and hence an ordinal.
 
 !!! proposition "Proposition (No ordinal belongs to itself)"
     <a id="prop-ordinal-irreflexivity"></a>
     For every ordinal $\alpha$, one has $\alpha\notin\alpha$.
 
 ??? proof "Proof"
-    If $\alpha\in\alpha$, then $\alpha$ is an element of the domain on which $\in$ strictly well-orders $\alpha$. The same assumed membership is therefore the forbidden diagonal relation $\alpha<\alpha$. This contradicts irreflexivity. No appeal to the axiom of Foundation is needed.
+    If $\alpha\in\alpha$, its strict well-order would contain the diagonal pair $(\alpha,\alpha)$, contradicting irreflexivity. Foundation is unnecessary.
 
 !!! theorem "Theorem (Comparison of ordinals)"
     <a id="thm-ordinal-comparison"></a>
@@ -758,7 +735,7 @@ An ordinal is a canonical well-ordered set whose elements are its preceding posi
 
     By [Proposition](#prop-all-initial-segments) and [Proposition](#prop-ordinal-elements), $\gamma$ is either $\alpha$ or an element of $\alpha$, and either $\beta$ or an element of $\beta$. It cannot be a proper initial segment of both: then $\gamma\in\alpha\cap\beta=\gamma$, contrary to [Proposition](#prop-ordinal-irreflexivity). If $\gamma=\alpha=\beta$, the ordinals are equal. If $\gamma=\alpha\ne\beta$, then $\alpha=\gamma\in\beta$; the other case is symmetric.
 
-    Equality cannot coexist with either membership relation. Nor can both membership relations hold: if $\alpha\in\beta$ and $\beta\in\alpha$, transitivity of $\alpha$ gives $\alpha\in\alpha$. Thus the three possibilities are mutually exclusive.
+    Equality or both membership relations would imply self-membership, so the possibilities are exclusive.
 
 !!! notation "Notation (Ordinal comparison)"
     <a id="notation-ordinal-comparison"></a>
@@ -788,7 +765,7 @@ An ordinal is a canonical well-ordered set whose elements are its preceding posi
     is an ordinal and is the least ordinal strictly greater than $\alpha$. It is called the **successor** of $\alpha$. A nonzero ordinal which is not a successor is called a **limit ordinal**.
 
 ??? proof "Proof"
-    The displayed set is transitive: elements of an old element of $\alpha$ remain in $\alpha$, and elements of the new element $\alpha$ also lie in $\alpha$. Every element is an ordinal, so it is well-ordered by membership. Thus it is an ordinal.
+    The displayed set is a transitive set of ordinals, hence an ordinal.
 
     It contains $\alpha$ as an element, so $\alpha<\alpha+\bar1$. If $\alpha<\beta$, then $\alpha\in\beta$ and $\alpha\subseteq\beta$, whence $\alpha\cup\{\alpha\}\subseteq\beta$. By ordinal comparison, $\alpha+\bar1\le\beta$.
 
@@ -803,9 +780,7 @@ An ordinal is a canonical well-ordered set whose elements are its preceding posi
     $$
 
 ??? proof "Proof"
-    If $x\in\bigcup a$, choose $\alpha\in a$ with $x\in\alpha$. Then $x$ is an ordinal, and transitivity of $\alpha$ gives $x\subseteq\alpha\subseteq\bigcup a$. Thus $\bigcup a$ is a transitive set of ordinals, and it is well-ordered by membership. Hence it is an ordinal.
-
-    For each $\alpha\in a$, one has $\alpha\subseteq\bigcup a$, so $\alpha\le\bigcup a$. If $\delta$ is any ordinal upper bound for $a$, every $\alpha\in a$ is contained in $\delta$, and hence $\bigcup a\subseteq\delta$. This proves the least-upper-bound assertion. For $a=\varnothing$, the supremum is $\bar0$.
+    If $x\in\alpha\in a$, then $x$ is an ordinal and $x\subseteq\alpha\subseteq\bigcup a$. Thus $\bigcup a$ is a transitive set of ordinals, hence an ordinal. It contains every $\alpha\in a$, and any ordinal containing all these $\alpha$ also contains their union. This proves the supremum assertion, including $\sup\varnothing=\bar0$.
 
 !!! example "Example (Supremum need not be strictly larger)"
     <a id="ex-ordinal-supremum"></a>
@@ -820,7 +795,7 @@ An ordinal is a canonical well-ordered set whose elements are its preceding posi
 
 <a id="order-types"></a>
 
-An ordinal represents the entire order structure of a well-ordered set. The proof below labels each position by the ordinal type of its predecessor set; Replacement makes those labels into a set.
+The following construction labels each position by the order type of its predecessor set.
 
 !!! lemma "Lemma (Increasing maps between ordinals)"
     <a id="lem-increasing-ordinal-map"></a>
@@ -843,16 +818,16 @@ An ordinal represents the entire order structure of a well-ordered set. The proo
     Every well-ordered set is order-isomorphic to a unique ordinal, called its **order type**.
 
 ??? idea "Idea"
-    For a position $x$, try to label it with the ordinal type $\beta(x)$ of everything before it. The labels already constructed must themselves form an ordinal. If a first unlabelled position existed, that ordinal would provide its missing label.
+    Label $x$ by the ordinal type of $S_x(a)$. The existing labels form an ordinal, which would label any first missing position.
 
 ??? proof "Proof"
-    Let $(a,<)$ be well-ordered. Following the board construction, use Separation to form
+    For a well-ordered set $(a,<)$, form
 
     $$
     d=\{x\in a:S_x(a)\text{ is isomorphic to an ordinal}\}.
     $$
 
-    For $x\in d$, denote that ordinal by $\beta(x)$. It is unique by [Theorem](#thm-ordinal-rigidity), since two proposed ordinal images would be isomorphic by composition. “There is an order isomorphism” is a formula quantifying over function sets, so $d$ and this functional relation are definable.
+    Let $\beta(x)$ be the unique such ordinal, by [Theorem](#thm-ordinal-rigidity). Quantification over function sets makes $d$ and $\beta(x)$ definable.
 
     **Predecessors receive exactly the preceding labels.** Fix $x\in d$ and an isomorphism $g:S_x(a)\to\beta(x)$. For $y<x$, the restriction of $g$ gives
 
@@ -870,19 +845,19 @@ An ordinal represents the entire order structure of a well-ordered set. The proo
 
     **There is no first missing position.** If $d\ne a$, let $t$ be the least element of $a\setminus d$. Then $S_t(a)=d$, so the isomorphism $d\to B$ shows $S_t(a)\cong B$. This puts $t$ in $d$, a contradiction. Therefore $d=a$, and $x\mapsto\beta(x)$ is the desired isomorphism onto $B$.
 
-    Uniqueness of the ordinal follows again from rigidity. The construction is determined by unique ordinal labels; it makes no simultaneous arbitrary choices of isomorphisms.
+    Rigidity gives uniqueness; the unique labels require no Choice.
 
-## Finite Ordinals {#finite-ordinals-section}
+<a id="finite-ordinals-section"></a>
 
 <a id="finite-ordinals"></a>
 
-The finite ordinals provide a useful test of the distinction between internal statements and external descriptions. The definition below is internal; the phrase “standard finite ordinal” also refers to the external natural numbers used to construct the numerals.
+Finiteness is defined internally; standardness refers to the external numerals $\bar n$.
 
 !!! definition "Definition (Finite ordinal)"
     <a id="def-finite-ordinal"></a>
     An ordinal $\alpha$ is **finite** if every nonzero ordinal $\beta\le\alpha$ is a successor ordinal. Each $\bar n$ for $n\in\mathbb N_{\mathrm{meta}}$ is finite, by external induction, and is called a **standard finite ordinal**.
 
-    A finite ordinal in a membership structure that is unequal to every standard $\bar n$ is called **nonstandard**. This is an external description of a possible structure, not an assertion that such an ordinal exists in every structure.
+    A finite ordinal unequal to every $\bar n$ is **nonstandard**, an external description whose realisation depends on the structure.
 
 !!! remark "Remark (Why the standard part may not be an internal set)"
     <a id="rem-nonstandard-finite-ordinals"></a>
@@ -892,31 +867,27 @@ The finite ordinals provide a useful test of the distinction between internal st
     \{\bar n:n\in\mathbb N_{\mathrm{meta}}\}
     $$
 
-    is not represented by an internal set. Consequently, one cannot use Separation on “the standard ordinals” unless that condition has first been expressed by an appropriate internal formula. External standardness is not supplied by the internal definition of finiteness.
+    has no internal representative. In particular, Separation cannot be applied to standardness without an internal defining formula.
 
     <figure markdown="span">
       ![Standard finite ordinals followed schematically by a nonstandard region without a first nonstandard finite ordinal](../assets/combinatorics/sets-standard-part.svg)
-      <figcaption>An external schematic picture of the board's two rows. The gap is not an ordinal or a jump in the order. If nonstandard finite ordinals exist, they have no least member as an external collection; that collection is not an available internal subset.</figcaption>
+      <figcaption>The gap is schematic. Nonstandard finite ordinals, if present, have no externally least member and do not form an internal subset.</figcaption>
     </figure>
 
 ??? proof "Proof"
     Let $\nu$ be a nonstandard finite ordinal. Each $\bar n<\nu$: by comparison, $\nu\le\bar n$ would make $\nu$ one of the externally finitely many standard ordinals at most $\bar n$.
 
-    Suppose an internal set $s$ had exactly the standard $\bar n$ as its elements. Then $s\subseteq\nu$. It is transitive, since every element of a standard finite ordinal is standard. The membership well-order on $\nu$ restricts to $s$, so $s$ is an ordinal and $s\le\nu$.
+    If a set $s$ represented the standard ordinals, it would be a transitive subset of $\nu$, hence an ordinal $s\le\nu$. It is nonzero and has no greatest element, since $\bar n\in s$ implies $\overline{n+1}\in s$. This contradicts finiteness of $\nu$.
 
-    The ordinal $s$ is nonzero, but it is not a successor: every element $\bar n$ of $s$ is followed by $\overline{n+1}\in s$, whereas a successor ordinal has a greatest element. This contradicts the defining finiteness of $\nu$.
-
-    Also, any nonstandard finite ordinal $\nu$ is a successor $\mu+\bar1$, and its predecessor $\mu$ is finite and nonstandard; otherwise $\nu$ would be standard. Thus there is no least nonstandard finite ordinal externally. This does not contradict internal well-ordering, which quantifies over internal subsets.
+    Every nonstandard finite $\nu=\mu+\bar1$ has a nonstandard finite predecessor $\mu$. Thus the external collection has no least member, consistently with well-ordering of internal subsets.
 
 !!! remark "Remark (What has not yet been assumed about infinity)"
     <a id="rem-infinity-not-yet-assumed"></a>
-    The ability to construct each $\bar n$ separately does not by itself produce a set of all of them. The results up to this point have not used an axiom of Infinity. The existence of an internal infinite ordinal is an additional assertion, introduced below. The nonstandard example is conditional, and is distinct from the question whether the structure contains a set of all its internally finite ordinals.
-
-
+    The preceding results use no Infinity axiom. Constructing each $\bar n$ separately does not collect all numerals into a set; nor does the conditional nonstandard example settle whether all internally finite ordinals form a set.
 
 !!! definition "Definition (Finite set)"
     <a id="def-finite-set"></a>
-    A set is **finite** if it admits a bijection with a finite ordinal. Finiteness here is internal to the membership structure; it must not be identified with external meta-finiteness without further assumptions on that structure.
+    A set is **finite** if it admits a bijection with a finite ordinal. Internal finiteness need not coincide with external meta-finiteness.
 
 !!! theorem "Theorem (Induction on finite ordinals)"
     <a id="thm-finite-ordinal-induction"></a>
@@ -933,14 +904,12 @@ The finite ordinals provide a useful test of the distinction between internal st
 
 !!! remark "Remark (Why induction does not prove standardness)"
     <a id="rem-standardness-not-definable"></a>
-    Is the following argument valid: $\bar0$ is standard, and the successor of a standard finite ordinal is standard, so every finite ordinal is standard? Its induction step is correct, but the induction theorem applies only to a property expressed by an internal formula. In a structure with nonstandard finite ordinals, standardness is not such a property.
-
-    More strongly, in that case the standard finite ordinals do not even form a **definable collection**, with or without parameters.
+    Does induction from standard $\bar0$ and closure under successor prove that every finite ordinal is standard? No: induction requires an internal formula. If nonstandard finite ordinals exist, the standard ones form no **definable collection**, even with parameters.
 
 ??? proof "Proof"
-    Suppose a formula $C(\alpha)$ defined exactly the standard finite ordinals. Then $C(\bar0)$ holds, and $C(\alpha)\Rightarrow C(\alpha+\bar1)$ holds for every finite $\alpha$. By [Theorem](#thm-finite-ordinal-induction), $C(\alpha)$ holds for every finite ordinal, contradicting the existence of a nonstandard one. This complements the earlier proof that the standard part is not an internal set.
+    Such a formula $C$ would satisfy $C(\bar0)$ and $C(\alpha)\Rightarrow C(\alpha+\bar1)$ for every finite $\alpha$. [Theorem](#thm-finite-ordinal-induction) would make every finite ordinal standard, a contradiction.
 
-The separate existence questions are whether all internally finite ordinals form a set and whether any limit ordinal exists. The next axiom answers both.
+Infinity settles both the existence of a limit ordinal and of the set of finite ordinals.
 
 !!! definition "Definition (Axiom of Infinity)"
     <a id="def-axiom-infinity"></a>
@@ -987,7 +956,7 @@ The separate existence questions are whether all internally finite ordinals form
 
 ## Transfinite Recursion
 
-A well-order supports two related operations. Induction proves a statement at every position from its truth at all earlier positions. Recursion constructs a value at every position from the function already constructed on all earlier positions. The latter requires an existence argument, not just an instruction to “continue”.
+Induction proves statements from earlier cases; recursion constructs values from the preceding function.
 
 !!! theorem "Theorem (Transfinite induction)"
     <a id="thm-transfinite-induction"></a>
@@ -1005,7 +974,7 @@ A well-order supports two related operations. Induction proves a statement at ev
 
 !!! remark "Remark (The zero and limit stages)"
     <a id="rem-transfinite-induction-stages"></a>
-    At $\alpha=\bar0$, the condition on smaller ordinals is vacuous, so the hypothesis includes a proof of $F(\bar0)$. At a successor $\gamma+\bar1$, it allows all earlier cases, including $\gamma$. At a nonzero limit ordinal $\lambda$, there is no immediate predecessor: the hypothesis provides $F(\beta)$ for every $\beta<\lambda$. Such a limit case is required whenever a limit ordinal is under consideration; the scheme does not itself assert that a nonzero limit ordinal exists.
+    The zero stage requires $F(\bar0)$; successor and limit stages may use all earlier cases. A limit ordinal has no immediate predecessor. The scheme does not assert the existence of a nonzero limit ordinal.
 
 !!! notation "Notation (Functional relations and restriction)"
     <a id="notation-functional-restriction"></a>
@@ -1016,13 +985,13 @@ A well-order supports two related operations. Induction proves a statement at ev
     \quad\Longleftrightarrow\quad F(x,y)\land C(x).
     $$
 
-    This is a relation given by a formula; its graph need not be a set when $C$ is not a set. For a set function $f$ and a set $b\subseteq\operatorname{dom}(f)$, its restriction is the set function
+    Its graph need not be a set for a proper class $C$. For a set function $f$ and $b\subseteq\operatorname{dom}(f)$, define
 
     $$
     f\mathbin{\upharpoonright}b=\{(x,y)\in f:x\in b\}.
     $$
 
-    If $\beta$ is an ordinal, $f\mathbin{\upharpoonright}\beta$ contains all earlier input-output pairs, since the elements of $\beta$ are exactly the smaller ordinals.
+    Restriction to an ordinal $\beta$ retains precisely the inputs below $\beta$.
 
 !!! definition "Definition (Inductive function for a recursion rule)"
     <a id="def-h-inductive"></a>
@@ -1032,14 +1001,14 @@ A well-order supports two related operations. Induction proves a statement at ev
     f(\beta)=H(f\mathbin{\upharpoonright}\beta).
     $$
 
-    The input to $H$ is the entire function built before stage $\beta$, including its domain and all its values. The rule need not be defined on every set, or even on every function.
+    The rule acts on the entire preceding function and may be partial.
 
 !!! theorem "Theorem (Transfinite recursion on an ordinal)"
     <a id="thm-transfinite-recursion"></a>
     Let $H$ be a definable functional relation and $\alpha$ an ordinal. Suppose that every $H$-inductive function whose domain is an ordinal $\beta<\alpha$ belongs to the domain of $H$. Then there exists a unique $H$-inductive function with domain $\alpha$.
 
 ??? idea "Idea"
-    Any two valid partial constructions agree wherever both are defined. A successor step adds one forced value. At a limit step, Replacement collects the unique shorter constructions, and their union is one function because they agree on overlaps.
+    Partial constructions agree on overlaps. Add one forced value at successors; at limits, use Replacement to collect the shorter constructions and take their union.
 
     <figure markdown="span">
       ![A successor stage adds one pair, whereas a limit stage joins compatible earlier function graphs](../assets/combinatorics/sets-transfinite-recursion.svg)
@@ -1047,14 +1016,14 @@ A well-order supports two related operations. Induction proves a statement at ev
     </figure>
 
 ??? proof "Proof"
-    **Agreement on common domains.** If $f$ and $g$ are $H$-inductive with ordinal domains, their common domain is the smaller of the two ordinals. If they differ there, let $\xi$ be the least point of disagreement. Their restrictions to $\xi$ agree, so functionality of $H$ gives
+    **Agreement.** If $H$-inductive functions $f,g$ differ on their common ordinal domain, let $\xi$ be their first disagreement. Their restrictions to $\xi$ agree, so
 
     $$
     f(\xi)=H(f\mathbin{\upharpoonright}\xi)
     =H(g\mathbin{\upharpoonright}\xi)=g(\xi),
     $$
 
-    a contradiction. This proves uniqueness whenever a construction exists.
+    a contradiction, proving uniqueness.
 
     **Existence.** By transfinite induction, construct the unique $H$-inductive function $f_\gamma$ for every $\gamma\le\alpha$. For $\gamma=\bar0$, take the empty function. At a successor $\gamma=\delta+\bar1\le\alpha$, one has $\delta<\alpha$, so the hypothesis ensures that $H(f_\delta)$ exists. Set
 
@@ -1062,7 +1031,7 @@ A well-order supports two related operations. Induction proves a statement at ev
     f_\gamma=f_\delta\cup\{(\delta,H(f_\delta))\}.
     $$
 
-    Its domain is $\gamma$ and it obeys the recursion equation at the new input as well as at all old ones.
+    This extends the recursion equation to the new input.
 
     At a nonzero limit $\gamma\le\alpha$, the induction hypothesis and uniqueness make $\delta\mapsto f_\delta$ a definable functional relation on the set $\gamma$. Replacement gives the set of these functions; put
 
@@ -1070,9 +1039,7 @@ A well-order supports two related operations. Induction proves a statement at ev
     f_\gamma=\bigcup_{\delta<\gamma}f_\delta.
     $$
 
-    Agreement on overlaps makes this a function, and its domain is $\bigcup\gamma=\gamma$. Indeed a nonzero limit ordinal has no greatest element, so each $\xi<\gamma$ lies in some $\delta<\gamma$. To verify the recursion at $\xi$, use the already constructed $f_{\xi+\bar1}$, whose domain is still below $\gamma$. The union agrees with that function through input $\xi$ and with $f_\xi$ below it. Thus the required equation holds.
-
-    This completes existence, including at $\gamma=\alpha$. The agreement argument proves uniqueness. Choice is not used: each shorter function was unique, and Replacement collected its value.
+    Agreement makes this a function with domain $\bigcup\gamma=\gamma$. For each $\xi<\gamma$, it agrees with $f_{\xi+\bar1}$ through $\xi$ and with $f_\xi$ below $\xi$, proving the recursion equation. This completes existence through $\alpha$. Unique earlier functions are collected by Replacement, without Choice.
 
 !!! example "Example (A recursion that recovers its indices)"
     <a id="ex-recursion-identity"></a>
@@ -1082,7 +1049,7 @@ A well-order supports two related operations. Induction proves a statement at ev
     f(\beta)=\{f(\xi):\xi<\beta\}.
     $$
 
-    Transfinite induction shows $f(\beta)=\beta$: if $f(\xi)=\xi$ for all $\xi<\beta$, then its preceding range is precisely $\beta$. For inputs present in the chosen domain, the first values are $\bar0$, $\{\bar0\}=\bar1$, and $\{\bar0,\bar1\}=\bar2$. At a limit input $\lambda$, if such an input is present, the same rule gives the set of all smaller ordinals, namely $\lambda$.
+    Induction gives $f(\beta)=\beta$, since the preceding range is then exactly $\beta$. Whenever these inputs lie in the domain, the first values are $\bar0$, $\{\bar0\}=\bar1$, and $\{\bar0,\bar1\}=\bar2$; a limit input $\lambda$ gives the set of all smaller ordinals, again $\lambda$.
 
 !!! remark "Remark (Induction versus recursion)"
     <a id="rem-induction-recursion"></a>
@@ -1096,13 +1063,13 @@ A well-order supports two related operations. Induction proves a statement at ev
 
 ## The Axiom of Choice
 
-The earlier results construct sets and uniquely determined functions. Choice adds a different assertion: a family of nonempty sets admits a simultaneous selection even when no rule for choosing a particular element has been specified. Its role is separate from Extensionality, Union, Power Set, Replacement, and Infinity: those axioms alone do not supply arbitrary simultaneous choices.
+Choice asserts the existence of simultaneous selections from nonempty sets, beyond the uniquely determined constructions supplied by the earlier axioms.
 
 !!! definition "Definition (Axiom of Choice)"
     <a id="def-axiom-choice"></a>
     The **Axiom of Choice (AC)** states that if $a$ is a set of pairwise disjoint nonempty sets, then there is a set $c\subseteq\bigcup a$ such that $c\cap x$ has exactly one element for each $x\in a$. Such a $c$ is a **choice set** for $a$.
 
-    From this point, results explicitly invoking AC use this additional axiom. The results on ordinals and transfinite recursion preceding this section do not require it.
+    The preceding ordinal and recursion results do not require AC.
 
 !!! theorem "Theorem (Equivalent forms of Choice)"
     <a id="thm-choice-forms"></a>
@@ -1127,14 +1094,14 @@ The earlier results construct sets and uniquely determined functions. Choice add
 
 !!! remark "Remark (Existence of a product and existence of a choice)"
     <a id="rem-product-choice"></a>
-    Separation already provided the set $\prod_{i\in I}a_i$, whether empty or nonempty. AC$''$ asserts that it contains a function when every factor is nonempty. Choosing one element of a single nonempty set, or constructing finitely many specified choices by external finite induction, does not require AC. Arbitrary set-indexed simultaneous choice is the new assertion.
+    Separation gives the product set; AC$''$ gives its nonemptiness. Choosing from one nonempty set, or making externally finitely many choices, requires no AC.
 
 !!! theorem "Theorem (Zermelo's well-ordering theorem)"
     <a id="thm-zermelo-well-ordering"></a>
     Assuming AC, every set can be well-ordered.
 
 ??? idea "Idea"
-    Fix a choice function on the nonempty subsets of $a$. At each ordinal stage, choose from what remains after the earlier choices. The process must exhaust $a$: otherwise its distinct choices would encode every ordinal inside one set, contradicting the fact that the ordinals do not form a set.
+    Repeatedly choose from the remainder of $a$. Failure to exhaust it would inject all ordinals into a set.
 
 ??? proof "Proof"
     The empty set has its unique empty well-order, so let $a\ne\varnothing$. By AC$'$, fix a choice function $h$ on its nonempty subsets. Define a partial functional rule on functions by
@@ -1147,7 +1114,7 @@ The earlier results construct sets and uniquely determined functions. Choice add
 
     Every $H$-inductive function takes its values in $a$ and is injective, since each value is chosen outside the preceding range.
 
-    Suppose no such function has range $a$. Then every $H$-inductive function with ordinal domain belongs to the domain of $H$. For every ordinal $\gamma$, [Theorem](#thm-transfinite-recursion) therefore gives a unique $H$-inductive function $f_\gamma$ with domain $\gamma$. The agreement part of its proof shows that these functions restrict to one another.
+    If none has range $a$, [Theorem](#thm-transfinite-recursion) gives a unique $H$-inductive $f_\gamma$ on every ordinal $\gamma$. These functions agree under restriction.
 
     Consequently the formula
 
@@ -1155,42 +1122,38 @@ The earlier results construct sets and uniquely determined functions. Choice add
     F(\beta)=f_{\beta+\bar1}(\beta)
     $$
 
-    defines an injective functional relation from all ordinals into $a$. Injectivity follows by comparing any two inputs inside one sufficiently long $f_\gamma$. Separation gives the subset $b\subseteq a$ of values of $F$. On $b$, the inverse relation has exactly one ordinal output for each input. Replacement would collect these outputs into a set containing exactly all ordinals, contradicting [Theorem](#thm-ord-proper-class).
+    defines an injective relation from $\mathrm{Ord}$ into $a$: compare any two inputs in a common $f_\gamma$. Separation gives its range $b\subseteq a$, and Replacement applied to the inverse on $b$ would collect all ordinals into a set, contradicting [Theorem](#thm-ord-proper-class).
 
-    Hence some $H$-inductive function $f$ on an ordinal $\gamma$ has range $a$. It is a bijection. Transfer the membership order on $\gamma$ to $a$ by declaring $f(\xi)<_a f(\eta)$ exactly when $\xi<\eta$. This well-orders $a$.
-
-    This supplies the transfinite-recursion argument indicated on the board; it does not assume in advance a set-sized list of all ordinals.
+    Thus some $f:\gamma\to a$ is bijective. Transfer the ordinal order by $f(\xi)<_a f(\eta)$ if and only if $\xi<\eta$.
 
 !!! definition "Definition (Chains and maximal elements)"
     <a id="def-chain-maximal"></a>
     In a partially ordered set $(P,\le)$, a **chain** is a subset on which the order is total. An **upper bound** for $C\subseteq P$ is an element $u\in P$ with $c\le u$ for every $c\in C$. An element $m\in P$ is **maximal** if $m\le p$ implies $p=m$ for every $p\in P$.
 
-    A maximal element need not be a greatest element: maximality excludes a strictly larger element, whereas a greatest element lies above every element. For example, two incomparable elements are both maximal in their two-element poset, and neither is greatest.
+    A greatest element lies above every element; maximality only excludes larger elements. In a two-element antichain, both elements are maximal and neither is greatest.
 
 !!! theorem "Theorem (Kuratowski–Zorn)"
     <a id="thm-kuratowski-zorn"></a>
     Assume AC. Let $(P,\le)$ be a nonempty partially ordered set. If every chain in $P$ has an upper bound in $P$, then $P$ has a maximal element.
 
 ??? proof "Proof"
-    This supplementary proof uses the well-ordering theorem and transfinite recursion. Well-order $P$ and use [Theorem](#thm-ordinal-order-type) to enumerate it as $(p_\beta)_{\beta<\theta}$ for an ordinal $\theta$.
+    Well-order $P$ and enumerate it as $(p_\beta)_{\beta<\theta}$ using [Theorem](#thm-ordinal-order-type).
 
-    Construct a chain greedily in this order. At stage $\beta$, let $D_\beta$ be the union of the chains produced at earlier stages. If $p_\beta$ is comparable with every member of $D_\beta$, set $C_\beta=D_\beta\cup\{p_\beta\}$; otherwise set $C_\beta=D_\beta$. These instructions are a definable functional rule on earlier functions with values in $\mathcal P(P)$, so transfinite recursion gives $(C_\beta)_{\beta<\theta}$. Transfinite induction verifies that the sets are increasing chains: a union of increasing chains is a chain, and the extra element is added only when it preserves comparability.
+    Recursively put $D_\beta=\bigcup_{\xi<\beta}C_\xi$. Set $C_\beta=D_\beta\cup\{p_\beta\}$ if $p_\beta$ is comparable with every member of $D_\beta$, and $C_\beta=D_\beta$ otherwise. This is a definable recursion into $\mathcal P(P)$. Induction shows that the $C_\beta$ are increasing chains: unions preserve this property, and a new element is added only if comparable with all previous ones.
 
-    Put $C=\bigcup_{\beta<\theta}C_\beta$. This is a chain and is maximal among chains under inclusion. Indeed, if $p\in P$ were comparable with every member of $C$, it was comparable with every element already selected when its index was reached, and hence was included in $C$.
+    The union $C=\bigcup_{\beta<\theta}C_\beta$ is a maximal chain: any element comparable with all of $C$ was added at its own stage. An upper bound $u$ of $C$ is comparable with every member, hence belongs to $C$. If $u<v$, then $v$ is also comparable with all of $C$ and lies in $C$, contradicting the upper-bound property. Thus $u$ is maximal in $P$.
 
-    Let $u\in P$ be an upper bound for $C$. It is comparable with every member of $C$, so maximality of the chain gives $u\in C$. If $u<v$ for some $v\in P$, then $v$ too is comparable with every member of $C$ and must belong to $C$. This contradicts that $u$ is an upper bound. Thus $u$ is a maximal element of $P$.
-
-
+<a id="ordinals-and-cardinals"></a>
 
 ## Cardinals
 
-Assume Infinity and Choice throughout the rest of the chapter. Well-ordering lets every set be assigned a least ordinal of its size. Cardinal operations measure size rather than order type; cofinality will measure how many stages are needed to approach an ordinal.
+Assume Infinity and Choice henceforth. Cardinals measure size through least representatives among ordinals. The arithmetic of infinite cardinals and their cofinalities will be used in [uncountable partition relations](infinite-combinatorics.md#uncountable-partition-relations).
 
 !!! definition "Definition (Equipotence and cardinality)"
     <a id="def-cardinal"></a>
     Sets $a,b$ are **equipotent** if there is a bijection between them. An ordinal $\kappa$ is a **cardinal** if it is not equipotent to any smaller ordinal. The **cardinality** of a set $a$, written $|a|$ or $\operatorname{card}(a)$, is the unique cardinal equipotent to $a$.
 
-    Existence follows by well-ordering $a$ and taking the least ordinal equipotent to its order type. Uniqueness follows because two distinct cardinals cannot be equipotent. For cardinals, $\kappa\le\lambda$ is equivalent to the existence of an injection $\kappa\to\lambda$.
+    Existence follows by well-ordering $a$ and taking the least equipotent ordinal; uniqueness follows from minimality. For cardinals, $\kappa\le\lambda$ exactly when there is an injection $\kappa\to\lambda$.
 
 !!! proposition "Proposition (Finite and infinite cardinals)"
     <a id="prop-cardinals-limit-ordinals"></a>
@@ -1263,7 +1226,7 @@ Assume Infinity and Choice throughout the rest of the chapter. Well-ordering let
 
     A positive successor index gives a successor cardinal. At a nonzero limit index, the earlier alephs are cofinal in its value and have no largest member, so the value cannot be a successor cardinal. Finally, no finite cardinal has successor $\aleph_0$.
 
-### Cardinal Arithmetic
+<a id="cardinal-arithmetic"></a>
 
 !!! definition "Definition (Cardinal operations)"
     <a id="def-cardinal-arithmetic"></a>
@@ -1283,7 +1246,7 @@ Assume Infinity and Choice throughout the rest of the chapter. Well-ordering let
     \end{aligned}
     $$
 
-    where ${}^\lambda\kappa$ is the set of functions $\lambda\to\kappa$. In this subsection $+$ and $\cdot$ denote cardinal operations. Characteristic functions identify $\mathcal P(\lambda)$ with ${}^\lambda 2$, giving $|\mathcal P(\lambda)|=2^\lambda$.
+    where ${}^\lambda\kappa$ is the set of functions $\lambda\to\kappa$. Here $+$ and $\cdot$ denote cardinal operations. Characteristic functions identify $\mathcal P(\lambda)$ with ${}^\lambda 2$, giving $|\mathcal P(\lambda)|=2^\lambda$.
 
 !!! theorem "Theorem (The square of an infinite cardinal)"
     <a id="thm-infinite-cardinal-square"></a>
@@ -1338,7 +1301,7 @@ Assume Infinity and Choice throughout the rest of the chapter. Well-ordering let
 
 ## Cofinality
 
-Cardinality alone does not determine how an ordinal can be approached from below. Cofinality supplies the threshold for unions of smaller sets and for a pigeonhole principle at an infinite cardinal.
+Cofinality measures approach from below and gives bounds for unions and infinite pigeonhole principles.
 
 !!! definition "Definition (Cofinal subset and cofinality)"
     <a id="def-cofinality"></a>
@@ -1439,6 +1402,4 @@ Cardinality alone does not determine how an ordinal can be approached from below
     At a regular cardinal, fewer than $\kappa$ classes suffice. At $\aleph_\omega$, countably many smaller classes can cover the entire cardinal: use $\aleph_0$ and the intervals $[\aleph_n,\aleph_{n+1})$ for $n<\omega$. Thus replacing the hypothesis by $|I|<\kappa$ would be false for singular cardinals.
 
 !!! note "Further reading"
-    Tim Button's [*Set Theory: An Open Introduction*](https://builds.openlogicproject.org/courses/set-theory/) provides supplementary explanations of set-theoretic axioms, Separation, and Replacement. The present chapter follows the board's arrow direction, its partial-functional replacement schema, and its proof of Pairing from two power sets of the empty set. These conventions should be checked when comparing textbook axiom lists.
-
-    For the later topics, the Open Logic Project also has supplementary chapters on [ordinals](https://builds.openlogicproject.org/content/set-theory/ordinals/ordinals.pdf) and [Choice](https://builds.openlogicproject.org/content/set-theory/choice/choice.pdf). The present exposition retains the board's initial-segment proof of ordinal representation and its distinction between internal finiteness and external standardness.
+    See Tim Button's [*Set Theory: An Open Introduction*](https://builds.openlogicproject.org/courses/set-theory/) and the Open Logic Project chapters on [ordinals](https://builds.openlogicproject.org/content/set-theory/ordinals/ordinals.pdf) and [Choice](https://builds.openlogicproject.org/content/set-theory/choice/choice.pdf). When comparing conventions, note this chapter's outgoing membership arrows and partial-functional Replacement.
