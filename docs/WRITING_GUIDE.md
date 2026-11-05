@@ -76,9 +76,22 @@ docs/<subject>/
   See the [first isomorphism theorem](groups.md#thm-first-isomorphism).
   ```
 
-- The `index.md` is in **Chinese** with a Chinese 课程主线 admonition +
-  a bulleted 笔记/教材 list; each chapter file uses **English** for math
-  definitions (matching `mathematical-logic`).
+- Course `index.md` pages follow the shared compact layout used by
+  Combinatorics: one title, a subdued course/instructor byline, a short Chinese
+  overview, numbered chapter rows, and linked reference materials. Use the
+  shared `.course-home`, `.course-part`, and `.course-references` classes.
+  Preserve existing chapter groups (for example, FAA I and FAA II); use
+  `Chapters` for an ungrouped chapter list rather than inventing new parts.
+- Peer chapter groups use the **same theme accent**, with a very pale fill
+  and subtle borders. Colours must follow the selected site theme. Keep
+  typography and spacing compact; on wide screens, align chapter names and
+  short descriptions in two columns, stacking them on narrow screens.
+  Avoid repeated overview headings, long arrow chains, large hero text, or
+  additional decorative components. Hide the redundant right-hand TOC on
+  course home pages. Include reference links directly, with author/edition
+  information below where available; never invent an instructor attribution.
+- Course-home prose is **Chinese**; chapter and part titles are **English**.
+  Each chapter file uses **English** for mathematical exposition.
 - For **Fundamental Algebra and Analysis**, use **English chapter names** in
   the navigation and course chapter list. Name the volume groups **FAA I**
   and **FAA II**, without appended summaries of their contents.

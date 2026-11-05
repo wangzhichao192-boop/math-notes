@@ -1,33 +1,84 @@
+---
+title: 组合数学
+hide:
+  - toc
+---
+
+<div class="course-home" markdown="1">
+
 # 组合数学
 
-> 收录 **Yining Hu** 主讲的 *Combinatorics* 课程笔记。
+Combinatorics · Yining Hu 主讲
+{ .course-byline }
 
-## 课程主线
+从有限结构的计数出发，经过图与 Ramsey 理论，进入集合论与无穷组合。
+{ .course-intro }
 
-!!! abstract "课程主线"
-    **生成函数 / 双射 / 分拆** $\longrightarrow$ **容斥 / 反演** $\longrightarrow$ **图论 / Ramsey 理论** $\longrightarrow$ **序数 / 基数 / 共尾性** $\longrightarrow$ **无穷分划 / 树 / 紧致性**
+<div class="course-part" markdown="1">
 
-## 目录
+## Enumerative Combinatorics
 
-### Enumerative Combinatorics
+1. [Counting Basics](counting-basics.md)
 
-- [Counting Basics](counting-basics.md) — 形式幂级数、生成函数、置换循环、Stirling 数、集合分拆
-- [q-Analogues and Partitions](q-analogues-and-partitions.md) — 置换统计量、Catalan 数、Gaussian 系数、分拆共轭与恒等式
-- [Inclusion–Exclusion and Restricted Counting](inclusion-exclusion.md) — 有限差分、容斥、二项反演、错排、车多项式
+    生成函数、置换循环与 Stirling 数。
 
-### Graph Theory and Ramsey Theory
+2. [q-Analogues and Partitions](q-analogues-and-partitions.md)
 
-- [Graph Theory](graphy-theorem.md) — 连通性、生成树、平面图、组合不动点定理、Euler 与 Hamilton 问题、图矩阵、匹配
-- [Ramsey Theory](ramsey-theory.md) — Ramsey 数、概率下界、[无限 Ramsey 定理](ramsey-theory.md#infinite-ramsey-theory)、紧致性、[停机问题](ramsey-theory.md#the-halting-problem)
+    置换统计量、Catalan 数与整数分拆。
 
-### Set Theory and Infinite Combinatorics
+3. [Inclusion–Exclusion and Restricted Counting](inclusion-exclusion.md)
 
-- [Set Theory](axiomatic-set-theory.md) — 集合公理与构造、[序数](axiomatic-set-theory.md#ordinals)、超限递归、选择公理、[基数](axiomatic-set-theory.md#cardinals)、[共尾性](axiomatic-set-theory.md#cofinality)
-- [Infinite Combinatorics](infinite-combinatorics.md) — 不可数分划、序数树、弱紧性、逆极限、图的紧致性、无限 Hall 定理
+    容斥与反演、错排及车多项式。
 
-## 参考书
+</div>
 
-- Richard P. Stanley, [*Enumerative Combinatorics*](https://www-math.mit.edu/~rstan/ec/)：计数组合学部分的参考书。
-- [*Axiomatic Set Theory*](axiomatic-set-theory-students-1-7-3.pdf)：学生版，涵盖第 1–7.3 节。
-- Jean-Louis Krivine, [*Set Theory and Forcing Lecture Notes*](set-theory-and-forcing.pdf)：Christian Rosendal 英译。
-- Jean-Louis Krivine, [*Théorie des ensembles*](krivine-theorie-des-ensembles.pdf)：法文版，Cassini，1998。
+<div class="course-part" markdown="1">
+
+## Graph Theory and Ramsey Theory
+
+1. [Graph Theory](graphy-theorem.md)
+
+    连通性、平面图、图上的路径与匹配。
+
+2. [Ramsey Theory](ramsey-theory.md)
+
+    有限与无限齐性、紧致性及停机问题。
+
+</div>
+
+<div class="course-part" markdown="1">
+
+## Set Theory and Infinite Combinatorics
+
+1. [Set Theory](axiomatic-set-theory.md)
+
+    集合公理、序数、基数与共尾性。
+
+2. [Infinite Combinatorics](infinite-combinatorics.md)
+
+    不可数分划、序数树、弱紧性与逆极限。
+
+</div>
+
+<div class="course-references" markdown="1">
+
+## 参考资料
+
+- [Enumerative Combinatorics](https://www-math.mit.edu/~rstan/ec/)
+
+    Richard P. Stanley · 教材主页
+
+- [Axiomatic Set Theory](axiomatic-set-theory-students-1-7-3.pdf)
+
+    学生版 · 第 1–7.3 节 · PDF
+
+- [Set Theory and Forcing Lecture Notes](set-theory-and-forcing.pdf)
+
+    Jean-Louis Krivine · Christian Rosendal 英译 · PDF
+
+- [Théorie des ensembles](krivine-theorie-des-ensembles.pdf)
+
+    Jean-Louis Krivine · Cassini, 1998 · 法文 · PDF
+
+</div>
+</div>

@@ -43,7 +43,7 @@ theme:
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
-  - stylesheets/extra.css?v=20260923-3
+  - stylesheets/extra.css?v=20261105-2
   - stylesheets/editor.css?v=20260923-1
   - stylesheets/theme-picker.css?v=20260921-1
 
