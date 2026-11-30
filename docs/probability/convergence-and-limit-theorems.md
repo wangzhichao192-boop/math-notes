@@ -2,8 +2,8 @@
 
 This chapter organizes the principal notions of convergence for random
 variables and records the limit theorems that connect them. We begin with
-almost-sure, probabilistic, and norm convergence, then establish their basic
-implications and probability bounds. Truncation proves the weak law, while
+almost-sure, probabilistic, and norm convergence, then study convergence of
+expectations and moment bounds. Truncation proves the weak law, while
 maximal inequalities and convergence of random series lead to the strong law.
 The chapter concludes with the central limit theorem.
 
@@ -79,7 +79,7 @@ The chapter concludes with the central limit theorem.
     1. Almost-sure convergence implies convergence in probability.
     2. Convergence in $L^p$ implies convergence in probability.
     3. If $X_n\xrightarrow{\mathbb{P}}X$, then some subsequence converges to
-       $X$ almost surely.
+       $X$ almost surely (Riesz's subsequence theorem).
 
 ??? proof "Proof"
     Suppose $X_n\to X$ almost surely and fix $\varepsilon>0$. Put
@@ -112,6 +112,52 @@ The chapter concludes with the central limit theorem.
     lemma implies that only finitely many of the displayed events occur
     almost surely. Hence $X_{n_k}\to X$ almost surely.
 
+## Convergence of Expectations
+
+!!! theorem "Theorem (Monotone convergence)"
+    <a id="thm-monotone-convergence-expectations"></a>
+    If $0\leq X_n\uparrow X$ almost surely, then
+    $\mathbb{E}X_n\uparrow\mathbb{E}X$ with infinite expectations allowed.
+
+    This is the monotone convergence theorem for the Lebesgue integral with
+    respect to $\mathbb{P}$.
+
+!!! theorem "Theorem (Fatou's lemma)"
+    <a id="thm-fatou"></a>
+    For nonnegative random variables $X_n$,
+
+    $$
+    \mathbb{E}\bigl[\liminf_n X_n\bigr]\leq\liminf_n\mathbb{E}X_n.
+    $$
+
+??? proof "Proof"
+    Set $Y_n=\inf_{k\geq n}X_k$. Then
+    $Y_n\uparrow\liminf_n X_n$ and
+    $\mathbb{E}Y_n\leq\inf_{k\geq n}\mathbb{E}X_k$ because $Y_n\leq X_k$
+    for every $k\geq n$. Take limits using monotone convergence.
+
+!!! corollary "Corollary (Reverse Fatou lemma)"
+    <a id="cor-reverse-fatou"></a>
+    If $X_n\leq Y$ almost surely for every $n$ and $Y$ is integrable, then
+
+    $$
+    \mathbb{E}\bigl[\limsup_n X_n\bigr]\geq\limsup_n\mathbb{E}X_n.
+    $$
+
+    The expectations may equal $-\infty$.
+
+??? proof "Proof"
+    Apply Fatou's lemma to the nonnegative variables $Y-X_n$. Since
+    $\liminf_n(Y-X_n)=Y-\limsup_n X_n$ and $\mathbb{E}Y$ is finite,
+
+    $$
+    \mathbb{E}Y-\mathbb{E}\bigl[\limsup_n X_n\bigr]
+    \leq\liminf_n(\mathbb{E}Y-\mathbb{E}X_n)
+    =\mathbb{E}Y-\limsup_n\mathbb{E}X_n.
+    $$
+
+    Rearranging gives the result in the extended reals.
+
 !!! theorem "Theorem (Dominated convergence)"
     <a id="thm-dominated-convergence"></a>
     Suppose $Z_n\to Z$ almost surely and $|Z_n|\leq W$ almost surely for
@@ -127,7 +173,8 @@ The chapter concludes with the central limit theorem.
 ??? proof "Proof"
     Outside a common null set, $|Z|\leq W$ and
     $H_m:=\sup_{n\geq m}|Z_n-Z|$ decreases to zero with $0\leq H_m\leq2W$.
-    Monotone convergence applied to $2W-H_m\uparrow2W$ gives
+    [Theorem](#thm-monotone-convergence-expectations) applied to
+    $2W-H_m\uparrow2W$ gives
     $\mathbb{E}H_m\downarrow0$. Consequently,
 
     $$
@@ -135,6 +182,12 @@ The chapter concludes with the central limit theorem.
     \leq\mathbb{E}|Z_n-Z|
     \leq\mathbb{E}H_n\longrightarrow0.
     $$
+
+    The expectation statement also gives $L^1$ convergence by applying it
+    to $|Z_n-Z|\to0$ with the integrable bound $2W$.
+
+    The domination hypothesis holds in particular if
+    $\mathbb{E}(\sup_n|Z_n|)<\infty$, by choosing $W=\sup_n|Z_n|$.
 
 ## Probability Bounds
 
@@ -183,6 +236,23 @@ The chapter concludes with the central limit theorem.
 ??? proof "Proof"
     Apply [Proposition](#prop-markov-inequality) with $p=2$ to
     $X-\mathbb{E}X$.
+
+!!! proposition "Proposition (Tail moment bound)"
+    <a id="prop-tail-moment-bound"></a>
+    For $p>q\geq0$ and $\delta>0$, the part of the $q$-th moment above
+    level $\delta$ satisfies
+
+    $$
+    \mathbb{E}\bigl[|X|^q\mathbf{1}_{\{|X|>\delta\}}\bigr]
+    \leq\frac{\mathbb{E}|X|^p}{\delta^{p-q}}.
+    $$
+
+    For $q=0$, the left side is $\mathbb{P}(|X|>\delta)$.
+
+??? proof "Proof"
+    On $\{|X|>\delta\}$, use $|X|^{p-q}\geq\delta^{p-q}$. Multiply by
+    $|X|^q\mathbf{1}_{\{|X|>\delta\}}$, take expectations, and bound
+    the truncated $p$-th moment by $\mathbb{E}|X|^p$.
 
 ## Laws of Large Numbers
 
@@ -502,5 +572,6 @@ The chapter concludes with the central limit theorem.
     the $n$-th power of the characteristic function of one summand. The
     finite-variance expansion at the origin gives
     $\varphi(t)=1-t^2/2+o(t^2)$ in the standardized case, and hence
-    $\varphi(t/\sqrt{n})^n\to e^{-t^2/2}$. The continuity theorem for
-    characteristic functions identifies the limit as $\mathcal{N}(0,1)$.
+    $\varphi(t/\sqrt{n})^n\to e^{-t^2/2}$. The
+    [continuity theorem](characteristic-functions.md#thm-levy-continuity)
+    identifies the limit as $\mathcal{N}(0,1)$.

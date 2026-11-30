@@ -217,6 +217,10 @@
     :=\bigcup_{n=1}^{\infty}\bigcap_{k\geq n}A_k.
     $$
 
+    The tail unions $\bigcup_{k\geq n}A_k$ decrease to $\limsup_n A_n$,
+    while the tail intersections $\bigcap_{k\geq n}A_k$ increase to
+    $\liminf_n A_n$.
+
     A point lies in $\limsup A_n$ exactly when it belongs to infinitely many
     $A_n$, and it lies in $\liminf A_n$ exactly when it belongs to all but
     finitely many $A_n$. In particular,
@@ -377,6 +381,57 @@
 
     is $\mathcal{F}$-measurable.
 
+!!! definition "Definition (Limsup and liminf of random variables)"
+    <a id="def-limsup-liminf-random-variables"></a>
+    For real-valued random variables $X_1,X_2,\ldots$ on the same
+    probability space, define the limits pointwise by
+
+    $$
+    \begin{aligned}
+    (\limsup_n X_n)(\omega)&=\inf_{n\geq1}\sup_{k\geq n}X_k(\omega),\\
+    (\liminf_n X_n)(\omega)&=\sup_{n\geq1}\inf_{k\geq n}X_k(\omega).
+    \end{aligned}
+    $$
+
+    The tail suprema decrease and the tail infima increase. These limits
+    are measurable with values in $[-\infty,\infty]$. For example, a
+    countable supremum exceeds $a$ exactly when at least one of its
+    terms exceeds $a$. This gives measurability by countable unions, and
+    negation gives the result for infima. At each $\omega$, the liminf
+    is at most the limsup. They agree exactly when $X_n(\omega)$
+    converges in the extended real line, and their common value is the limit.
+
+!!! remark "Remark (Event limits and almost-sure values)"
+    For a sequence of events $(A_n)$, membership infinitely often or
+    eventually gives
+
+    $$
+    \limsup_n\mathbf{1}_{A_n}=\mathbf{1}_{\limsup_n A_n},
+    \qquad
+    \liminf_n\mathbf{1}_{A_n}=\mathbf{1}_{\liminf_n A_n}.
+    $$
+
+    The liminf and limsup are themselves random quantities. An assertion
+    such as $\liminf_n X_n=c$ almost surely means
+    $\mathbb{P}(\liminf_n X_n=c)=1$. Their pointwise values and their
+    distributions can also be studied.
+
+!!! example "Example (Extremal limits of uniform samples)"
+    <a id="ex-uniform-limsup-liminf"></a>
+    Let $X_1,X_2,\ldots$ be independent and uniform on $(0,1)$. Then
+    $\liminf_n X_n=0$ and $\limsup_n X_n=1$ almost surely. For each
+    integer $m\geq2$, the independent events $\{X_n<1/m\}$ have
+    probabilities summing to infinity, so they occur infinitely often
+    almost surely by [Theorem](#thm-1-5-4). The same argument applies
+    to $\{X_n>1-1/m\}$. Intersect these probability-one events over $m$
+    and use $0<X_n<1$ for all $n$ almost surely. The two different
+    limits rule out almost-sure convergence.
+
+    For comparison, let $U$ be uniform on $(0,1)$ and set $X_n=U$ for
+    every $n$. The marginal laws are the same, but now
+    $\liminf_n X_n=\limsup_n X_n=U$. Thus the dependence between
+    the variables affects both limits.
+
 ## Distributions
 
 !!! definition "Definition (Bernoulli and binomial distributions)"
@@ -475,8 +530,15 @@
     F(x):=\mathbb{P}(X\leq x).
     $$
 
-    If $F$ is differentiable, its derivative $f=F'$ is the **probability
-    density function** of $X$.
+    A nonnegative integrable function $f$ is a **probability density
+    function** of $X$ if
+
+    $$
+    F(x)=\int_{-\infty}^x f(t)\,dt
+    \qquad\text{for all }x\in\mathbb{R}.
+    $$
+
+    In this case $F'=f$ almost everywhere.
 
 !!! proposition "Proposition (Right continuity of distribution functions)"
     <a id="prop-1-9-2"></a>
@@ -628,11 +690,14 @@
 
     More generally, for an integrable random variable on
     $(\Omega,\mathcal{F},\mathbb{P})$,
-    $\mathbb{E}X=\int_\Omega X\,d\mathbb{P}$.
+    $\mathbb{E}X=\int_\Omega X\,d\mathbb{P}$. For nonnegative $X$, this
+    integral also defines the expectation when its value is $+\infty$.
 
 !!! definition "Definition (Variance)"
     <a id="def-1-10-2"></a>
-    If $X$ is square-integrable, its **variance** is
+    For integrable $X$, its **variance** is
+    $\operatorname{Var}(X)=\mathbb{E}[(X-\mathbb{E}X)^2]$, allowing
+    $+\infty$. If $X$ is square-integrable, expanding the square gives
 
     $$
     \operatorname{Var}(X)

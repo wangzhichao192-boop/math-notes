@@ -61,8 +61,8 @@ subdividing a cell and adding the lengths of its pieces.
     Every cell $I\subseteq\mathbb{R}$ is uncountable.
 
 ??? proof "Proof"
-    We first record the construction suppressed in the board argument. If
-    $J$ is a cell and $x\in\mathbb{R}$, choose $u<v$ in $J$. The two compact
+    If $J$ is a cell and $x\in\mathbb{R}$, choose $u<v$ in $J$.
+    The two compact
     cells
 
     $$
@@ -400,9 +400,10 @@ over a fixed subdivision.
 
     Suppose that $c<b$. Choose $y\in E$ so close to $c$ that
     $c-\delta(c)<y\leq c$, and choose
-    $z\in(c,b]$ with $z<c+\delta(c)$. A $\delta$-fine division of $[a,y]$,
-    followed by the tagged cell $([y,z],c)$, is a $\delta$-fine division of
-    $[a,z]$: the tag $c$ lies in $[y,z]$, and
+    $z\in(c,b]$ with $z<c+\delta(c)$. If $y>a$, append the tagged cell
+    $([y,z],c)$ to a $\delta$-fine division of $[a,y]$; if $y=a$, use
+    only that single tagged cell. In either case this gives a
+    $\delta$-fine division of $[a,z]$: the tag $c$ lies in $[y,z]$, and
 
     $$
     [y,z]\subseteq[c-\delta(c),c+\delta(c)].
@@ -412,7 +413,8 @@ over a fixed subdivision.
 
     Finally, choose $y\in E$ with $b-\delta(b)<y\leq b$. If $y=b$, then
     $b\in E$. Otherwise, append the tagged cell $([y,b],b)$ to a
-    $\delta$-fine division of $[a,y]$; this proves again that $b\in E$.
+    $\delta$-fine division of $[a,y]$; when $y=a$, the single new cell
+    suffices. This proves again that $b\in E$.
     Thus $I=[a,b]$ has a $\delta$-fine tagged division.
 
 !!! definition "Definition (Riemann sum)"
@@ -926,7 +928,9 @@ finite additivity.
     endpoint. Thus it is integrable there with integral zero by
     [Theorem](#thm-1-10-2). Finite additivity gives the result.
 
-## Approximation of integration
+## Uniform Approximation
+
+<a id="approximation-of-integration"></a>
 
 Uniform approximation allows integrability to pass from an approximating
 sequence to its limit. Step functions have explicitly computable integrals;
@@ -970,7 +974,18 @@ regulated function is integrable.
     <a id="thm-1-12-3"></a>
     Let $(f_n)$ be a sequence in $\operatorname{KH}(I)$ that converges
     uniformly on $I$ to $f:I\to\mathbb{R}$. Then
-    $f\in\operatorname{KH}(I)$.
+    $f\in\operatorname{KH}(I)$ and
+
+    $$
+    \lim_{n\to\infty}\int_I f_n=\int_I f.
+    $$
+
+    For all sufficiently large $n$,
+
+    $$
+    \left|\int_I f_n-\int_I f\right|
+       \leq\lambda(I)\|f_n-f\|_\infty.
+    $$
 
 ??? proof "Proof"
     First observe that if $h:I\to\mathbb{R}$ is bounded and $\Pi$ is a
@@ -1016,7 +1031,15 @@ regulated function is integrable.
     $$
 
     Hence $f$ is Kurzweil–Henstock integrable by
-    [Theorem](#thm-1-9-7).
+    [Theorem](#thm-1-9-7). For all sufficiently large $n$, uniform
+    convergence makes $M_n:=\|f_n-f\|_\infty$ finite and $M_n\to0$.
+    Linearity and monotonicity, applied to
+    $-M_n\leq f_n-f\leq M_n$, give
+
+    $$
+    \left|\int_I f_n-\int_I f\right|
+       =\left|\int_I(f_n-f)\right|\leq M_n\lambda(I)\longrightarrow0.
+    $$
 
 !!! corollary "Corollary (Regulated functions are integrable)"
     <a id="cor-1-12-4"></a>
@@ -1037,21 +1060,24 @@ regulated function is integrable.
 
     1. $F$ is differentiable at $x$ relative to $I$, with
        $F'(x)=\alpha$.
-    2. For every $\varepsilon>0$, there is $\delta>0$ such that, whenever
-       $y,z\in I$ satisfy
+    2. For every $\varepsilon>0$, there is $\delta>0$ such that the
+       interval estimate below holds for all $y,z\in I$ satisfying
+       its stated conditions.
 
-       $$
-       y\leq x\leq z,
-       \qquad
-       \max\{|x-y|,|z-x|\}<\delta,
-       $$
+    The conditions in (2) are
 
-       one has
+    $$
+    y\leq x\leq z,\qquad y<z,\qquad
+    \max\{|x-y|,|z-x|\}<\delta,
+    $$
 
-       $$
-       |F(z)-F(y)-\alpha(z-y)|
-       <\varepsilon|z-y|.
-       $$
+    and the required estimate is
+
+    $$
+    |F(z)-F(y)-\alpha(z-y)|<\varepsilon(z-y).
+    $$
+
+    One endpoint may equal $x$, but the interval must be nondegenerate.
 
 ??? proof "Proof"
     Suppose first that $F'(x)=\alpha$. Given $\varepsilon>0$, choose
@@ -1190,12 +1216,18 @@ regulated function is integrable.
     $$
 
     This is precisely the defining estimate for the stated integral.
-!!! remark "Remark"
-    Recall the usual Fundamental Theorem of Calculus: if $F \in C^1( [ a,b ] )$, then
+
+!!! remark "Remark (Comparison with the classical fundamental theorem)"
+    The classical fundamental theorem states that if $F\in C^1([a,b])$, then
+
     $$
-    \int_a^b F'(x) \,dx =F(b)-F(a).
+    \int_a^b F'(x)\,dx=F(b)-F(a).
     $$
-    The KH version is stronger: it only assumes that $F$ is differentiable everywhere. No continuity, boundness, or intergrability assumption on $F'$ is required in advance. The theorem itself guarantees that $F' \in \operatorname{KH}([a,b])$ and hence the equality holds.
+
+    The KH theorem requires only that $F$ be differentiable everywhere.
+    No continuity, boundedness, or integrability assumption on $F'$ is
+    required in advance: the theorem itself proves
+    $F'\in\operatorname{KH}([a,b])$ and the integral identity.
 
 
 !!! example "Example (An unbounded derivative)"
@@ -1328,6 +1360,10 @@ regulated function is integrable.
 
     [Theorem](#thm-1-13-5) and [Corollary](#cor-1-11-2) show that every countable subset of
     $I$ belongs to $\mathcal E_{\mathrm{FTC}}(I)$.
+    Membership in this family is stronger than being KH-null: the
+    [Cantor-function counterexample](monotone-convergence-and-lebesgue-measure.md#rem-ftc-negligible-exceptions)
+    will show why an arbitrary negligible exceptional set does not suffice
+    for the fundamental theorem.
 
 !!! corollary "Corollary (Cantor's constant-function theorem)"
     <a id="cor-1-13-7"></a>
@@ -1810,13 +1846,11 @@ not cover the whole interval.
 
     1. $f\in\operatorname{KH}(I)$;
     2. $f|_{I_\eta}\in\operatorname{KH}(I_\eta)$ for every
-       $0<\eta<b-a$, and the finite limit
+       $0<\eta<b-a$, and the following limit exists in $\mathbb R$:
 
-       $$
-       \lim_{\eta\downarrow0}\int_{I_\eta}f
-       $$
-
-       exists.
+    $$
+    \lim_{\eta\downarrow0}\int_{I_\eta}f.
+    $$
 
     In that case,
 
@@ -2014,15 +2048,16 @@ into an integral on an interval with a potentially singular endpoint.
     are equivalent:
 
     1. $f\in\operatorname{KH}(I)$;
-    2. there is a continuous function $F:I\to\mathbb R$ such that, for every
-       compact cell $J\subseteq\operatorname{int}(I)$,
+    2. there is a continuous function $F:I\to\mathbb R$ satisfying the
+       following conditions for every compact cell
+       $J\subseteq\operatorname{int}(I)$:
 
-       $$
-       f|_J\in\operatorname{KH}(J)
-       \quad\text{and}\quad
-       \int_J f=F(\max J)-F(\min J).
-       \tag{9}
-       $$
+    $$
+    f|_J\in\operatorname{KH}(J)
+    \quad\text{and}\quad
+    \int_J f=F(\max J)-F(\min J).
+    \tag{9}
+    $$
 
     In this case,
 
@@ -2056,9 +2091,9 @@ into an integral on an interval with a potentially singular endpoint.
 
 !!! definition "Definition (Admissible primitive)"
     <a id="def-admissible-primitive"></a>
-    Let $I\subseteq\mathbb R$ be an interval. A function $F:I\to\mathbb R$
-    is **admissible** if it is continuous on $\operatorname{int}(I)$ and the
-    finite endpoint limits
+    Let $I\subseteq\mathbb R$ be a nondegenerate interval. A function
+    $F:I\to\mathbb R$ is **admissible** if it is continuous on
+    $\operatorname{int}(I)$ and the finite endpoint limits
 
     $$
     \lim_{x\to\inf I}F(x),
@@ -2068,12 +2103,15 @@ into an integral on an interval with a potentially singular endpoint.
 
     exist. These limits are taken with $x\in\operatorname{int}(I)$. At an
     infinite endpoint, the corresponding expression means the limit as
-    $x\to-\infty$ or $x\to+\infty$.
+    $x\to-\infty$ or $x\to+\infty$. At each finite endpoint belonging
+    to $I$, require $F$ to take the value of its corresponding limit.
+    Thus $F$ is continuous relative to $I$, including any endpoints in $I$.
 
 !!! definition "Definition (KH-integrability on a general interval)"
     <a id="def-kh-general-interval"></a>
-    Let $I\subseteq\mathbb R$ be an interval and let $f:I\to\mathbb R$. We
-    say that $f$ is **Kurzweil–Henstock integrable on $I$** if there is an
+    Let $I\subseteq\mathbb R$ be a nondegenerate interval and let
+    $f:I\to\mathbb R$. We say that $f$ is **Kurzweil–Henstock integrable
+    on $I$** if there is an
     admissible function $F:I\to\mathbb R$ such that, for every compact cell
     $J\subseteq\operatorname{int}(I)$,
 
@@ -2095,3 +2133,57 @@ into an integral on an interval with a potentially singular endpoint.
     such primitives differ by a constant on $\operatorname{int}(I)$. On a
     compact cell this definition agrees with the original gauge definition
     by the primitive characterization above.
+
+
+!!! proposition "Proposition (Basic properties on general intervals)"
+    <a id="prop-kh-general-interval-properties"></a>
+    Let $I$ be a nondegenerate interval.
+
+    1. $\operatorname{KH}(I)$ is a real vector space, and integration on
+       it is linear and monotone.
+    2. If $f\in\operatorname{KH}(I)$ and $J\subseteq I$ is a nondegenerate
+       subinterval, then $f|_J\in\operatorname{KH}(J)$.
+    3. If $c\in\operatorname{int}(I)$, the restrictions of an integrable
+       $f$ to $I^-:=I\cap(-\infty,c]$ and $I^+:=I\cap[c,+\infty)$
+       satisfy the finite-additivity identity below.
+    4. If $f\in\operatorname{KH}(I)$ and $g:I\to\mathbb R$ differs from
+       $f$ on a countable set, then $g\in\operatorname{KH}(I)$ with the
+       same integral. In particular, values at included endpoints do not
+       affect the integral, and adding or removing a finite endpoint does
+       not change integrability or the integral.
+
+    The identities in (1) and (3) are
+
+    $$
+    \int_I(\alpha f+\beta g)=\alpha\int_I f+\beta\int_I g
+    \qquad(f,g\in\operatorname{KH}(I),\ \alpha,\beta\in\mathbb R),
+    $$
+
+    $$
+    \int_I f=\int_{I^-}f+\int_{I^+}f.
+    $$
+
+??? proof "Proof"
+    Let $F,G$ be admissible primitives for $f,g$. Compact-interval
+    linearity shows that $\alpha F+\beta G$ is an admissible primitive
+    for $\alpha f+\beta g$; taking endpoint limits proves linearity.
+    If $f\leq g$, compact-interval monotonicity makes $G-F$
+    nondecreasing on $\operatorname{int}(I)$. Its right endpoint limit
+    is therefore at least its left endpoint limit, proving
+    $\int_I f\leq\int_I g$.
+
+    For $J\subseteq I$, restrict $F$ to $J$.
+    A finite endpoint of $J$ in $\operatorname{int}(I)$ has a finite
+    limit by continuity of $F$ there; an endpoint shared with $I$ has the
+    limit required by admissibility. After assigning these limits at
+    included endpoints, this restriction is an admissible primitive on
+    $J$. For a compact cell meeting an endpoint of $I$, the compact-cell
+    primitive characterization also gives the original gauge integral.
+    At an interior cut $c$, subtracting and adding $F(c)$ in the
+    difference of the endpoint limits proves finite additivity.
+
+    Finally, compact-interval invariance under countable modification
+    gives $\int_Kg=\int_Kf$ on every compact cell
+    $K\subseteq\operatorname{int}(I)$. Thus the same $F$ is an admissible
+    primitive for $g$, proving (4). Adding or removing a finite endpoint
+    leaves the interior and both limiting values unchanged.

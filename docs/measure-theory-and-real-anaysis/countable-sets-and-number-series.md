@@ -1,9 +1,13 @@
-# Countable Sets and Number Series
+# Countable Sets and Real Series
+
+<a id="countable-sets-and-number-series"></a>
 
 This chapter collects the elementary countability and real-series results
 used throughout the later analysis. It begins with finite and countable sets,
 develops standard closure properties of countability, and concludes with
 absolute and commutative convergence of real series.
+
+## Countable Sets
 
 !!! notation "Notation (Standard sets and sequences)"
     We use
@@ -159,6 +163,8 @@ absolute and commutative convergence of real series.
     countable sets is countable requires an appropriate countable choice
     principle.
 
+## Uncountable Sets
+
 !!! proposition "Proposition (Subsets and indicator functions)"
     <a id="prop-1-2-1"></a>
     For every set $S$, the map
@@ -204,6 +210,8 @@ absolute and commutative convergence of real series.
     $\mathbb{N}^{\mathbb{N}}$ were countable, its subset
     $\{0,1\}^{\mathbb{N}}$ would be countable, contrary to
     [Theorem](#thm-1-2-2).
+
+## Real Sequences and Series
 
 !!! definition "Definition (Cauchy sequence)"
     <a id="def-1-3-1"></a>
@@ -298,6 +306,8 @@ absolute and commutative convergence of real series.
     By the alternating-series test,
     $\sum_{n=1}^{\infty}(-1)^{n+1}/n$ converges. It is not absolutely
     convergent, since its series of absolute values is the harmonic series.
+
+## Rearrangements and Commutative Convergence
 
 !!! proposition "Proposition (Absolute convergence is invariant under rearrangement)"
     <a id="prop-1-4-1"></a>

@@ -3,6 +3,9 @@ site_description: 个人数学笔记站
 site_url: https://wangzhichao192-boop.github.io/math-notes/
 copyright: CC BY-SA 4.0
 
+exclude_docs: |
+  /javascripts/vendor/README.md
+
 theme:
   name: material
   custom_dir: docs/overrides
@@ -46,15 +49,18 @@ extra_css:
   - stylesheets/extra.css?v=20261105-2
   - stylesheets/editor.css?v=20260923-1
   - stylesheets/theme-picker.css?v=20260921-1
+  - stylesheets/pdf-export.css?v=20261113-5
 
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
   - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js
   - javascripts/katex.js
-  - javascripts/numbering.js?v=20260920-1
+  - javascripts/numbering.js?v=20261113-1
   - javascripts/reference-navigation.js?v=20260924-1
   - javascripts/editor.js?v=20260924-1
   - javascripts/theme-picker.js?v=20260918-3
+  - javascripts/pdf-book.js?v=20261113-5
+  - javascripts/pdf-export.js?v=20261113-5
 
 markdown_extensions:
   - admonition
@@ -151,14 +157,17 @@ nav:
       - Hyperbolic Geometry: geometry-topology/hyperbolic-geometry.md
   - "测度论与实分析":
       - measure-theory-and-real-anaysis/index.md
-      - "Countable Sets and Number Series": measure-theory-and-real-anaysis/countable-sets-and-number-series.md
+      - "Countable Sets and Real Series": measure-theory-and-real-anaysis/countable-sets-and-number-series.md
       - "Kurzweil–Henstock Integration": measure-theory-and-real-anaysis/kurzweil-henstock-integration.md
       - "Monotone Convergence and Lebesgue Measure": measure-theory-and-real-anaysis/monotone-convergence-and-lebesgue-measure.md
+      - "Measure Theory": measure-theory-and-real-anaysis/measurable-spaces.md
   - 概率论:
       - probability/index.md
       - Foundations of Probability: probability/lesson1.md
       - "Random Vectors and Lp Estimates": probability/random-vectors-and-lp-estimates.md
       - "Convergence and Limit Theorems": probability/convergence-and-limit-theorems.md
+      - Characteristic Functions: probability/characteristic-functions.md
+      - Discrete-Time Stochastic Processes: probability/discrete-time-stochastic-processes.md
   - 数理逻辑:
       - mathematical-logic/index.md
       - Counting to Infinity: mathematical-logic/counting-to-infinity.md

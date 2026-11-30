@@ -63,6 +63,7 @@ variables.
 
 !!! definition "Definition (Independence of a sequence)"
     <a id="def-independent-sequence"></a>
+    For two independent variables we write $X\perp Y$.
     A sequence of random variables $X_1,X_2,\ldots$ is **independent** if, for
     every $n\geq1$ and every choice of Borel sets
     $A_1,\ldots,A_n\subseteq\mathbb{R}$,
@@ -401,10 +402,38 @@ Jacobian determinant.
     \qquad x\in\mathbb{R}^n.
     $$
 
+!!! proposition "Proposition (Linear combinations characterize Gaussian laws)"
+    <a id="prop-gaussian-linear-combinations"></a>
+    A vector is **jointly Gaussian** if every linear combination of its
+    coordinates is normal, with constants included as normals of variance
+    zero. If its mean and covariance are $\mu$ and $\Sigma$, then
+    $a^\mathsf{T}X\sim\mathcal{N}(a^\mathsf{T}\mu,a^\mathsf{T}\Sigma a)$.
+    When $\Sigma$ is positive definite, this characterization is equivalent
+    to the density in [Definition](#def-multivariate-normal).
+
+??? proof "Proof"
+    The mean and variance formulas follow by linearity and the covariance
+    identity. Let $Z$ have independent standard normal coordinates, and set
+    $Y=\mu+\Sigma^{1/2}Z$, using the symmetric positive semidefinite square
+    root. The characteristic function of every $a^\mathsf{T}Y$ is that of
+    $\mathcal{N}(a^\mathsf{T}\mu,a^\mathsf{T}\Sigma a)$ by independence and
+    the [Gaussian transform](characteristic-functions.md#ex-gaussian-characteristic-function).
+    Thus $Y$ is jointly Gaussian. When $\Sigma$ is positive definite,
+    changing variables in the product Gaussian density gives the displayed
+    multivariate density. Conversely, if $X$ is jointly Gaussian with
+    parameters $\mu,\Sigma$, the laws of $a^\mathsf{T}X$ and
+    $a^\mathsf{T}Y$ agree for every $a$. In particular,
+    $\mathbb{E}e^{ia^\mathsf{T}X}=\mathbb{E}e^{ia^\mathsf{T}Y}$ for every
+    $a$. Uniqueness of characteristic functions gives $X\stackrel{d}{=}Y$.
+    The [Gaussian smoothing proof](characteristic-functions.md#thm-characteristic-inversion)
+    of uniqueness works in $\mathbb{R}^n$ by using a product Gaussian kernel.
+
 !!! proposition "Proposition (Independence of Gaussian coordinates)"
     <a id="prop-gaussian-coordinate-independence"></a>
     Let $X\sim\mathcal{N}(\mu,\Sigma)$ be nondegenerate. Its coordinates
     $X_1,\ldots,X_n$ are independent if and only if $\Sigma$ is diagonal.
+    In particular, pairwise independence of these coordinates implies
+    mutual independence.
     When $\Sigma=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_n^2)$,
 
     $$
@@ -471,7 +500,9 @@ Jacobian determinant.
     corresponding Gaussian law is supported on a proper affine subspace of
     $\mathbb{R}^n$ and therefore has no density with respect to
     $n$-dimensional Lebesgue measure. The density formula above deliberately
-    treats only the nondegenerate case.
+    treats only the nondegenerate case. In fact, if $a\ne0$ satisfies
+    $\Sigma a=0$, then the variance of $a^\mathsf{T}X$ is zero. Thus
+    $a^\mathsf{T}X=a^\mathsf{T}\mu$ almost surely.
 
 ## Convexity and $L^p$ Estimates
 
@@ -867,6 +898,17 @@ $|X|\leq\lVert X\rVert_\infty$ almost surely and $\mathbb{P}(\Omega)=1$.
     $$
 
     and taking the essential supremum completes the proof.
+
+!!! remark "Remark (Minkowski's inequality for sums)"
+    For $X,Y\in L^p$ and $1\leq p\leq\infty$, apply
+    [Theorem](#thm-minkowski-integral) to the two slices $X$ and $Y$
+    on a two-point space with counting measure. This gives
+
+    $$
+    \lVert X+Y\rVert_p
+    \leq\lVert |X|+|Y|\rVert_p
+    \leq\lVert X\rVert_p+\lVert Y\rVert_p.
+    $$
 
 !!! remark "Remark (Scaling and the conjugacy relation)"
     <a id="rem-holder-scaling"></a>

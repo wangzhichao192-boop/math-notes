@@ -4,6 +4,8 @@ Building on [Stirling numbers and set partitions](counting-basics.md#set-partiti
 
 ## Finite Differences
 
+The two Stirling matrices invert the changes between monomials and falling factorials. Forward differences give the coefficients of Newton expansion in this discrete polynomial basis.
+
 !!! definition "Definition (Signed Stirling numbers of the first kind)"
     <a id="def-6-2-1"></a>
     Let
@@ -70,7 +72,7 @@ Building on [Stirling numbers and set partitions](counting-basics.md#set-partiti
     $$
 
 ??? proof "Proof"
-    Equation (1) changes from the falling-factorial basis to the monomial basis, while equation (2) changes back. Composing the two basis changes is the identity. Coefficient comparison therefore gives
+    The [monomial expansion from Chapter 1](counting-basics.md#thm-6-1-4) changes from the falling-factorial basis to the monomial basis, while equation (2) changes back. Composing the two basis changes is the identity. Coefficient comparison therefore gives
 
     $$
     \sum_{j=k}^n S(n,j)s(j,k)=\delta_{nk},
@@ -171,9 +173,11 @@ Building on [Stirling numbers and set partitions](counting-basics.md#set-partiti
     | $Dx^n=nx^{n-1}$ | $\Delta(x)_n=n(x)_{n-1}$ |
     | $f(x)=\displaystyle\sum_{k\ge0}\dfrac{D^kf(0)}{k!}x^k$ | $f(n)=\displaystyle\sum_{k=0}^n\dfrac{\Delta^kf(0)}{k!}(n)_k$ |
 
-    Thus Newton expansion is the discrete analogue of the Taylor expansion.
+    Thus Newton expansion is the discrete analogue of Taylor expansion. The Taylor-series equality in the table requires analyticity near the expansion point (and is exact for polynomials); Newton's finite formula holds for every function on the nonnegative integers.
 
 ## Inclusion–Exclusion
+
+Summing over supersets changes exact property counts into inclusive counts. The inverse map uses alternating signs; weighting the same relation produces a polynomial identity.
 
 !!! theorem "Theorem (Inclusion–exclusion as an inverse linear map)"
     <a id="thm-6-4-1"></a>
@@ -248,7 +252,7 @@ Building on [Stirling numbers and set partitions](counting-basics.md#set-partiti
 
 **Weighted Counts.**
 
-Let $S$ be a set of properties that an element of a finite set $A$ may or may not satisfy. For $a\in A$, write
+Let $S$ be a finite set of properties that an element of a finite set $A$ may or may not satisfy. For $a\in A$, write
 
 $$
 S_a=\{s\in S:a\text{ satisfies }s\}.
@@ -345,7 +349,7 @@ $$
     $$
 
 ??? proof "Proof 2: the board's explicit bijection"
-    First fix $x\in\mathbb N$. Define
+    First fix an integer $x\ge1$. Define
 
     $$
     L=\bigsqcup_{X\subseteq S}
@@ -376,7 +380,7 @@ $$
     $$
     \Phi(X,a,g)
     =
-    \bigl(X\setminus g^{-1}(\{x\}),,a,,g|_{X\setminus g^{-1}(\{x\})}\bigr).
+    \bigl(X\setminus g^{-1}(\{x\}),a,g|_{X\setminus g^{-1}(\{x\})}\bigr).
     $$
 
     In words, remove from $X$ every property colored $x$ and retain the other colors. Conversely, for $(Y,a,g)\in R$, define $h:S_a\to[x]$ by
@@ -395,9 +399,11 @@ $$
     \Psi(Y,a,g)=(S_a,a,h).
     $$
 
-    The constructions $\Phi$ and $\Psi$ are inverse bijections, so (4) holds for every $x\in\mathbb N$. Both sides are polynomials in $x$, hence the identity holds identically.
+    The constructions $\Phi$ and $\Psi$ are inverse bijections, so (4) holds for every positive integer $x$. Both sides are polynomials in $x$, hence the identity holds identically.
 
 ## Binomial Inversion
+
+Complementation reverses the Boolean-lattice order. When property counts depend only on cardinality, inclusion–exclusion reduces to the binomial transform and its inverse.
 
 !!! theorem "Theorem (Dual Boolean-lattice inversion)"
     <a id="thm-6-6-1"></a>
@@ -430,7 +436,7 @@ $$
     b(n-i)=f_{\ge}(T).
     $$
 
-    Then, for $m\in[n]$,
+    Then, for $0\le m\le n$,
 
     $$
     b(m)=\sum_{i=0}^m\binom mi a(i)
@@ -452,6 +458,8 @@ $$
     Fix $T$ with $|S\setminus T|=m$. A superset $Y\supseteq T$ with $|S\setminus Y|=i$ is obtained by choosing the $i$ elements of $S\setminus T$ that remain outside $Y$, so there are $\binom mi$ such $Y$. The exact-to-inclusive relation and its inverse therefore collapse to the two displayed binomial transforms. The last equality is [the alternating binomial sum](#prop-6-3-2).
 
 ## Derangements
+
+Taking fixed points as forbidden properties gives the derangement formula. Its normalized counts approach $e^{-1}$, and its exponential generating function is $e^{-x}/(1-x)$.
 
 !!! definition "Definition (Derangement number)"
     <a id="def-6-7-1"></a>
@@ -550,6 +558,8 @@ $$
     The coefficient of $x^n$ is $\sum_{j=0}^n(-1)^j/j!=D(n)/n!$.
 
 ## Rook Polynomials
+
+Forbidden positions generalize forbidden fixed points. Nonattacking rook placements record compatible prescribed values of a permutation, reducing avoidance to inclusion–exclusion.
 
 !!! definition "Definition (Forbidden board and graph of a permutation)"
     <a id="def-6-8-1"></a>
@@ -653,7 +663,7 @@ $$
 
 !!! example "Problem (Problème de ménages)"
     <a id="ex-6-9-1"></a>
-    Define
+    For $n\ge2$, define
 
     $$
     M(n)
@@ -693,7 +703,7 @@ $$
 
 !!! remark "Remark (Closed form for the cyclic rook numbers)"
     <a id="rem-6-9-2"></a>
-    Counting independent $k$-subsets of a cycle gives
+    For $n\ge2$ and $0\le k\le n$, counting independent $k$-subsets of a cycle gives
 
     $$
     r_k

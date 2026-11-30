@@ -2,6 +2,7 @@
 
 # Double-click this file to validate and publish the maths notes website.
 set -u
+set -o pipefail
 
 cd -- "$(dirname -- "$0")" || exit 1
 
@@ -30,30 +31,6 @@ printf '准备上传数学笔记\n'
 printf '仓库：%s\n' "$remote_url"
 printf '分支：%s\n\n' "$branch"
 
-git status --short
-
-printf '\n将上传网站源码和配置；tmp、output、.note-previews 等本地文件不会加入。\n'
-printf '继续吗？输入 y 确认：'
-read -r answer
-case "$answer" in
-  y|Y|yes|YES|Yes) ;;
-  *)
-    printf '\n已取消，没有提交或上传。\n'
-    pause_before_exit
-    exit 0
-    ;;
-esac
-
-if [ -x "./.venv/bin/mkdocs" ]; then
-  printf '\n正在检查网站…\n'
-  ./.venv/bin/mkdocs build --strict || fail "网站检查失败，请先修正上面的错误。"
-else
-  printf '\n未找到本地 MkDocs 环境，跳过网站检查。\n'
-fi
-
-# Include modifications to already tracked files, then add new website files.
-git add -u -- . || fail "无法暂存已有文件的改动。"
-
 publish_paths=(
   ".github/workflows/ci.yml"
   ".gitignore"
@@ -67,11 +44,38 @@ publish_paths=(
   "上传到GitHub.command"
 )
 
+printf '正在列出已跟踪文件的改动和可上传的新文件…\n'
+git status --short --untracked-files=no || fail "无法读取 Git 状态。"
+git ls-files --others --exclude-standard -- "${publish_paths[@]}" | sed 's/^/?? /' ||
+  fail "无法列出新增的网站文件。"
+
+printf '\n输入 y 快速上传，或输入 f 先在本地完整构建并检查网站，再上传。其他输入取消：'
+read -r answer
+case "$answer" in
+  y|Y|yes|YES|Yes) ;;
+  f|F)
+    [ -x "./.venv/bin/mkdocs" ] || fail "完整检查需要项目的 MkDocs 环境。"
+    printf '\n正在本地完整构建网站…\n'
+    ./.venv/bin/mkdocs build --strict || fail "网站检查失败，请先修正上面的错误。"
+    ;;
+  *)
+    printf '\n已取消，没有提交或上传。\n'
+    pause_before_exit
+    exit 0
+    ;;
+esac
+
+printf '\n正在暂存改动…\n'
+git add -u -- . || fail "无法暂存已有文件的改动。"
+existing_paths=()
 for path in "${publish_paths[@]}"; do
   if [ -e "$path" ]; then
-    git add -- "$path" || fail "无法暂存 $path。"
+    existing_paths+=("$path")
   fi
 done
+if [ "${#existing_paths[@]}" -gt 0 ]; then
+  git add -- "${existing_paths[@]}" || fail "无法暂存网站文件。"
+fi
 
 if ! git diff --cached --quiet; then
   printf '\n请输入这次更新的说明（直接回车使用默认说明）：\n> '
@@ -86,9 +90,9 @@ fi
 
 printf '\n正在上传到 GitHub…\n'
 if git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' >/dev/null 2>&1; then
-  git push || fail "GitHub 推送失败，请检查网络或登录状态。"
+  git push --progress || fail "GitHub 推送失败，请检查网络或登录状态。"
 else
-  git push -u "$remote" "$branch" || fail "GitHub 推送失败，请检查网络或登录状态。"
+  git push --progress -u "$remote" "$branch" || fail "GitHub 推送失败，请检查网络或登录状态。"
 fi
 
 printf '\n上传成功。GitHub Pages 正在自动更新网站，通常需要一两分钟。\n'

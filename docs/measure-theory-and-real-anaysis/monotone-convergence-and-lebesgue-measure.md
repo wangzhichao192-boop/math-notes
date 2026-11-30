@@ -1,15 +1,17 @@
 # Monotone Convergence and Lebesgue Measure
 
-Absolute integrability controls the total size of local integrals, whereas
-ordinary KH-integrability can depend on cancellation. We develop a criterion
-for absolute integrability, prove that integration commutes with monotone
-limits when the integrals are bounded, and use indicator functions to define
-Lebesgue measure. The passage from integrable sets to locally integrable
-indicators permits infinite measure while retaining countable additivity.
-Translation invariance then leads to the construction of nonmeasurable
-Vitali sets. Dyadic coverings connect the integral definition of measure
-with approximation by open and closed sets, and identify the sets on which
-changes to a function do not affect its integral.
+A KH integral can converge by cancellation. Absolute integrability controls
+the total size of the local integrals. Monotone convergence then gives the
+passage from integrals to measure: applied to indicators of increasing
+sets, it yields countable additivity. Local integrability of indicators
+extends Lebesgue measure to sets of infinite measure.
+
+Translation invariance leads to Vitali’s nonmeasurable sets, while interval
+coverings give approximation by open and closed sets and characterize null
+sets. The Cantor staircase is Hölder continuous and has derivative zero
+almost everywhere, yet increases from zero to one. The chapter ends by
+proving that the indefinite KH integral has derivative equal to its
+integrand almost everywhere and maps null sets to null sets.
 
 Throughout, $I$ denotes a compact cell unless another interval is specified,
 and $\lambda(J)$ denotes the length of a compact cell $J$.
@@ -53,7 +55,7 @@ and $\lambda(J)$ denotes the length of a compact cell $J$.
 
 !!! definition "Definition (Absolute KH-integrability)"
     <a id="def-absolute-kh-integrability"></a>
-    Let $I$ be an interval and let $f:I\to\mathbb R$. We say that $f$ is
+    Let $I$ be a nondegenerate interval and let $f:I\to\mathbb R$. We say that $f$ is
     **absolutely Kurzweil–Henstock integrable** on $I$, and write
 
     $$
@@ -64,7 +66,7 @@ and $\lambda(J)$ denotes the length of a compact cell $J$.
 
 !!! proposition "Proposition (Characterization by positive and negative parts)"
     <a id="prop-akh-positive-negative-parts"></a>
-    Let $I\subseteq\mathbb R$ be an interval and let $f:I\to\mathbb R$.
+    Let $I\subseteq\mathbb R$ be a nondegenerate interval and let $f:I\to\mathbb R$.
     The following are equivalent:
 
     1. $f\in\operatorname{AKH}(I)$;
@@ -228,7 +230,7 @@ its absolute value being KH-integrable.
     $F'$ is KH-integrable but not absolutely KH-integrable.
 
 ??? proof "Proof by rationalizing the interval lengths"
-    This gives the board's direct length estimate for the same construction.
+    The same interval construction admits a direct algebraic length estimate.
     Extend $g$ and $h$ above by $g(0)=h(0)=0$, so that $F'=g-h$ everywhere.
     Write
 
@@ -278,7 +280,7 @@ its absolute value being KH-integrable.
 
     a contradiction. Here $1/b_n=\sqrt{s_n}$ grows like $\sqrt n$,
     not like $n$: multiplying it by the length bound $n^{-3/2}$ produces
-    $n^{-1}$. This corrects the exponent in the board's final estimate.
+    $n^{-1}$, so the resulting lower bounds form a divergent harmonic series.
 
 The next observation makes explicit how nonnegative integrals on general
 intervals are recovered from compact subintervals. It will also justify the
@@ -322,7 +324,7 @@ use of monotone convergence on $\mathbb R$ later in the chapter.
 
 !!! proposition "Proposition (Absolute integral bound and restriction)"
     <a id="prop-absolute-integral-bound"></a>
-    Let $I$ be an interval and $f\in\operatorname{AKH}(I)$. Then
+    Let $I$ be a nondegenerate interval and $f\in\operatorname{AKH}(I)$. Then
 
     $$
     \left|\int_If\right|\leq\int_I|f|.
@@ -449,7 +451,7 @@ use of monotone convergence on $\mathbb R$ later in the chapter.
 
 !!! corollary "Corollary (Comparison test)"
     <a id="cor-absolute-comparison"></a>
-    Let $I$ be an interval and let $f,g\in\operatorname{KH}(I)$.
+    Let $I$ be a nondegenerate interval and let $f,g\in\operatorname{KH}(I)$.
     If $|f|\leq g$ on $I$, then $f\in\operatorname{AKH}(I)$ and
     $\int_I|f|\leq\int_Ig$.
 
@@ -483,7 +485,7 @@ use of monotone convergence on $\mathbb R$ later in the chapter.
 
 !!! proposition "Proposition (The seminormed vector space of absolutely integrable functions)"
     <a id="prop-akh-seminorm"></a>
-    For an interval $I$, the space $\operatorname{AKH}(I)$ is a real
+    For a nondegenerate interval $I$, the space $\operatorname{AKH}(I)$ is a real
     vector space, and
 
     $$
@@ -541,8 +543,7 @@ integrals and a finite pointwise limit, also suffices.
 
 !!! example "Example (Pointwise convergence need not be uniform)"
     <a id="ex-pointwise-not-uniform"></a>
-    A concrete version of the shrinking-spike sketch is
-    $f_n(x)=\max\{1-nx,0\}$ on $I=(0,1]$, for $n\geq1$.
+    Consider $f_n(x)=\max\{1-nx,0\}$ on $I=(0,1]$, for $n\geq1$.
     For each fixed $x>0$, eventually $nx\geq1$, so $f_n(x)\to0$.
     However, $\sup_{x\in I}|f_n(x)|=1$ for every $n$, and convergence
     is not uniform.
@@ -2418,3 +2419,944 @@ measurability.
     The function $g-f$ vanishes outside a negligible set.
     By [Theorem](#thm-negligible-support), it is KH-integrable with
     integral zero. Apply linearity to $g=f+(g-f)$.
+
+!!! theorem "Theorem (Negligibility and KH-null sets)"
+    <a id="thm-negligible-kh-null"></a>
+    For a set $E\subseteq\mathbb R$, the following are equivalent.
+
+    1. $E$ is negligible.
+    2. For every compact cell $I$, the set $E\cap I$ belongs to $\mathcal E_{\mathrm{null},\mathrm{KH}}(I)$.
+    3. $E$ is measurable and $\mathcal L^1(E)=0$.
+
+    In particular, for a compact cell $I$, its KH-null subsets are
+    exactly its negligible subsets.
+
+??? proof "Proof"
+    **(1) implies (2).** Fix a compact cell $I$ and functions
+    $f,g:I\to\mathbb R$ with $f\in\operatorname{KH}(I)$ and
+    $\{x:f(x)\neq g(x)\}\subseteq E\cap I$.
+    Set $h=g-f$. Then $\{x:h(x)\neq0\}=\{x:f(x)\neq g(x)\}$ is
+    negligible. By [Theorem](#thm-negligible-support),
+    $h\in\operatorname{KH}(I)$ and $\int_Ih=0$. Therefore
+
+    $$
+    g=f+h\in\operatorname{KH}(I),
+    \qquad
+    \int_Ig=\int_If+\int_Ih=\int_If.
+    $$
+
+    This is the defining property of a KH-null set.
+
+    **(2) implies (3).** Apply the KH-null property with $f=0$ and
+    $g=\mathbf1_{E\cap I}|_I$. It gives
+
+    $$
+    \mathbf1_{E\cap I}|_I\in\operatorname{KH}(I),
+    \qquad
+    \mathcal L^1(E\cap I)=\int_I\mathbf1_{E\cap I}=0,
+    $$
+
+    where the equality with measure follows by extension by zero.
+    Since $I$ is arbitrary, $E$ is measurable. Compact exhaustion gives
+
+    $$
+    \mathcal L^1(E)
+      =\lim_{n\to\infty}\mathcal L^1(E\cap[-n,n])=0.
+    $$
+
+    **(3) implies (1).** The
+    [interval-covering formula](#cor-measure-interval-coverings) gives
+    covers of $E$ by countably many bounded open intervals with total
+    length less than any prescribed $\varepsilon>0$. Thus $E$ is negligible.
+
+    For the final assertion, if $E\subseteq I$ is KH-null on $I$, take
+    $f=0$ and $g=\mathbf1_E|_I$. Extension by zero makes $E$ integrable
+    with measure zero, so $E$ is negligible by
+    [Corollary](#cor-negligible-measure-zero). The converse is (1) implies (2).
+
+!!! theorem "Theorem (Nonmeasurable subsets of non-negligible sets)"
+    <a id="thm-nonmeasurable-subset"></a>
+    Assuming the axiom of choice, every non-negligible set
+    $A\subseteq\mathbb R$ contains a nonmeasurable subset.
+
+??? proof "Proof"
+    Choose a Vitali set $V$ and put $V_q=q+V$ for $q\in\mathbb Q$.
+    Its rational translates partition the line by
+    [Proposition](#prop-vitali-rational-translates). Consequently,
+
+    $$
+    A=\bigcup_{q\in\mathbb Q}(A\cap V_q).
+    $$
+
+    At least one $A\cap V_q$ is non-negligible: otherwise countability
+    of $\mathbb Q$ and closure under countable unions would make $A$
+    negligible. Fix such a $q$. The set $V_q$ is itself a Vitali set.
+    If $A\cap V_q$ were measurable,
+    [Theorem](#thm-vitali-measurable-subsets) would give
+    $\mathcal L^1(A\cap V_q)=0$. By
+    [Corollary](#cor-negligible-measure-zero), it would then be negligible,
+    a contradiction. Hence $A\cap V_q$ is a nonmeasurable subset of $A$.
+
+!!! definition "Definition (Almost everywhere)"
+    <a id="def-almost-everywhere"></a>
+    A property holds **almost everywhere** on an interval $I$ if the set
+    of points in $I$ where it fails is negligible.
+
+## The Cantor Set and Function
+
+The middle-thirds construction produces an uncountable compact set of
+measure zero. Its normalized indicator integrals converge uniformly to a
+continuous, nonconstant function that is locally constant off that set.
+This distinguishes negligible changes to an integrand from negligible
+exceptional sets in the fundamental theorem of calculus.
+
+!!! definition "Definition (Cantor middle-third set)"
+    <a id="def-cantor-set"></a>
+    For a compact cell $I=[a,b]\subseteq[0,1]$, define its two outer thirds by
+
+    $$
+    E_0(I):=\left[a,a+\frac{b-a}{3}\right],
+    \qquad
+    E_1(I):=\left[b-\frac{b-a}{3},b\right].
+    $$
+
+    Starting from $\mathcal Z_0:=\{[0,1]\}$, define recursively
+
+    $$
+    \mathcal Z_{n+1}:=\{E_\varepsilon(I):I\in\mathcal Z_n,
+                                      \ \varepsilon\in\{0,1\}\},
+    \qquad C_n:=\bigcup\mathcal Z_n.
+    $$
+
+    The **Cantor middle-third set** is $C:=\bigcap_{n=0}^\infty C_n$.
+    The family $\mathcal Z_n$ consists of $2^n$ pairwise disjoint compact
+    cells, each of length $3^{-n}$. Thus $C_{n+1}\subseteq C_n$, and
+    $C$ is compact as an intersection of closed subsets of $[0,1]$.
+
+    <figure markdown="1">
+    ![The first four stages of the middle-thirds construction.](figures/cantor-stages.svg)
+    <figcaption>Each step retains the two outer thirds of every surviving cell.</figcaption>
+    </figure>
+
+!!! proposition "Proposition (The Cantor set is negligible)"
+    <a id="prop-cantor-negligible"></a>
+    The Cantor set has Lebesgue measure zero.
+
+??? proof "Proof"
+    Finite additivity and the lengths of the stage-$n$ cells give
+
+    $$
+    \mathcal L^1(C_n)=\sum_{I\in\mathcal Z_n}\lambda(I)
+       =2^n3^{-n}=\left(\frac23\right)^n.
+    $$
+
+    Since $C$ is compact, it is measurable. The containment $C\subseteq C_n$
+    gives $0\leq\mathcal L^1(C)\leq(2/3)^n$ for every $n$.
+    Therefore $\mathcal L^1(C)=0$, and $C$ is negligible.
+
+!!! theorem "Theorem (Binary coding of the Cantor set)"
+    <a id="thm-cantor-binary-coding"></a>
+    The sets $C$ and $\{0,1\}^{\mathbb N_+}$ are equinumerous.
+    In particular, $C$ is uncountable despite being negligible.
+
+??? proof "Proof"
+    Write $\Delta:=\{0,1\}^{\mathbb N_+}$. For $\xi\in\Delta$, define
+    nested compact cells by
+
+    $$
+    I_0(\xi):=[0,1],
+    \qquad I_{n+1}(\xi):=E_{\xi(n+1)}(I_n(\xi)).
+    $$
+
+    Induction gives $I_n(\xi)\in\mathcal Z_n$ and
+    $I_{n+1}(\xi)\subseteq I_n(\xi)$. Since their diameters are
+    $3^{-n}\to0$, the
+    [nested-cell theorem](kurzweil-henstock-integration.md#thm-1-5-2)
+    gives a unique point $\Phi(\xi)$ such that
+
+    $$
+    \bigcap_{n=0}^\infty I_n(\xi)=\{\Phi(\xi)\}.
+    $$
+
+    This point belongs to every $C_n$, and hence to $C$.
+
+    **Injectivity.** If $\xi_1\neq\xi_2$, let
+    $N:=\min\{n\geq1:\xi_1(n)\neq\xi_2(n)\}$.
+    Induction gives $I_n(\xi_1)=I_n(\xi_2)$ for $n<N$.
+    At stage $N$, the two cells are the distinct outer thirds of the
+    same parent cell, so they are disjoint. Their respective points
+    $\Phi(\xi_1)$ and $\Phi(\xi_2)$ are therefore distinct.
+
+    **Surjectivity.** Let $x\in C$. For every $n\geq0$, disjointness
+    of $\mathcal Z_n$ gives a unique $J_n(x)\in\mathcal Z_n$ containing
+    $x$. For $n\geq1$, the cell $J_n(x)$ is one of the two children
+    of $J_{n-1}(x)$: both it and its parent contain $x$, and the parent
+    in $\mathcal Z_{n-1}$ is unique.
+    Thus there is a unique $\xi(n)\in\{0,1\}$ with
+
+    $$
+    J_n(x)=E_{\xi(n)}(J_{n-1}(x)).
+    $$
+
+    The resulting sequence $\xi\in\Delta$ satisfies
+    $I_n(\xi)=J_n(x)$ for every $n$, so $x=\Phi(\xi)$.
+    This constructs the inverse map and proves bijectivity.
+    Uncountability follows from
+    [Cantor's diagonal argument](countable-sets-and-number-series.md#thm-1-2-2),
+    since shifting indices identifies binary sequences indexed by
+    $\mathbb N_+$ with those indexed by $\mathbb N$.
+
+!!! definition "Definition (Cantor-function approximants)"
+    <a id="def-cantor-approximants"></a>
+    For $n\geq0$ and $x\in[0,1]$, define
+
+    $$
+    F_n(x):=\left(\frac32\right)^n\int_0^x\mathbf1_{C_n}(t)\,dt
+       =\left(\frac32\right)^n\mathcal L^1(C_n\cap[0,x]).
+    $$
+
+    The integral at $x=0$ is zero. Each $F_n$ is continuous and
+    nondecreasing, is linear with slope $(3/2)^n$ on each cell of
+    $\mathcal Z_n$, and is constant on the gaps between these cells.
+    Moreover $F_n(0)=0$ and $F_n(1)=1$, since
+    $\mathcal L^1(C_n)=(2/3)^n$. In particular, $F_0(x)=x$.
+
+    <figure markdown="1">
+    ![The linear function F zero and the first two staircase approximants.](figures/cantor-functions.svg)
+    <figcaption>The first three normalized indicator integrals, $F_0,F_1,F_2$.</figcaption>
+    </figure>
+
+!!! lemma "Lemma (Increments and endpoint agreement)"
+    <a id="lem-cantor-endpoint-agreement"></a>
+    For every cell $I=[a,b]\in\mathcal Z_n$,
+
+    $$
+    F_n(b)-F_n(a)=2^{-n}=F_{n+1}(b)-F_{n+1}(a),
+    $$
+
+    and $F_{n+1}(a)=F_n(a)$, $F_{n+1}(b)=F_n(b)$.
+
+??? proof "Proof"
+    Since $C_n\cap[a,b]=[a,b]$ up to irrelevant endpoint contributions,
+
+    $$
+    \begin{aligned}
+    F_n(b)-F_n(a)
+      &=\left(\frac32\right)^n
+        \bigl(\mathcal L^1(C_n\cap[0,b])
+                    -\mathcal L^1(C_n\cap[0,a])\bigr)\\
+      &=\left(\frac32\right)^n\mathcal L^1(C_n\cap[a,b])
+       =\left(\frac32\right)^n3^{-n}=2^{-n}.
+    \end{aligned}
+    $$
+
+    Let $[a_0,b_0]=E_0(I)$ and $[a_1,b_1]=E_1(I)$.
+    The function $F_{n+1}$ is constant on $[b_0,a_1]$, so
+
+    $$
+    \begin{aligned}
+    F_{n+1}(b)-F_{n+1}(a)
+      &=F_{n+1}(b_1)-F_{n+1}(a_1)
+          +F_{n+1}(b_0)-F_{n+1}(a_0)\\
+      &=2^{-(n+1)}+2^{-(n+1)}=2^{-n}.
+    \end{aligned}
+    $$
+
+    Order $\mathcal Z_n=\{I_1,\ldots,I_{2^n}\}$ with
+    $I_k=[a_k,b_k]$ and $b_k<a_{k+1}$.
+    We prove endpoint agreement by induction on $k$.
+    At $a_1=0$, both functions vanish. Their equal increments on $I_1$
+    then imply
+
+    $$
+    F_{n+1}(b_1)=F_{n+1}(a_1)+2^{-n}
+       =F_n(a_1)+2^{-n}=F_n(b_1).
+    $$
+
+    If agreement holds at $b_{k-1}$, both functions are constant on
+    $[b_{k-1},a_k]$, and hence
+
+    $$
+    F_{n+1}(a_k)=F_{n+1}(b_{k-1})
+       =F_n(b_{k-1})=F_n(a_k).
+    $$
+
+    Adding the common increment $2^{-n}$ proves agreement at $b_k$.
+    The induction covers every endpoint.
+
+!!! lemma "Lemma (Uniform difference estimate)"
+    <a id="lem-cantor-uniform-difference"></a>
+    For every $n\geq0$, $\|F_{n+1}-F_n\|_\infty\leq2^{-n}$.
+
+??? proof "Proof"
+    If $x\in I=[a,b]\in\mathcal Z_n$, endpoint agreement gives
+
+    $$
+    D:=F_{n+1}(x)-F_n(x)
+       =(F_{n+1}(x)-F_{n+1}(a))-(F_n(x)-F_n(a)).
+    $$
+
+    Monotonicity and the common increment imply
+
+    $$
+    -(F_n(b)-F_n(a))\leq D\leq F_{n+1}(b)-F_{n+1}(a),
+    $$
+
+    so $|D|\leq2^{-n}$. If $x\notin C_n$, let $N$ be the number
+    of stage-$n$ cells lying to its left. The two functions are constant
+    on the gap containing $x$, and the previous lemma gives
+    $F_n(x)=N2^{-n}=F_{n+1}(x)$. Thus $D=0$ there.
+
+!!! proposition "Proposition (Uniform convergence to the Cantor function)"
+    <a id="prop-cantor-uniform-limit"></a>
+    The sequence $(F_n)$ converges uniformly on $[0,1]$ to a continuous
+    nondecreasing function $F$ with $F(0)=0$ and $F(1)=1$.
+    This is the **Cantor function**, also called the **devil's staircase**.
+
+??? proof "Proof"
+    For $p<q$, the preceding estimate yields
+
+    $$
+    \|F_q-F_p\|_\infty
+      =\left\|\sum_{n=p}^{q-1}(F_{n+1}-F_n)\right\|_\infty
+      \leq\sum_{n=p}^{q-1}\|F_{n+1}-F_n\|_\infty
+      \leq\sum_{n=p}^{q-1}2^{-n}\leq2^{-(p-1)}.
+    $$
+
+    Thus $(F_n(x))$ is a Cauchy sequence of real numbers for each $x$.
+    Define $F(x)=\lim_nF_n(x)$. Letting $q\to\infty$ in the same estimate
+    gives $\|F-F_p\|_\infty\leq2^{1-p}$, proving uniform convergence.
+    A uniform limit of continuous functions is continuous; monotonicity
+    and the two endpoint values also pass to the limit.
+
+!!! proposition "Proposition (Constancy off the Cantor set)"
+    <a id="prop-cantor-plateaux"></a>
+    On every connected component $U$ of $[0,1]\setminus C$, the Cantor
+    function is constant. Consequently, $F'(x)=0$ for every
+    $x\in[0,1]\setminus C$, and hence almost everywhere.
+
+??? proof "Proof"
+    Each component $U$ is an open middle third removed at a finite
+    stage $m$. For $n\geq m$, $C_n$ is disjoint from $U$, so $F_n$ is
+    constant on $U$. Moreover, the endpoint-agreement lemma shows that
+    successive approximants have the same constant value there.
+    Taking the uniform limit makes $F$ constant on $U$, hence
+    differentiable with derivative zero at every point of $U$.
+    Since $C$ is negligible, the assertion holds almost everywhere.
+
+!!! remark "Remark (Negligible exceptional sets in the fundamental theorem)"
+    <a id="rem-ftc-negligible-exceptions"></a>
+    Define $h(x)=F'(x)=0$ on $[0,1]\setminus C$ and set $h(x)=0$ on $C$.
+    Then $h$ is identically zero, so
+
+    $$
+    \int_0^1h=0\neq1=F(1)-F(0).
+    $$
+
+    Thus a continuous function can be differentiable off a negligible set
+    without satisfying the fundamental theorem for the derivative extended
+    by zero on that set. The countable-exception hypothesis in
+    [Theorem](kurzweil-henstock-integration.md#thm-1-13-5)
+    cannot be replaced by an arbitrary negligible-exception hypothesis.
+    The set $C$ is KH-null, but does not belong to
+    $\mathcal E_{\mathrm{FTC}}([0,1])$.
+    In particular, derivative zero almost everywhere does not force a
+    continuous function to be constant.
+
+## Hölder Continuity
+
+The Cantor function is continuous but not Lipschitz. Its intermediate
+regularity can be quantified by balancing the increasing Lipschitz constants
+of its approximants against their decreasing uniform errors.
+
+!!! definition "Definition (Modulus of continuity)"
+    <a id="def-modulus-continuity"></a>
+    For a bounded function $H:[0,1]\to\mathbb R$ and $s\geq0$, define
+
+    $$
+    \omega_H(s):=\sup\{|H(x)-H(y)|:x,y\in[0,1],\ |x-y|\leq s\}.
+    $$
+
+    The function $H$ is uniformly continuous if and only if
+    $\lim_{s\downarrow0}\omega_H(s)=0$.
+
+??? proof "Proof"
+    Uniform continuity implies that, given $\varepsilon>0$, all differences
+    with $|x-y|<\delta$ are less than $\varepsilon/2$ for a suitable
+    $\delta>0$. Hence $\omega_H(s)\leq\varepsilon/2<\varepsilon$ for
+    $s<\delta$. Conversely, if $\omega_H(s)\to0$, choose $s>0$ with
+    $\omega_H(s)<\varepsilon$. Then $|x-y|<s$ implies
+    $|H(x)-H(y)|\leq\omega_H(s)<\varepsilon$.
+
+!!! definition "Definition (Lipschitz and Hölder continuity)"
+    <a id="def-holder-continuity"></a>
+    A function $H:[0,1]\to\mathbb R$ is **Lipschitz continuous** if
+    there is a constant $K\geq0$ such that
+
+    $$
+    |H(x)-H(y)|\leq K|x-y|\qquad(x,y\in[0,1]).
+    $$
+
+    Equivalently, $\omega_H(s)\leq Ks$ for all $s\geq0$.
+    The least such $K$ is denoted by $\operatorname{Lip}(H)$.
+    For $0<\alpha<1$, the function is **Hölder continuous of exponent
+    $\alpha$** if, for some $K\geq0$,
+
+    $$
+    |H(x)-H(y)|\leq K|x-y|^\alpha\qquad(x,y\in[0,1]),
+    $$
+
+    equivalently $\omega_H(s)\leq Ks^\alpha$. Exponent $1$ is the
+    Lipschitz condition. Every $C^1$ function on $[0,1]$ is Lipschitz,
+    with $\operatorname{Lip}(H)\leq\|H'\|_\infty$, by the mean value theorem.
+
+    <figure markdown="1">
+    ![The graphs of s and s to a power alpha between zero and one, showing the different small-scale bounds.](figures/cantor-holder-bounds.svg)
+    <figcaption>For $0<s<1$ and $0<\alpha<1$, the Hölder bound $s^\alpha$ is larger than the Lipschitz bound $s$.</figcaption>
+    </figure>
+
+!!! example "Example (Exponents greater than one)"
+    <a id="ex-holder-exponent-greater-than-one"></a>
+    If $H:[0,1]\to\mathbb R$ satisfies
+    $|H(x)-H(y)|\leq K|x-y|^\alpha$ for some $\alpha>1$ and finite
+    $K\geq0$, then $H$ is constant. In particular, this answers the same
+    question with $K=1$.
+
+??? proof "Proof"
+    Fix $x<y$ and divide $[x,y]$ into $N$ equal subintervals, with
+    $x_j=x+j(y-x)/N$. The triangle inequality gives
+
+    $$
+    |H(y)-H(x)|
+      \leq\sum_{j=1}^N|H(x_j)-H(x_{j-1})|
+      \leq K(y-x)^\alpha N^{1-\alpha}\longrightarrow0.
+    $$
+
+    Thus $H(y)=H(x)$ for all $x<y$.
+
+!!! definition "Definition (Equicontinuity)"
+    <a id="def-equicontinuity"></a>
+    A family $(H_j)_{j\in J}$ of bounded functions on $[0,1]$ is
+    **equicontinuous** if there is a common function
+    $\omega:(0,+\infty)\to[0,+\infty)$ with
+    $\lim_{s\downarrow0}\omega(s)=0$ and
+
+    $$
+    \omega_{H_j}(s)\leq\omega(s)\qquad(j\in J,\ s>0).
+    $$
+
+!!! proposition "Proposition (Lipschitz constants of the Cantor approximants)"
+    <a id="prop-cantor-lipschitz-approximants"></a>
+    The approximants $F_n$ to the Cantor function satisfy
+
+    $$
+    \operatorname{Lip}(F_n)=\left(\frac32\right)^n,
+    \qquad
+    \omega_{F_n}(s)\leq\min\left\{\left(\frac32\right)^ns,1\right\}.
+    $$
+
+    For $0\leq s\leq3^{-n}$, one has
+    $\omega_{F_n}(s)=(3/2)^ns$.
+
+??? proof "Proof"
+    For $x<y$, the defining integral gives
+
+    $$
+    0\leq F_n(y)-F_n(x)
+       =\left(\frac32\right)^n\mathcal L^1(C_n\cap[x,y])
+       \leq\left(\frac32\right)^n(y-x).
+    $$
+
+    On every stage-$n$ cell, $F_n$ is linear with slope $(3/2)^n$.
+    Such a cell has length $3^{-n}$, so choosing two points within it
+    at distance $s\leq3^{-n}$ proves equality for the modulus at these
+    scales and proves the asserted Lipschitz constant. The bound by $1$
+    follows from $0\leq F_n\leq1$.
+
+!!! lemma "Lemma (Balancing two geometric scales)"
+    <a id="lem-geometric-scale-balance"></a>
+    Let $0<r<1<\lambda$, and put
+
+    $$
+    \alpha:=\frac{\log(1/r)}{\log(\lambda/r)}\in(0,1).
+    $$
+
+    For every $0<t\leq1$,
+
+    $$
+    \inf_{k\in\mathbb N}\{t\lambda^k+r^k\}
+       \leq\left(1+\frac1r\right)t^\alpha.
+    $$
+
+??? proof "Proof"
+    Set $q=r/\lambda\in(0,1)$. Then $q^\alpha=r$.
+    Choose $k\in\mathbb N$ such that $q^{k+1}<t\leq q^k$.
+    Since $q^{\alpha-1}=\lambda$, this gives
+
+    $$
+    t\lambda^k=t(q^k)^{\alpha-1}\leq t^\alpha,
+    \qquad
+    r^k=\frac{(q^{k+1})^\alpha}{r}<\frac{t^\alpha}{r}.
+    $$
+
+    Adding proves the bound for this $k$, and hence for the infimum.
+
+!!! theorem "Theorem (Hölder regularity of the Cantor function)"
+    <a id="thm-cantor-holder"></a>
+    The Cantor function $F$ is Hölder continuous with exponent
+
+    $$
+    \alpha=\frac{\log2}{\log3}.
+    $$
+
+    The family $(F_n)_{n\geq0}$ is equicontinuous. One possible common
+    bound for the approximants and their limit is
+    $\omega_{F_n}(s),\omega_F(s)\leq16s^\alpha$ for $0<s\leq1$.
+
+??? proof "Proof"
+    Define $\varphi_j:=F_{j+1}-F_j$ for $j\geq0$. The estimates already
+    proved give
+
+    $$
+    \|\varphi_j\|_\infty\leq2^{-j},
+    \qquad
+    \operatorname{Lip}(\varphi_j)
+       \leq\left(\frac32\right)^{j+1}
+           +\left(\frac32\right)^j
+       =\frac52\left(\frac32\right)^j.
+    $$
+
+    Telescoping yields
+
+    $$
+    F_n=F_0+\sum_{j=0}^{n-1}\varphi_j,
+    \qquad
+    G:=\sum_{j=0}^\infty\varphi_j=F-F_0,
+    $$
+
+    where the series converges uniformly, because
+    $\sum_j\|\varphi_j\|_\infty\leq\sum_j2^{-j}<\infty$.
+    In particular, $F=F_0+G$ and $F_0(x)=x$.
+
+    Fix $x,y\in[0,1]$ with $t=|x-y|>0$, and let
+    $r=1/2$, $\lambda=3/2$. For every $k\in\mathbb N$, split the series
+    into its first $k$ terms and its tail. The Lipschitz estimate controls
+    the first part, while the sup-norm estimate controls the tail:
+
+    $$
+    \begin{aligned}
+    |G(x)-G(y)|
+    &\leq\sum_{j=0}^{k-1}|\varphi_j(x)-\varphi_j(y)|
+          +\sum_{j=k}^\infty|\varphi_j(x)-\varphi_j(y)|\\
+    &\leq\frac52t\sum_{j=0}^{k-1}\lambda^j
+          +2\sum_{j=k}^\infty r^j\\
+    &\leq5t\lambda^k+4r^k
+     \leq5(t\lambda^k+r^k).
+    \end{aligned}
+    $$
+
+    The factor $2$ in the tail estimate comes from bounding both
+    $|\varphi_j(x)|$ and $|\varphi_j(y)|$.
+    The [balancing lemma](#lem-geometric-scale-balance) therefore gives
+    $|G(x)-G(y)|\leq15t^\alpha$, where
+    $\alpha=\log2/\log3$. Since $t\leq t^\alpha$ for $0<t\leq1$,
+
+    $$
+    |F(x)-F(y)|\leq|F_0(x)-F_0(y)|+|G(x)-G(y)|
+       \leq16t^\alpha.
+    $$
+
+    The same estimates apply to each finite partial sum: retain only
+    indices $j<n$ in both sums. Thus every $F_n$ satisfies the same
+    Hölder bound, proving equicontinuity. The case $x=y$ is immediate.
+
+!!! remark "Remark (The exponent is sharp)"
+    The leftmost stage-$n$ cell is $[0,3^{-n}]$, and endpoint agreement
+    gives $F(3^{-n})-F(0)=2^{-n}$. If $F$ were Hölder continuous of
+    exponent $\beta>\log2/\log3$, a finite constant would have to bound
+
+    $$
+    \frac{|F(3^{-n})-F(0)|}{(3^{-n})^\beta}
+       =\left(\frac{3^\beta}{2}\right)^n\longrightarrow+\infty.
+    $$
+
+    This is impossible. In particular, $F$ is not Lipschitz continuous.
+
+## Interval Coverings
+
+The next covering results reduce arbitrary interval families to countable
+ones, and finite families to two disjoint subfamilies. Together they give a
+criterion for negligibility using only finite disjoint selections.
+All cells below are nondegenerate, as in
+[Definition](kurzweil-henstock-integration.md#def-1-5-1).
+
+!!! definition "Definition (Entangled cells)"
+    <a id="def-entangled-cells"></a>
+    Three distinct compact cells are **entangled** if one is contained in
+    the union of the other two.
+
+    <figure markdown="1">
+    ![Three compact intervals, with the middle interval contained in the union of the other two.](figures/entangled-cells.svg)
+    <figcaption>An entangled triple: the middle cell can be removed without changing the union.</figcaption>
+    </figure>
+
+!!! theorem "Theorem (Two disjoint subfamilies)"
+    <a id="thm-two-disjoint-subfamilies"></a>
+    For every finite family $\mathscr J$ of compact cells in $\mathbb R$,
+    there are subfamilies $\mathscr J_1,\mathscr J_2\subseteq\mathscr J$,
+    each consisting of pairwise disjoint cells, such that
+
+    $$
+    \bigcup\mathscr J
+      =\left(\bigcup\mathscr J_1\right)
+         \cup\left(\bigcup\mathscr J_2\right).
+    $$
+
+??? proof "Proof"
+    Call a family **too large** if it contains distinct cells $J_1,J_2$
+    with $J_1\subseteq J_2$, or contains three distinct entangled cells.
+    Set $\mathscr J_0=\mathscr J$. If $\mathscr J_n$ is not too large,
+    put $\mathscr J_{n+1}=\mathscr J_n$. Otherwise remove a cell contained
+    in another cell or in the union of two others. Then
+
+    $$
+    \mathscr J_{n+1}\subseteq\mathscr J_n,
+    \qquad
+    \bigcup\mathscr J_{n+1}=\bigcup\mathscr J_n,
+    $$
+
+    and $\mathscr J_n$ is too large if and only if
+    $|\mathscr J_{n+1}|<|\mathscr J_n|$.
+    The nonincreasing sequence of finite cardinalities eventually
+    stabilises. At some $n_0$, therefore, $\mathscr J_{n_0}$ is not too
+    large and has the same union as $\mathscr J$.
+
+    Write $\mathscr J_{n_0}=\{J_1,\ldots,J_M\}$ with
+    $J_m=[a_m,b_m]$ and $a_1\leq\cdots\leq a_M$.
+    We claim that $J_m\cap J_{m+2}=\varnothing$ for $1\leq m\leq M-2$.
+    Otherwise
+    $a_m\leq a_{m+1}\leq a_{m+2}\leq b_m$.
+    If $b_{m+1}\leq b_{m+2}$, then
+    $J_{m+1}\subseteq J_m\cup J_{m+2}$, an entangled triple.
+    If $b_{m+2}<b_{m+1}$, then $J_{m+2}\subseteq J_{m+1}$.
+    Either conclusion contradicts the choice of $n_0$.
+
+    Thus $b_m<a_{m+2}$, which also separates $J_m$ from every later
+    cell with the same parity. Take
+
+    $$
+    \mathscr J_1=\{J_m:m\text{ is odd}\},
+    \qquad
+    \mathscr J_2=\{J_m:m\text{ is even}\}.
+    $$
+
+    Each subfamily is pairwise disjoint and their union is
+    $\mathscr J_{n_0}$. The cases $M\leq2$ follow by placing at most one
+    cell in each subfamily.
+
+    <figure markdown="1">
+    ![A chain of intervals split into odd and even subfamilies, each pairwise disjoint.](figures/two-disjoint-subfamilies.svg)
+    <figcaption>After redundant cells are removed, alternating cells form the two disjoint subfamilies.</figcaption>
+    </figure>
+
+!!! theorem "Theorem (Countable reduction of open interval families)"
+    <a id="thm-lindelof-intervals"></a>
+    Let $\mathscr U$ be a family of nonempty bounded open cells in
+    $\mathbb R$. There is a countable subfamily
+    $\mathscr U^*\subseteq\mathscr U$ with
+    $\bigcup\mathscr U^*=\bigcup\mathscr U$.
+
+??? proof "Proof"
+    Define the rational interval family
+
+    $$
+    \mathscr Q:=\{(a,b):a,b\in\mathbb Q,\ a<b\}.
+    $$
+
+    The map $J\mapsto(\inf J,\sup J)$ injects $\mathscr Q$ into
+    $\mathbb Q\times\mathbb Q$, so $\mathscr Q$ is countable.
+    For every nonempty bounded open cell $J$, put
+
+    $$
+    \mathscr Q_J:=\{K\in\mathscr Q:K\subseteq J\}.
+    $$
+
+    Density of $\mathbb Q$ gives $J=\bigcup\mathscr Q_J$.
+    The family $\mathscr Q_{\mathscr U}:=
+    \bigcup_{J\in\mathscr U}\mathscr Q_J$ is a subset of $\mathscr Q$,
+    hence countable. For each $K\in\mathscr Q_{\mathscr U}$, select
+    $\Gamma(K)\in\mathscr U$ such that $K\subseteq\Gamma(K)$.
+    Then $\mathscr U^*:=\{\Gamma(K):K\in\mathscr Q_{\mathscr U}\}$
+    is countable and
+
+    $$
+    \bigcup\mathscr U
+      =\bigcup\mathscr Q_{\mathscr U}
+      \subseteq\bigcup\mathscr U^*
+      \subseteq\bigcup\mathscr U.
+    $$
+
+!!! lemma "Lemma (Non-overlapping cells form a countable family)"
+    <a id="lem-countable-nonoverlapping-cells"></a>
+    Every family of pairwise non-overlapping compact cells in $\mathbb R$
+    is countable.
+
+??? proof "Proof"
+    The interiors are nonempty and pairwise disjoint. Choose a rational
+    number in the interior of each cell. Distinct cells receive distinct
+    rational numbers, giving an injection into $\mathbb Q$.
+
+!!! theorem "Theorem (Countable reduction of compact interval families)"
+    <a id="thm-countable-compact-cover"></a>
+    Every family $\mathscr J$ of compact cells in $\mathbb R$ has a
+    countable subfamily $\mathscr J^*\subseteq\mathscr J$ such that
+    $\bigcup\mathscr J^*=\bigcup\mathscr J$.
+
+??? proof "Proof"
+    Let
+
+    $$
+    \mathscr U:=\{\operatorname{int}J:J\in\mathscr J\},
+    \qquad
+    S:=\left(\bigcup\mathscr J\right)\setminus\bigcup\mathscr U.
+    $$
+
+    By [Theorem](#thm-lindelof-intervals), choose countably many members
+    of $\mathscr U$ with the same union, and for each choose a cell of
+    $\mathscr J$ having that interior. Denote the resulting countable
+    subfamily of compact cells by $\mathscr J^0$.
+
+    Every point of $S$ belonging to a cell is an endpoint of that cell.
+    For $x\in S$, define
+
+    $$
+    \begin{aligned}
+    \mathscr J_x^-&:=\{J\in\mathscr J:x=\min J\},&
+    \mathscr J_x^+&:=\{J\in\mathscr J:x=\max J\},\\
+    S^-&:=\{x\in S:\mathscr J_x^-\neq\varnothing\},&
+    S^+&:=S\setminus S^-.
+    \end{aligned}
+    $$
+
+    For every $x\in S^+$, the family $\mathscr J_x^+$ is nonempty.
+    Choose $\Gamma^-(x)\in\mathscr J_x^-$ for $x\in S^-$ and put
+    $\mathscr J^-:=\{\Gamma^-(x):x\in S^-\}$.
+    If $x_1<x_2$ and $\Gamma^-(x_i)=[x_i,b_i]$, then $b_1\leq x_2$:
+    otherwise $x_2\in\operatorname{int}\Gamma^-(x_1)$, contradicting
+    $x_2\in S$. Thus $\mathscr J^-$ is non-overlapping and countable by
+    [Lemma](#lem-countable-nonoverlapping-cells), and covers $S^-$.
+
+    Likewise choose $\Gamma^+(x)\in\mathscr J_x^+$ for $x\in S^+$.
+    If $x_1<x_2$ and $\Gamma^+(x_i)=[a_i,x_i]$, then $x_1\leq a_2$;
+    otherwise $x_1$ lies in the interior of $\Gamma^+(x_2)$.
+    Hence $\mathscr J^+:=\{\Gamma^+(x):x\in S^+\}$ is countable and
+    covers $S^+$. Consequently
+
+    $$
+    \bigcup\mathscr J
+      =\left(\bigcup\mathscr J^0\right)
+       \cup\left(\bigcup\mathscr J^-\right)
+       \cup\left(\bigcup\mathscr J^+\right).
+    $$
+
+    Take $\mathscr J^*=\mathscr J^0\cup\mathscr J^-\cup\mathscr J^+$.
+
+!!! remark "Remark (Nondegeneracy matters)"
+    The compact cells in the preceding theorem cannot be replaced by
+    arbitrary compact sets or by possibly degenerate closed intervals.
+    The uncountable family $\{\{x\}:x\in\mathbb R\}$ has no countable
+    subfamily with the same union.
+
+!!! theorem "Theorem (Criterion for negligibility)"
+    <a id="thm-negligibility-criterion"></a>
+    Let $A\subseteq\mathbb R$. Suppose that for every $\varepsilon>0$
+    there is a family $\mathscr J$ of compact cells such that
+    $A\subseteq\bigcup\mathscr J$ and
+
+    $$
+    \sum_{J\in\mathscr H}\lambda(J)<\varepsilon
+    $$
+
+    for every finite pairwise disjoint subfamily
+    $\mathscr H\subseteq\mathscr J$. Then $A$ is negligible.
+
+??? proof "Proof"
+    For $n\geq1$, choose $\mathscr J_n$ corresponding to
+    $\varepsilon=1/n$. By [Theorem](#thm-countable-compact-cover), it
+    has a countable subfamily $\mathscr J_n^*$ with the same union.
+    Set $A_n:=\bigcup\mathscr J_n^*$; this is measurable and contains $A$.
+
+    For every finite $\mathscr H\subseteq\mathscr J_n^*$,
+    [Theorem](#thm-two-disjoint-subfamilies) gives pairwise disjoint
+    subfamilies $\mathscr H_1,\mathscr H_2\subseteq\mathscr H$ covering
+    the same union. Therefore
+
+    $$
+    \mathcal L^1\!\left(\bigcup\mathscr H\right)
+    \leq\sum_{J\in\mathscr H_1}\lambda(J)
+       +\sum_{J\in\mathscr H_2}\lambda(J)<\frac2n.
+    $$
+
+    If $\mathscr J_n^*$ is infinite, enumerate it as
+    $\{I_{n,1},I_{n,2},\ldots\}$ and set
+    $A_{n,m}:=I_{n,1}\cup\cdots\cup I_{n,m}$.
+    These measurable sets increase to $A_n$, so continuity from below gives
+
+    $$
+    \mathcal L^1(A_n)
+      =\lim_{m\to\infty}\mathcal L^1(A_{n,m})\leq\frac2n.
+    $$
+
+    The same estimate follows directly if $\mathscr J_n^*$ is finite.
+    To finish without presupposing measurability of $A$, define
+    $B:=\bigcap_{n\geq1}A_n$. Then $B$ is measurable, $A\subseteq B$,
+    and $0\leq\mathcal L^1(B)\leq2/n$ for every $n$.
+    Hence $\mathcal L^1(B)=0$. By
+    [Corollary](#cor-negligible-measure-zero), $B$ and every subset of $B$
+    are negligible, in particular $A$.
+
+## Differentiation of the Indefinite Integral
+
+The interval criterion turns the local error estimate of the
+Saks–Henstock lemma into a statement about the size of an exceptional set.
+
+!!! theorem "Theorem (Differentiability of the indefinite KH integral)"
+    <a id="thm-ae-differentiability-kh"></a>
+    Let $I=[a,b]$ be a compact cell, let $f\in\operatorname{KH}(I)$,
+    and define $F:I\to\mathbb R$ by
+
+    $$
+    F(x):=\int_{[a,x]}f,
+    \qquad F(a):=0.
+    $$
+
+    Then $F$ is differentiable almost everywhere and $F'(x)=f(x)$
+    almost everywhere. At endpoints, derivatives are relative to $I$.
+
+??? proof "Proof"
+    For a compact cell $J\subseteq I$, write
+    $F(J):=F(\max J)-F(\min J)=\int_J f$. Define
+
+    $$
+    G:=\{x\in I:F\text{ is differentiable at }x\text{ and }F'(x)=f(x)\},
+    \qquad E:=I\setminus G.
+    $$
+
+    By the
+    [two-sided interval estimate](kurzweil-henstock-integration.md#lem-two-sided-interval-estimate-for-differentiability),
+    $x\in G$ if and only if, for every $\varepsilon>0$, there is
+    $\rho>0$ such that every compact cell $J\subseteq I$ containing $x$
+    with $\lambda(J)<\rho$ satisfies
+    $|F(J)-f(x)\lambda(J)|<\varepsilon\lambda(J)$.
+    Indeed, the converse follows by taking $J=[x,x+h]$ for $h>0$
+    and $J=[x+h,x]$ for $h<0$. For the forward implication use that
+    the distances of the endpoints from $x$ are at most $\lambda(J)$.
+    Conversely, the radius condition in the earlier lemma implies
+    $\lambda(J)<2\rho$, so the two formulations agree after rescaling.
+
+    Negating the quantified condition gives
+
+    $$
+    \begin{aligned}
+    x\in E\quad\Longleftrightarrow\quad
+    &(\exists\varepsilon>0)(\forall\rho>0)
+      (\exists J\subseteq I\text{ a compact cell})\\
+    &x\in J,\quad\lambda(J)<\rho,\quad
+      |F(J)-f(x)\lambda(J)|\geq\varepsilon\lambda(J).
+    \end{aligned}
+    $$
+
+    For $n\geq1$, define
+
+    $$
+    \begin{aligned}
+    E_n:=\{x\in I:
+      &(\forall\rho>0)(\exists J\subseteq I\text{ a compact cell})\\
+      &x\in J,\quad\lambda(J)<\rho,\quad
+      |F(J)-f(x)\lambda(J)|\geq\lambda(J)/n\}.
+    \end{aligned}
+    $$
+
+    Then $E=\bigcup_{n\geq1}E_n$. It suffices to show that every $E_n$
+    is negligible. Fix $n$ and $\varepsilon>0$. Choose a gauge $\delta$
+    that is $\varepsilon/(3n)$-adapted to $f$ on $I$.
+    For each $x\in E_n$, choose a compact cell $J_x\subseteq I$ with
+
+    $$
+    x\in J_x,\qquad
+    J_x\subseteq[x-\delta(x),x+\delta(x)],\qquad
+    |F(J_x)-f(x)\lambda(J_x)|\geq\lambda(J_x)/n.
+    $$
+
+    Such a choice is possible by using $\rho<\delta(x)$ in the
+    definition of $E_n$. Put $\mathscr J:=\{J_x:x\in E_n\}$, which
+    covers $E_n$.
+    For a finite pairwise disjoint $\mathscr H\subseteq\mathscr J$,
+    choose for each $J\in\mathscr H$ a tag $x(J)\in E_n$ with
+    $J_{x(J)}=J$. The collection
+
+    $$
+    \Pi:=\{(J,x(J)):J\in\mathscr H\}
+    $$
+
+    is a partial $\delta$-fine tagged division of $I$. By the
+    [Saks–Henstock lemma](kurzweil-henstock-integration.md#thm-saks-henstock),
+
+    $$
+    \frac1n\sum_{J\in\mathscr H}\lambda(J)
+    \leq\sum_{(J,x)\in\Pi}|F(J)-f(x)\lambda(J)|
+    \leq\frac{2\varepsilon}{3n}.
+    $$
+
+    Thus $\sum_{J\in\mathscr H}\lambda(J)\leq2\varepsilon/3<\varepsilon$.
+    The [criterion for negligibility](#thm-negligibility-criterion) shows
+    that $E_n$ is negligible. Countable unions preserve negligibility,
+    so $E$ is negligible, as required.
+
+!!! corollary "Corollary (Images of negligible sets)"
+    <a id="cor-kh-images-negligible"></a>
+    Under the hypotheses of [Theorem](#thm-ae-differentiability-kh),
+    if $N\subseteq I$ is negligible, then $F(N)$ is negligible.
+
+??? proof "Proof"
+    Fix $\varepsilon>0$ and choose a gauge $\delta_0$ that is
+    $\varepsilon/8$-adapted to $f$. Partition $N$ into the sets
+    $N_k:=\{x\in N:k\leq|f(x)|<k+1\}$, $k\geq0$.
+    Choose open $U_k\supseteq N_k$ with
+    $\mathcal L^1(U_k)<\varepsilon/(2^{k+3}(k+1))$.
+    Shrink $\delta_0$ to a gauge $\delta$ so that
+    $[x-\delta(x),x+\delta(x)]\subseteq U_k$ whenever $x\in N_k$.
+
+    For each $x\in N$, choose a compact cell $J_x\subseteq I$
+    containing a relative neighbourhood of $x$ and contained in
+    $[x-\delta(x),x+\delta(x)]$.
+    Select $u_x,v_x\in J_x$ where the continuous function $F$ attains
+    its minimum and maximum. Decompose each increment from $x$ to $u_x$ or $v_x$ into the
+    nondegenerate intervals with endpoints $x,u_x$ and $x,v_x$.
+    For any finite non-overlapping selection of the $J_x$, these increments
+    split into two partial $\delta$-fine divisions, one for the minima and
+    one for the maxima. Saks–Henstock bounds their total absolute errors
+    by $4(\varepsilon/8)=\varepsilon/2$.
+    The corresponding length terms are at most
+    $2\sum_k(k+1)\mathcal L^1(U_k)<\varepsilon/2$.
+    Hence
+
+    $$
+    \sum_x\operatorname{osc}(F,J_x)<\varepsilon
+    $$
+
+    for every such finite selection, where
+    $\operatorname{osc}(F,J)=\max_J F-\min_J F$.
+    (Zero-length increments contribute zero.)
+
+    By [Theorem](#thm-countable-compact-cover), countably many $J_x$
+    have the same union as the entire family. They cover $N$.
+    Every finite collection of these cells has, by
+    [Theorem](#thm-two-disjoint-subfamilies), two disjoint subfamilies
+    with the same union. Thus the images of any finite collection are
+    covered by intervals of total length less than $2\varepsilon$.
+    Enumerating the cells, their finite image unions increase to a
+    measurable set containing $F(N)$ and of measure at most
+    $2\varepsilon$. Since $\varepsilon$ is arbitrary, intersection of
+    these measurable supersets over $\varepsilon=1/n$ gives a measurable
+    null superset of $F(N)$. Therefore $F(N)$ is negligible.

@@ -8,10 +8,10 @@ hide:
 
 # 组合数学
 
-Combinatorics · Yining Hu 主讲
+Combinatorics · Yining Hu 主讲 · 已结课
 { .course-byline }
 
-从有限结构的计数出发，经过图与 Ramsey 理论，进入集合论与无穷组合。
+课程从生成函数与双射计数出发，研究图结构和 Ramsey 理论，再以序数、基数与共尾性为基础，讨论无穷分划、树的分支和紧致性。笔记按数学主题整理为七章。
 { .course-intro }
 
 <div class="course-part" markdown="1">
@@ -20,11 +20,11 @@ Combinatorics · Yining Hu 主讲
 
 1. [Counting Basics](counting-basics.md)
 
-    生成函数、置换循环与 Stirling 数。
+    形式幂级数、基本计数、置换循环与两类 Stirling 数。
 
 2. [q-Analogues and Partitions](q-analogues-and-partitions.md)
 
-    置换统计量、Catalan 数与整数分拆。
+    置换统计量、Catalan 双射、Gaussian 系数与整数分拆。
 
 3. [Inclusion–Exclusion and Restricted Counting](inclusion-exclusion.md)
 
@@ -38,11 +38,11 @@ Combinatorics · Yining Hu 主讲
 
 1. [Graph Theory](graphy-theorem.md)
 
-    连通性、平面图、图上的路径与匹配。
+    树与连通性、平面图与对偶、不动点定理、图矩阵及匹配。
 
 2. [Ramsey Theory](ramsey-theory.md)
 
-    有限与无限齐性、紧致性及停机问题。
+    有限 Ramsey 界、可数齐性集、紧致性、应用及停机问题。
 
 </div>
 
@@ -52,7 +52,7 @@ Combinatorics · Yining Hu 主讲
 
 1. [Set Theory](axiomatic-set-theory.md)
 
-    集合公理、序数、基数与共尾性。
+    集合构造、序数与超限递归、选择公理、基数及共尾性。
 
 2. [Infinite Combinatorics](infinite-combinatorics.md)
 

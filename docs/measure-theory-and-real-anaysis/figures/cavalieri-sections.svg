@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 215" role="img" aria-labelledby="title">
+  <title id="title">Two horizontal sections of a subgraph</title>
+  <path d="M55 175V35L175 155 260 70 345 155 455 175Z" fill="#74abb0" opacity=".14"/>
+  <path d="M55 20V175H480" fill="none" stroke="#829496" stroke-width="2"/>
+  <path d="M55 35L175 155 260 70 345 155 455 175" fill="none" stroke="#508593" stroke-width="3"/>
+  <path d="M55 90H110M240 90H280" stroke="#cc8b37" stroke-width="5"/>
+  <path d="M55 130H150M200 130H320" stroke="#cc8b37" stroke-width="5"/>
+  <g fill="#70878b" font-family="serif" font-size="16">
+    <text x="24" y="94">t₂</text><text x="24" y="135">t₁</text>
+    <text x="249" y="201">I</text><text x="267" y="65">f</text>
+  </g>
+</svg>

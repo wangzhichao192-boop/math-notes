@@ -4,7 +4,7 @@ Enumerative combinatorics asks for the cardinalities of finite families and for 
 
 ## Generating Functions
 
-Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumeration may take the form of a closed formula, a recurrence, a finite or infinite sum or product, or a generating function.
+Write $\mathbb N=\{0,1,2,\ldots\}$ and $[n]=\{1,\ldots,n\}$, with $[0]=\varnothing$. Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumeration may take the form of a closed formula, a recurrence, a finite or infinite sum or product, or a generating function.
 
 !!! example "Example (Subsets)"
     <a id="ex-1-1-1"></a>
@@ -92,6 +92,8 @@ Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumer
 
 ## Formal Convergence
 
+Formal convergence means eventual agreement in each degree. Valuation makes this precise and determines which infinite sums and products are defined.
+
 !!! definition "Definition (Valuation and norm)"
     <a id="def-1-3-1"></a>
     For nonzero $f(X)=\sum_{n\ge0}a_nX^n$, define
@@ -176,6 +178,8 @@ Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumer
 
 ## Formal Calculus
 
+Valuation also makes substitution possible. Together with multiplicative inverses and differentiation, it gives formal versions of exponential, logarithmic, and binomial identities.
+
 !!! definition "Definition (Composition)"
     <a id="def-1-4-1"></a>
     If $f(X)=\sum_{n\ge0}a_nX^n$ and $g(X)\in X\mathbb C[[X]]$, define
@@ -209,6 +213,29 @@ Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumer
 
     This is a coefficientwise identity and does not require an analytic hypothesis such as $|X|<1$.
 
+!!! definition "Definition (Formal derivative)"
+    <a id="def-1-4-7"></a>
+    For $f(X)=\sum_{n\ge0}a_nX^n$, define
+
+    $$
+    f'(X)=\sum_{n\ge0}(n+1)a_{n+1}X^n.
+    $$
+
+    Formal differentiation satisfies linearity, the product rule, and the chain rule $(f\circ g)'=g'(f'\circ g)$ whenever the composition is defined.
+
+??? proof "Verification of the formal rules"
+    Linearity is coefficientwise. For the product rule, the coefficient of $X^{n-1}$ in $(fg)'$ is
+
+    $$
+    n\sum_{i=0}^{n}a_ib_{n-i}
+    =
+    \sum_{i=0}^{n}ia_ib_{n-i}
+    +
+    \sum_{i=0}^{n}(n-i)a_ib_{n-i},
+    $$
+
+    which is the same coefficient in $f'g+fg'$. The chain rule first follows for monomials $f=X^m$ from the product rule, then for polynomials by linearity, and finally for formal series coefficientwise because $g(0)=0$ makes every fixed coefficient depend on only finitely many terms of $f$.
+
 !!! definition "Definition (Formal exponential and logarithm)"
     <a id="def-1-4-4"></a>
     For $f\in X\mathbb C[[X]]$, define
@@ -238,7 +265,14 @@ Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumer
     $$
 
 ??? proof "Proof"
-    Each identity is valid for polynomials after truncation modulo $X^{N+1}$, because only finitely many terms contribute in the quotient $\mathbb C[[X]]/(X^{N+1})$. The ordinary polynomial identities therefore hold modulo $X^{N+1}$ for every $N$, and hence hold coefficientwise in $\mathbb C[[X]]$.
+    The binomial theorem and coefficientwise rearrangement give
+
+    $$
+    \exp(f+g)=\sum_{r,s\ge0}\frac{f^rg^s}{r!s!}
+    =\exp(f)\exp(g).
+    $$
+
+    Only finitely many terms contribute in each degree, since $f,g$ have zero constant terms. Termwise differentiation also gives $(\exp f)'=f'\exp f$ and $(\log F)'=F'/F$. Therefore $\log(FG)-\log F-\log G$ and $\log(\exp f)-f$ have zero derivative and zero constant term, so both vanish. Finally, put $G=\exp(\log F)$. Then $G'/G=F'/F$, so $(G/F)'=0$ and $G(0)/F(0)=1$. Hence $G=F$, proving the remaining inverse identity.
 
     In particular, the familiar calculation
 
@@ -285,29 +319,6 @@ Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumer
     \end{aligned}
     $$
 
-!!! definition "Definition (Formal derivative)"
-    <a id="def-1-4-7"></a>
-    For $f(X)=\sum_{n\ge0}a_nX^n$, define
-
-    $$
-    f'(X)=\sum_{n\ge0}(n+1)a_{n+1}X^n.
-    $$
-
-    Formal differentiation satisfies linearity, the product rule, and the chain rule $(f\circ g)'=g'(f'\circ g)$ whenever the composition is defined.
-
-??? proof "Verification of the formal rules"
-    Linearity is coefficientwise. For the product rule, the coefficient of $X^{n-1}$ in $(fg)'$ is
-
-    $$
-    n\sum_{i=0}^{n}a_ib_{n-i}
-    =
-    \sum_{i=0}^{n}ia_ib_{n-i}
-    +
-    \sum_{i=0}^{n}(n-i)a_ib_{n-i},
-    $$
-
-    which is the same coefficient in $f'g+fg'$. The chain rule first follows for monomials $f=X^m$ from the product rule, then for polynomials by linearity, and finally for formal series coefficientwise because $g(0)=0$ makes every fixed coefficient depend on only finitely many terms of $f$.
-
 **Logarithmic Differentiation.**
 
 !!! proposition "Proposition (Formal logarithmic antiderivative)"
@@ -334,7 +345,9 @@ Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumer
 
     A formal series with zero derivative is constant, and $f(0)e^{-g(0)}=1$. Hence $fe^{-g}=1$, so $f=e^g$ and $g=\log f$.
 
-**Generating Function Identities.**
+## Generating Function Applications
+
+Recurrences become algebraic equations for generating functions. Formal logarithms turn infinite products into divisor sums, while generalized powers solve convolution identities.
 
 !!! example "Example (Fibonacci generating function)"
     <a id="ex-1-5-1"></a>
@@ -401,18 +414,18 @@ Let $(S_n)_{n\ge 0}$ be a family of finite sets and write $a_n=|S_n|$. An enumer
     \frac1{4^n}\binom{2n}{n}.
     $$
 
-We now develop several basic counting constructions and then apply generating functions to the cycle structure of permutations. The central objects are compositions, multisets, cycle indices, and the Stirling numbers of the first kind.
-
 ## Elementary Counting
+
+Subsets, multisets, and compositions give basic counting models. Binomial and multinomial coefficients record the choices, and generating functions encode repetitions.
 
 !!! proposition "Proposition (Subset expansion)"
     <a id="prop-2-1-1"></a>
-    For $S=\{x_1,\ldots,x_n\}$,
+    For indeterminates $x_1,\ldots,x_n$ indexed by $S=[n]$,
 
     $$
     \prod_{i=1}^{n}(1+x_i)
     =
-    \sum_{T\subseteq S}\prod_{x_i\in T}x_i.
+    \sum_{T\subseteq S}\prod_{i\in T}x_i.
     $$
 
     Setting every $x_i=x$ gives the binomial theorem
@@ -422,7 +435,7 @@ We now develop several basic counting constructions and then apply generating fu
     $$
 
 ??? proof "Proof"
-    In expanding the product, choose either $1$ or $x_i$ from each factor. The set $T$ of indices from which $x_i$ is chosen contributes the monomial $\prod_{x_i\in T}x_i$, and every subset occurs exactly once.
+    In expanding the product, choose either $1$ or $x_i$ from each factor. The set $T$ of indices from which $x_i$ is chosen contributes the monomial $\prod_{i\in T}x_i$, and every subset occurs exactly once.
 
     Three useful specializations from the board are
 
@@ -465,7 +478,7 @@ We now develop several basic counting constructions and then apply generating fu
 
 !!! proposition "Proposition (Combinations with repetition)"
     <a id="prop-2-1-4"></a>
-    The number of $k$-element multisets on an $n$-element set is
+    For $n\ge1$ and $k\ge0$, the number of $k$-element multisets on an $n$-element set is
 
     $$
     \left(\!\!\binom{n}{k}\!\!\right)
@@ -510,7 +523,7 @@ We now develop several basic counting constructions and then apply generating fu
 
 !!! proposition "Proposition (Stars and bars)"
     <a id="prop-2-2-2"></a>
-    The number of weak compositions of $n$ into $k$ parts is
+    For $n\ge0$ and $k\ge1$, the number of weak compositions of $n$ into $k$ parts is
 
     $$
     \binom{n+k-1}{k-1}.
@@ -527,7 +540,7 @@ We now develop several basic counting constructions and then apply generating fu
 
 !!! proposition "Proposition (Number of compositions)"
     <a id="prop-2-2-4"></a>
-    The number of $k$-compositions of $n$ is $\binom{n-1}{k-1}$.
+    For $n\ge k\ge1$, the number of $k$-compositions of $n$ is $\binom{n-1}{k-1}$. The empty tuple is the unique composition of $0$ into $0$ parts.
 
 ??? proof "Proof"
     Map $\alpha=(a_1,\ldots,a_k)$ to its proper partial sums
@@ -569,11 +582,15 @@ We now develop several basic counting constructions and then apply generating fu
 
 ## Permutation Cycles
 
-Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in cycle notation or in one-line notation.
+Write $\mathfrak S_n$ for the symmetric group. The fundamental bijection relates cycle notation to one-line notation; cycle indices then record the lengths of all cycles at once and give generating functions for permutations with prescribed cycle restrictions.
 
 !!! definition "Definition (Standard cycle form)"
     <a id="def-2-3-1"></a>
     Write the largest element first in each cycle and order the cycles by increasing largest element. This is the **standard cycle form**.
+
+!!! example "Example (Writing standard cycle form)"
+    <a id="ex-standard-cycle-form"></a>
+    The permutation $w=361254$ in one-line notation has standard cycle form $(31)(5)(642)$.
 
 !!! definition "Definition (Fundamental bijection)"
     <a id="def-2-3-2"></a>
@@ -661,7 +678,7 @@ Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in c
 
 !!! definition "Definition (Cycle index)"
     <a id="def-2-4-3"></a>
-    The cycle index of $\mathfrak S_n$ is
+    Let $t_1,\ldots,t_n$ be commuting indeterminates, with each cycle of length $i$ contributing a factor $t_i$. The cycle index of $\mathfrak S_n$ is
 
     $$
     Z_n(t_1,\ldots,t_n)
@@ -751,7 +768,9 @@ Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in c
 
     Summing over the $\binom nk$ choices of $A$ gives $\mathbb E[C_k]=1/k$.
 
-## Stirling Numbers
+## Stirling Numbers of the First Kind {#stirling-numbers}
+
+Counting permutations by their number of cycles produces the Stirling numbers of the first kind. Their recurrence, a direct bijection, and the cycle index give three proofs of the same polynomial identity.
 
 !!! definition "Definition (Stirling numbers of the first kind)"
     <a id="def-2-6-1"></a>
@@ -797,7 +816,7 @@ Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in c
     Iteration yields the product formula.
 
 ??? proof "Second proof: coefficient expansion and the board bijection"
-    Put
+    The case $n=0$ is the empty-product identity $1=1$, so assume $n\ge1$. Put
 
     $$
     R_n(t)=t(t+1)\cdots(t+n-1).
@@ -810,7 +829,7 @@ Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in c
     =
     \sum_{\substack{S\subseteq[n-1]\\|S|=n-k}}
     \prod_{a\in S}a.
-    \tag{2.6.1}
+    \tag{*}
     $$
 
     The right-hand side counts the set
@@ -858,7 +877,7 @@ Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in c
     [n]\setminus T=\{b_1>\cdots>b_{n-k}\},
     $$
 
-    then $b_i=n-a_i$, the first entries of the cycles of $w$ are the elements of $T$, and exactly $f(a_i)$ entries larger than $b_i$ precede $b_i$ in the flattened standard form. These conditions recover $S$ and $f$ from $w$, so the construction is bijective. Combining this bijection with (2.6.1) proves that $[t^k]R_n(t)=c(n,k)$ for every $k$.
+    then $b_i=n-a_i$, the first entries of the cycles of $w$ are the elements of $T$, and exactly $f(a_i)$ entries larger than $b_i$ precede $b_i$ in the flattened standard form. These conditions recover $S$ and $f$ from $w$, so the construction is bijective. Combining this bijection with $(*)$ proves that $[t^k]R_n(t)=c(n,k)$ for every $k$.
 
     In the board example,
 
@@ -908,6 +927,8 @@ Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in c
 
 ## Set Partitions
 
+Set partitions group labels into unordered nonempty blocks. Their Stirling numbers count surjections and express ordinary powers in the falling-factorial basis, preparing the inversion formulas of Chapter 3.
+
 !!! definition "Definition (Set partition)"
     <a id="def-6-1-1"></a>
     A **partition** of an $n$-element set $N$ into $k$ blocks is a collection
@@ -926,11 +947,11 @@ Write $\mathfrak S_n$ for the symmetric group. A permutation may be written in c
     B_1\cup\cdots\cup B_k=N.
     $$
 
-    The order of the blocks is irrelevant.
+    The order of the blocks is irrelevant. The empty set has one partition into zero blocks; no nonempty set does.
 
 !!! definition "Definition (Stirling number of the second kind)"
     <a id="def-6-1-2"></a>
-    The **Stirling number of the second kind** is
+    For $n,k\ge0$, the **Stirling number of the second kind** is
 
     $$
     S(n,k)

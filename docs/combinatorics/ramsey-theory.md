@@ -268,7 +268,7 @@ An upper bound must control every colouring. For a lower bound it is enough to f
 
 ## Infinite Ramsey Theory
 
-Infinite Ramsey theory uses repeated thinning to keep an infinite supply of vertices. We first establish the graph theorem and then pass from pairs to subsets of arbitrary fixed finite size. Compactness connects these infinite results to their finite counterparts.
+Infinite Ramsey theory uses repeated thinning to keep an infinite supply of vertices. We first establish the graph theorem and then pass from pairs to subsets of arbitrary fixed finite size. The following section uses compactness to connect these infinite results to their finite counterparts.
 
 !!! lemma "Lemma (Infinite pigeonhole principle)"
     <a id="lem-infinite-pigeonhole"></a>
@@ -369,9 +369,9 @@ Edges are two-element subsets. Replacing pairs by $k$-element subsets gives the 
       <figcaption>Fixing $x_i$ turns a colouring of $(k+1)$-element sets into a colouring of $k$-element sets. After thinning, the colour of a selected $(k+1)$-set depends only on its first index. The dashed spokes group one tuple; they are not independently coloured graph edges.</figcaption>
     </figure>
 
-<a id="ramsey-and-compactness"></a>
+## Compactness {#compactness}
 
-<a id="compactness"></a>
+<a id="ramsey-and-compactness"></a>
 
 König's lemma provides a different infinite construction: compatible finite colourings form a tree, and an infinite path turns them into one colouring of a countably infinite graph. This compactness argument recovers finite Ramsey from infinite Ramsey, first for pairs and then for subsets of any fixed finite size.
 
@@ -442,7 +442,7 @@ König's lemma provides a different infinite construction: compatible finite col
 
     Their union defines $f:[\mathbb N]^k\to[c]$, because each finite $k$-set is contained in some initial segment. By [Theorem](#thm-infinite-ramsey-subsets), $f$ has an infinite homogeneous set and therefore a homogeneous $n$-element set. This finite set lies in some initial segment, contradicting the validity of the corresponding node of the path.
 
-<a id="applications"></a>
+## Applications of Ramsey Theory {#applications}
 
 The applications use a colouring to record a local relation, so that a homogeneous set has one consistent global structure. The relevant relations arise from differences of integers, comparisons in orders and sequences, and orientations of planar triples.
 

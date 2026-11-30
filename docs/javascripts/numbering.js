@@ -121,15 +121,15 @@ window.MathNotes = window.MathNotes || {};
     return numberByAnchor;
   }
 
-  function updateLocalReferenceLabels(article, numberByAnchor) {
+  function updateLocalReferenceLabels(article, numberByAnchor, baseURL = location.href) {
     article.querySelectorAll('a[href*="#"]').forEach((link) => {
       let url;
       try {
-        url = new URL(link.getAttribute("href"), location.href);
+        url = new URL(link.getAttribute("href"), baseURL);
       } catch (_) {
         return;
       }
-      if (url.origin !== location.origin || pageKey(url) !== pageKey(new URL(location.href))) return;
+      if (url.origin !== location.origin || pageKey(url) !== pageKey(new URL(baseURL))) return;
       const number = numberByAnchor.get(decodeURIComponent(url.hash.slice(1)));
       if (number) updateReferenceLabel(link, number);
     });
@@ -170,7 +170,7 @@ window.MathNotes = window.MathNotes || {};
     });
   }
 
-  window.MathNotes.numberBlocks = (root) => {
+  window.MathNotes.numberBlocks = (root, options = {}) => {
     const article = root.matches?.("article.md-typeset")
       ? root
       : root.querySelector?.(".md-content article.md-typeset");
@@ -178,11 +178,13 @@ window.MathNotes = window.MathNotes || {};
 
     article.querySelectorAll(".mn-thm-num").forEach((number) => number.remove());
 
-    const numberByAnchor = collectNumbers(article, chapterNumber(article), true);
+    const numberByAnchor = collectNumbers(article, options.chapter || chapterNumber(article), true);
 
-    updateLocalReferenceLabels(article, numberByAnchor);
-    updateCrossPageReferenceLabels(article);
+    updateLocalReferenceLabels(article, numberByAnchor, options.baseURL);
+    if (options.crossPage !== false) updateCrossPageReferenceLabels(article);
+    return numberByAnchor;
   };
+  window.MathNotes.updateNumberedReference = updateReferenceLabel;
 })();
 
 document$.subscribe(({ body }) => {

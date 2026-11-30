@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 162" role="img" aria-labelledby="title">
+  <title id="title">A partition of a rectangle and its common grid refinement</title>
+  <g fill="#76a8ad" fill-opacity=".12" stroke="#508593" stroke-width="2">
+    <rect x="16" y="16" width="208" height="104"/><rect x="312" y="16" width="208" height="104"/>
+    <path d="M16 65H224M94 16V65M160 65V120M312 65H520M390 16V65M456 65V120" fill="none"/>
+  </g>
+  <g fill="none" stroke="#c1883f" stroke-width="2.5" stroke-dasharray="5 4"><path d="M390 65V120M456 16V65"/></g>
+  <path d="M242 67H291L282 61M291 67L282 73" stroke="#829496" stroke-width="2" fill="none"/>
+  <g fill="#70878b" text-anchor="middle" font-family="serif" font-size="17"><text x="120" y="146">Partition</text><text x="416" y="146">Common grid</text></g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="title">
+  <title id="title">A three-vertex membership graph with arrows from a to b and c</title>
+  <style>
+    .node{fill:white;stroke:#334155;stroke-width:1.5}
+    .edge{fill:none;stroke:#334155;stroke-width:2;marker-end:url(#arrow)}
+    .label{font:28px Georgia,serif;fill:#0f172a;text-anchor:middle;dominant-baseline:middle}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 L 3 5 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <path class="edge" d="M 277.68 69.98 L 152.32 210.02"/>
+  <path class="edge" d="M 322.32 69.98 L 447.68 210.02"/>
+  <circle class="node" cx="300" cy="45" r="33.5"/>
+  <circle class="node" cx="130" cy="235" r="33.5"/>
+  <circle class="node" cx="470" cy="235" r="33.5"/>
+  <text class="label" x="300" y="45">a</text>
+  <text class="label" x="130" y="235">b</text>
+  <text class="label" x="470" y="235">c</text>
+</svg>

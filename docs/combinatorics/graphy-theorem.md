@@ -4,6 +4,8 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
 
 ## Graphs and Connectivity
 
+Adjacency and paths describe local incidence and global connectedness. The odd-cycle criterion connects these notions with bipartite structure. Unless stated otherwise, graphs in this chapter are finite; infinite trees are treated in Ramsey Theory and Infinite Combinatorics.
+
 !!! notation "Notation (Two-element subsets)"
     For a set $V$, write
 
@@ -17,7 +19,7 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
     <a id="def-simple-graph"></a>
     A **graph** is a pair $G=(V,E)$ in which $V$ is a set and $E\subseteq[V]^2$. The elements of $V=V(G)$ are the **vertices**, and the elements of $E=E(G)$ are the **edges**.
 
-    Unless stated otherwise, every graph in this chapter is undirected and simple: it has neither loops nor parallel edges. Most of the course concerns finite graphs.
+    Unless stated otherwise, every graph in this chapter is undirected and simple: it has neither loops nor parallel edges. The definition itself also permits infinite vertex sets, as needed in subsequent chapters.
 
 !!! definition "Definition (Adjacency, neighbourhood, and degree)"
     <a id="def-degree"></a>
@@ -151,6 +153,8 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
     which is odd. This is a contradiction, so every edge crosses from $X$ to $Y$.
 
 ## Trees and Spanning Trees
+
+Unique paths characterize trees and make edge exchange possible. Spanning trees then provide a basis for even edge sets and a framework for minimum-weight constructions; rooted paths also prove the Helly property for subtrees.
 
 !!! notation "Notation (Deleting and adding edges)"
     If $e\in E(G)$, then $G-e$ is obtained by deleting $e$ and retaining every vertex. If $u,v\in V(G)$ are non-adjacent, then $G+uv$ is obtained by adding the edge $uv$. For $x\in V(G)$, the graph $G-x$ deletes $x$ and every edge incident with $x$.
@@ -351,7 +355,9 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
       <figcaption>Each subtree has a unique nearest vertex to $r$. The deepest of these vertices, $x_{S_0}$, belongs to every subtree. The coloured edge paths show three subtrees with that common vertex.</figcaption>
     </figure>
 
-## Planar and Euler's Formula
+## Plane Graphs and Euler's Formula {#planar-and-eulers-formula}
+
+A plane embedding introduces faces and their boundary walks. Euler's formula links these to vertices and edges, giving nonplanarity tests, surface counts, and restrictions on regular polyhedra.
 
 !!! definition "Definition (Drawing, planar graph, and plane graph)"
     <a id="def-planar-plane"></a>
@@ -365,7 +371,7 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
     <a id="def-face-boundary-walk"></a>
     The **faces** of a plane graph are the connected components of the complement of its drawing in the plane. The unbounded component is the **outer face**.
 
-    Tracing the edge-sides incident with a face gives its **boundary walk**. Its length $\ell(F)$ counts edge occurrences, not merely distinct edges. In particular, a bridge is encountered twice along the boundary of the same face.
+    For a connected plane graph, tracing the edge-sides incident with a face gives its **boundary walk**. In a disconnected graph a face may have several boundary walks; $\ell(F)$ is their total length. Length counts edge occurrences, not merely distinct edges, and isolated vertices contribute zero. In particular, a bridge is encountered twice along the boundary of the same face.
 
     <figure markdown="span">
       ![Faces in a plane K4 and a face boundary that repeats a bridge](../assets/combinatorics/planar-euler.svg)
@@ -392,7 +398,7 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
     $$
 
 ??? proof "Proof"
-    Draw $c-1$ additional noncrossing edges to join the components. These edges do not divide faces, so the resulting connected plane graph has $v$ vertices, $e+c-1$ edges, and $f$ faces. Euler's formula gives the result.
+    If $c=0$, the empty drawing has $v=e=0$ and $f=1$, so the formula holds. For $c\ge1$, draw $c-1$ additional noncrossing edges to join the components. These edges do not divide faces, so the resulting connected plane graph has $v$ vertices, $e+c-1$ edges, and $f$ faces. Euler's formula gives the result.
 
 !!! remark "Remark (Loops and parallel edges)"
     <a id="rem-euler-multigraphs"></a>
@@ -551,6 +557,8 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
 
 ## Planar Duality
 
+Duality replaces faces by vertices and crosses each primal edge with a dual edge. The complement of a spanning tree then becomes a spanning tree in the dual.
+
 !!! definition "Definition (Plane multigraph)"
     <a id="def-plane-multigraph"></a>
     A **multigraph** may have loops and several edges with the same pair of endpoints. A plane multigraph is a multigraph with a fixed crossing-free embedding, with the usual local interpretation at loops and parallel edges.
@@ -611,6 +619,8 @@ Graph theory replaces geometric detail by incidence: vertices record objects and
     It remains to see that $T^\perp$ is connected. The complement of an embedded tree in the sphere is connected: a tree contains no closed curve that can separate the sphere. Hence points in any two faces of $G$ can be joined by an arc avoiding $T$. Put the arc in general position with respect to the other edges. Each crossing is then with an edge outside $T$, so the sequence of crossed edges gives a walk in $T^\perp$. A connected graph with one fewer edge than vertices is a tree.
 
 ## Sperner, KKM, and Brouwer
+
+A parity count in a triangulation forces a trichromatic triangle. Refining the triangulation and taking a limit gives the KKM intersection lemma, which yields Brouwer's fixed-point theorem.
 
 !!! definition "Definition (Triangulation of a triangle)"
     <a id="def-triangulation"></a>
@@ -832,9 +842,9 @@ Eulerian and Hamiltonian cycles impose two different global requirements. An Eul
 
     The theorem is powerful because a single local inequality guarantees a global spanning cycle, but it does not characterize all Hamiltonian graphs.
 
-## Matrices and Matchings
+## Graph Matrices {#matrices-and-matchings}
 
-Matrices translate graph structure into linear algebra, while matchings turn local incidences into a global selection problem. The incidence matrix detects forests, the adjacency matrix counts walks, and augmenting paths control maximum matchings.
+Matrices translate graph structure into linear algebra. The incidence matrix detects forests and connected components, while powers of the adjacency matrix count walks.
 
 !!! definition "Definition (Oriented incidence matrix)"
     <a id="def-incidence-matrix"></a>
@@ -976,6 +986,10 @@ Matrices translate graph structure into linear algebra, while matchings turn loc
 
     The diagonal entry $(A^2)_{ii}$ is $\deg(v_i)$, so taking the trace gives the handshaking lemma. A closed walk of length $3$ in a simple graph traverses a triangle. Every triangle is counted six times: once for each choice of starting vertex and direction.
 
+## Matchings
+
+Alternating paths allow a matching to grow. Berge's criterion detects maximum matchings, and Hall's theorem characterizes when a bipartite matching can saturate one part.
+
 !!! definition "Definition (Matching)"
     <a id="def-matching"></a>
     A **matching** in a graph $G$ is a set $M\subseteq E(G)$ whose edges have pairwise disjoint endpoint sets. A vertex is **$M$-saturated** if it is incident with an edge of $M$, and **$M$-unsaturated** otherwise.
@@ -984,7 +998,7 @@ Matrices translate graph structure into linear algebra, while matchings turn loc
 
 !!! definition "Definition (Alternating and augmenting paths)"
     <a id="def-augmenting-path"></a>
-    An **$M$-alternating path** is a path whose edges alternate between $M$ and $E(G)\setminus M$. An **$M$-augmenting path** is an $M$-alternating path whose two endpoints are $M$-unsaturated. Its first and last edges therefore lie outside $M$.
+    An **$M$-alternating path** is a path whose edges alternate between $M$ and $E(G)\setminus M$. An **$M$-augmenting path** is an $M$-alternating path of positive length whose two endpoints are $M$-unsaturated. Its first and last edges therefore lie outside $M$.
 
     <figure markdown="span">
       ![An augmenting path before and after toggling its edges](../assets/combinatorics/augmenting-path.svg)

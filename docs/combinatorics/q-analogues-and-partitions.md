@@ -4,6 +4,8 @@ Permutation statistics refine enumeration by recording more than cardinality. We
 
 ## Permutation Statistics
 
+Inversions, descents, and the major index record different features of a permutation. Inversion tables give the $q$-factorial directly; Foata's transformation shows that the major index has the same distribution.
+
 !!! definition "Definition (Inversion)"
     <a id="def-3-1-1"></a>
     For $w=w_1\cdots w_n\in\mathfrak S_n$, an **inversion** is a pair $(i,j)$ with $i<j$ and $w_i>w_j$. The inversion number is
@@ -218,7 +220,7 @@ Permutation statistics refine enumeration by recording more than cardinality. We
 
     The construction is reversible. The last letter of $\gamma_{k+1}$ is $x$, and the first remaining letter determines which comparison case occurred; reversing the block rotations recovers $\gamma_k$. Thus $\Phi(w)=\gamma_n$ is a bijection satisfying $\operatorname{inv}(\Phi(w))=\operatorname{maj}(w)$.
 
-    For the reverse step, remove $x$. If the first remaining letter is greater than $x$, cut according to letters greater than $x$ and move the first letter of each block back to the end. If it is smaller than $x$, do the same using letters smaller than $x$. The last letter of the recovered word is $w_k$, so repeating the procedure uniquely recovers $w$.
+    For the reverse step, remove $x$. If the first remaining letter is greater than $x$, cut immediately before every letter greater than $x$ and move the first letter of each block back to the end. If it is smaller than $x$, cut immediately before every letter smaller than $x$ and apply the same inverse rotation. The last letter of the recovered word is $w_k$, so repeating the procedure uniquely recovers $w$.
 
     The board example $w=683941725$ gives
 
@@ -245,6 +247,8 @@ Permutation statistics refine enumeration by recording more than cardinality. We
     $$
 
 ## Permutation Enumerators
+
+Standardization extends inversion enumeration to words with repeated letters, yielding $q$-multinomial coefficients. Alternating permutations give a different enumerator, whose exponential generating function is $\sec x+\tan x$.
 
 !!! definition "Definition (Permutation of a multiset)"
     <a id="def-4-1-1"></a>
@@ -327,7 +331,7 @@ Permutation statistics refine enumeration by recording more than cardinality. We
     $$
 
 ??? proof "Proof"
-    Choose the $k$ labels on one side of the largest entry $n+1$, choose the two alternating pieces, and place $n+1$ between them. This constructs each alternating and each reverse alternating permutation of length $n+1$ exactly once.
+    Place the largest entry $n+1$ in position $k+1$ and choose the $k$ labels to its left. In each of the two possible alternating orientations, a maximum must occupy a peak: for a fixed $k$, exactly one orientation permits this, including when the maximum is an endpoint. That orientation fixes the alternating orientation of each remaining piece. There are $E_kE_{n-k}$ choices for the two pieces, and both comparisons with $n+1$ are automatic. Summing over $k$ therefore counts all alternating and reverse alternating permutations of length $n+1$ exactly once. For $n\ge1$ these are disjoint classes, each of size $E_{n+1}$.
 
 !!! theorem "Theorem (Euler-number generating function)"
     <a id="thm-4-2-4"></a>
@@ -368,6 +372,8 @@ Permutation statistics refine enumeration by recording more than cardinality. We
     $$
 
 ## Catalan Numbers
+
+The first-return decomposition of Dyck paths yields a quadratic generating function and the Catalan formula. Pattern-avoiding permutations provide another family with the same cardinality.
 
 !!! definition "Definition (Dyck path and Catalan number)"
     <a id="def-3-5-1"></a>
@@ -468,9 +474,11 @@ Permutation statistics refine enumeration by recording more than cardinality. We
 
 <!-- Source audit: all mathematical content visible in the supplied lecture photographs is retained above. -->
 
-We now extend inversion enumeration from ordinary permutations to multiset permutations, introduce Euler numbers through alternating permutations, and connect permutation diagrams with Catalan objects. Gaussian coefficients then appear both as subspace counts and as generating polynomials for partitions in a rectangle.
-
 ## Catalan Bijections
+
+Rothe diagrams turn 132-avoidance into a condition on diagram shape, giving a Dyck-path correspondence that also records inversions. Cartesian trees encode a permutation recursively by the position of its largest entry.
+
+A **partition** is a weakly decreasing sequence $\lambda=(\lambda_1,\lambda_2,\ldots)$ of nonnegative integers with finite sum. Its **Ferrers diagram** has $\lambda_i$ left-justified cells in row $i$, with rows ordered from top to bottom. These are the shapes used below; [partition-counting functions](#def-4-6-2) are introduced with Gaussian coefficients.
 
 !!! definition "Definition (Rothe diagram)"
     <a id="def-4-3-1"></a>
@@ -525,6 +533,10 @@ We now extend inversion enumeration from ordinary permutations to multiset permu
 
     and the entries in these three positions form a 132 pattern.
 
+    Thus 132-avoidance is equivalent to every row being an initial interval. Their lengths must also be weakly decreasing. Otherwise, if consecutive rows $i,i+1$ have lengths $\lambda_i<\lambda_{i+1}$, put $b=\lambda_i+1$. The cell $(i+1,b)$ is present, while $(i,b)$ is absent. Since $w^{-1}(b)>i+1$, this absence forces $w_i<b<w_{i+1}$, producing a 132 pattern at positions $i,i+1,w^{-1}(b)$. Hence the rows form a Ferrers diagram. Each row has at most $n-i$ cells, giving $\lambda\subseteq\delta_n$.
+
+    Conversely, every partition $\lambda\subseteq\delta_n$ determines a unique permutation: at step $i$, choose $w_i$ as the $(\lambda_i+1)$st smallest unused value. The bound $\lambda_i\le n-i$ makes this possible. All values $1,\ldots,\lambda_i$ are still unused, because earlier choices exceed their weakly larger row lengths. They are exactly the unused values smaller than $w_i$, so row $i$ of the resulting Rothe diagram is $\{1,\ldots,\lambda_i\}$. This constructs the inverse diagram map used in the following corollary.
+
 !!! corollary "Corollary (132-avoiding permutations are Catalan)"
     <a id="cor-4-3-6"></a>
     Taking the boundary of $\lambda\subseteq\delta_n$ gives a Dyck path of semilength $n$. Therefore
@@ -552,7 +564,7 @@ We now extend inversion enumeration from ordinary permutations to multiset permu
 
 !!! proposition "Proposition (Cartesian-tree bijection)"
     <a id="prop-4-4-2"></a>
-    The map $w\mapsto T(w)$ is a bijection between $\mathfrak S_n$ and max-rooted labeled plane binary trees on $[n]$.
+    The map $w\mapsto T(w)$ is a bijection between $\mathfrak S_n$ and max-rooted labeled plane binary trees on $[n]$: the labels decrease along every edge away from the root, and left and right child positions are distinguished.
 
 ??? proof "Proof"
     Labels decrease away from the root. Conversely, inorder traversal of such a tree reads the left subtree, the root, and the right subtree, recovering the unique word $w$.
@@ -564,6 +576,8 @@ We now extend inversion enumeration from ordinary permutations to multiset permu
     The board also posed two further structural questions: which letters of $w$ become leaves of $T(w)$, and which letters become vertices with exactly one child? They can be answered recursively from the same decomposition $w=urv$: the root is a leaf exactly when $u=v=\varnothing$, and it has exactly one child exactly when precisely one of $u,v$ is empty; the question then repeats independently inside the nonempty subwords.
 
 ## Gaussian Coefficients
+
+Gaussian coefficients count subspaces over finite fields and enumerate partitions by area inside a rectangle. Reduced row-echelon matrices and binary words explain the connection between these interpretations.
 
 !!! theorem "Theorem (Counting subspaces)"
     <a id="thm-4-5-1"></a>
@@ -646,7 +660,7 @@ We now extend inversion enumeration from ordinary permutations to multiset permu
 
 !!! proposition "Proposition (Recurrence by the smallest part)"
     <a id="prop-4-6-4"></a>
-    For $n,k\ge1$,
+    Put $p_k(n)=0$ for $n<0$. For $n,k\ge1$,
 
     $$
     p_k(n)=p_{k-1}(n-1)+p_k(n-k).
@@ -693,11 +707,11 @@ We now extend inversion enumeration from ordinary permutations to multiset permu
 
     This is a partition inside a $k\times j$ rectangle, and every such partition arises uniquely. Each pair consisting of a $2$ followed by a $1$ is both an inversion and one cell of the diagram, so $\operatorname{inv}(w)=|\lambda|$. The result now follows from [multiset inversion enumerator](#thm-4-1-3).
 
-We now develop the partition-theoretic meaning of Gaussian coefficients and several classical partition identities. It preserves the finite-field and bijective proofs, worked examples, diagram decompositions, and the classroom question about the limit $q\to1$.
+The rectangle identity also follows by counting reduced row-echelon matrices. We restate it allowing $j=0$ or $k=0$, and give both the finite-field argument and the word bijection with worked examples.
 
 **Gaussian Polynomial Proofs.**
 
-The remaining material in this lecture develops the partition-theoretic meaning of Gaussian coefficients and several classical partition identities. It is recorded here in full, including both the finite-field and word-bijection arguments.
+Retain the partition notation above and additionally write $p_{\le k}(n)$ for the number of partitions with at most $k$ parts.
 
 !!! definition "Definition (Partition and its basic statistics)"
     <a id="def-5-1-1"></a>
@@ -853,6 +867,8 @@ The remaining material in this lecture develops the partition-theoretic meaning 
 
 ## Conjugation
 
+Transposing a Ferrers diagram exchanges bounds on the number and size of parts. Summing by rows, columns, or diagonal hooks then gives generating functions and identities.
+
 !!! definition "Definition (Conjugate partition)"
     <a id="def-5-2-1"></a>
     Reflecting the Ferrers diagram of $\lambda$ across its main diagonal gives the **conjugate partition** $\lambda'$, where
@@ -983,7 +999,7 @@ The remaining material in this lecture develops the partition-theoretic meaning 
     \max\{i:\lambda_i\ge i\}.
     $$
 
-    It is the side length of the largest square contained in the Ferrers diagram. This square is the **Durfee square**. For example,
+    For the empty partition, set $\operatorname{rank}(\varnothing)=0$. It is the side length of the largest square contained in the Ferrers diagram. This square is the **Durfee square**. For example,
 
     $$
     \lambda=(7,5,3,3,2)
@@ -1017,6 +1033,8 @@ The remaining material in this lecture develops the partition-theoretic meaning 
     has diagonal hook lengths $9,5,3$, and $9+5+3=17=|\lambda|$.
 
 ## Partition Identities
+
+Products encode allowed part multiplicities, while diagram decompositions give sums indexed by the number of parts or the Durfee rank. The identities below are formal in $q$, with $x$ marking the number of parts when present.
 
 !!! theorem "Theorem (Odd parts and distinct parts)"
     <a id="thm-5-5-1"></a>

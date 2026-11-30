@@ -8,9 +8,11 @@ We work in ZFC, using the [ordinals](axiomatic-set-theory.md#ordinals), [cardina
 
 ## Uncountable Partition Relations
 
-The countable theorem gives $\aleph_0\to(\aleph_0)^2_2$. Does there exist an ordinal $\alpha>0$ such that $\aleph_\alpha\to(\aleph_\alpha)^2_2$? This is the uncountable analogue posed in the lecture. Sierpiński's construction gives an obstruction at every successor cardinal; it does not settle the question for all uncountable cardinals.
+!!! notation "Recall (Partition arrows)"
+    <a id="notation-partition-arrows"></a>
+    In $\kappa\longrightarrow(\lambda)^k_c$, $\kappa$ is the size of the starting set, $\lambda$ the required homogeneous subset size, $c$ the number of colours, and $k$ the size of the subsets being coloured; see [Notation](ramsey-theory.md#notation-partition-arrow). The symbol $\nrightarrow$ denotes the negation.
 
-This section uses Choice, [cardinal arithmetic](axiomatic-set-theory.md#def-cardinal-arithmetic), and [regularity of successor cardinals](axiomatic-set-theory.md#thm-successor-cardinal-regular). The notation $\mu\nrightarrow(\lambda)^2_2$ means that some two-colouring of the pairs of a set of cardinality $\mu$ has no homogeneous subset of cardinality $\lambda$.
+The countable theorem gives $\aleph_0\to(\aleph_0)^2_2$. Does there exist an ordinal $\alpha>0$ such that $\aleph_\alpha\to(\aleph_\alpha)^2_2$? The question leads to the weakly compact cardinals studied below. Sierpiński's construction gives an obstruction at every successor cardinal; it does not settle the question for all uncountable cardinals.
 
 !!! theorem "Theorem (Sierpiński)"
     <a id="thm-sierpinski-partition"></a>
@@ -99,6 +101,8 @@ Identify subsets of $\kappa$ with their characteristic functions. The constructi
 The positive relation at an uncountable cardinal defines [weak compactness](#weak-compactness), studied below through cofinal branches in trees.
 
 ## Ordinal Trees
+
+Ordinal trees extend rooted trees to transfinite levels. Trees of large height need not have cofinal branches; the tree property controls this failure by also bounding the size of each level.
 
 !!! definition "Definition (Ordinal tree)"
     <a id="def-ordinal-tree"></a>
@@ -304,7 +308,9 @@ An inverse system records objects together with maps that restrict larger stages
 ??? proof "Proof"
     Use the nonempty finite levels $X_n=T_n$. For $m\le n$, send a node of height $n$ to its unique predecessor of height $m$, using the identity when $m=n$. These maps form an inverse system. A compatible family supplied by the [Theorem](#thm-generalised-infinity-lemma) is a cofinal branch.
 
-<a id="graph-compactness"></a>
+### Graph Compactness {#graph-compactness}
+
+Colourings and matchings on finite vertex sets form inverse systems under restriction. Finite choice sets allow compatible local solutions to assemble into one global solution.
 
 !!! theorem "Theorem (de Bruijn–Erdős)"
     <a id="thm-de-bruijn-erdos"></a>

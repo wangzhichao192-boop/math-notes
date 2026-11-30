@@ -32,7 +32,7 @@ Ordinary Differential Equations
 
 1. [Linear Systems](linear-systems.md)
 
-    解空间、基本解组与线性系统。
+    解空间、常数变易法与常系数系统。
 
 1. [* Models and Invariants](models-and-invariants.md)
 
