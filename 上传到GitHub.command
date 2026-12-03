@@ -2,7 +2,6 @@
 
 # Double-click this file to validate and publish the maths notes website.
 set -u
-set -o pipefail
 
 cd -- "$(dirname -- "$0")" || exit 1
 
@@ -45,9 +44,25 @@ publish_paths=(
 )
 
 printf '正在列出已跟踪文件的改动和可上传的新文件…\n'
-git status --short --untracked-files=no || fail "无法读取 Git 状态。"
-git ls-files --others --exclude-standard -- "${publish_paths[@]}" | sed 's/^/?? /' ||
+snapshot="$(mktemp -d "${TMPDIR:-/tmp}/math-notes-upload.XXXXXX")" ||
+  fail "无法创建临时改动清单。"
+trap 'rm -f -- "$snapshot/status" "$snapshot/new" "$snapshot/stage"; rmdir -- "$snapshot"' EXIT
+git status --porcelain=v1 -z --no-renames --untracked-files=no > "$snapshot/status" ||
+  fail "无法读取 Git 状态。"
+git ls-files -z --others --exclude-standard -- "${publish_paths[@]}" > "$snapshot/new" ||
   fail "无法列出新增的网站文件。"
+
+while IFS= read -r -d '' entry; do
+  path="${entry:3}"
+  printf '%s %s\n' "${entry:0:2}" "${path//$'\n'/\\n}"
+  if [ "${entry:1:1}" != " " ]; then
+    printf '%s\0' "$path" >&3
+  fi
+done < "$snapshot/status" 3> "$snapshot/stage"
+while IFS= read -r -d '' path; do
+  printf '?? %s\n' "${path//$'\n'/\\n}"
+  printf '%s\0' "$path" >&3
+done < "$snapshot/new" 3>> "$snapshot/stage"
 
 printf '\n输入 y 快速上传，或输入 f 先在本地完整构建并检查网站，再上传。其他输入取消：'
 read -r answer
@@ -65,16 +80,18 @@ case "$answer" in
     ;;
 esac
 
-printf '\n正在暂存改动…\n'
-git add -u -- . || fail "无法暂存已有文件的改动。"
-existing_paths=()
-for path in "${publish_paths[@]}"; do
-  if [ -e "$path" ]; then
-    existing_paths+=("$path")
+if [ -s "$snapshot/stage" ]; then
+  if [ "$(uname -s)" = "Darwin" ]; then
+    while IFS= read -r -d '' path; do
+      flags="$(/usr/bin/stat -f '%Sf' "./$path" 2>/dev/null || true)"
+      case ",$flags," in
+        *,dataless,*) printf '暂存时需从云端读取 %s\n' "${path//$'\n'/\\n}" ;;
+      esac
+    done < "$snapshot/stage"
   fi
-done
-if [ "${#existing_paths[@]}" -gt 0 ]; then
-  git add -- "${existing_paths[@]}" || fail "无法暂存网站文件。"
+  printf '\n正在暂存上面列出的改动…\n'
+  git --literal-pathspecs add -A -v --pathspec-from-file="$snapshot/stage" --pathspec-file-nul ||
+    fail "无法暂存改动。"
 fi
 
 if ! git diff --cached --quiet; then
